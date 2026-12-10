@@ -64,7 +64,8 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          existing=$(gh issue list --state open --search 'Source audit in:title' \
+          existing=$(gh issue list --state open \
+            --search '"Source audit: our payload disagrees with two sources" in:title' \
             --json number --jq '.[0].number // empty')
           if [ -n "$existing" ]; then
             gh issue comment "$existing" --body-file audit.md
