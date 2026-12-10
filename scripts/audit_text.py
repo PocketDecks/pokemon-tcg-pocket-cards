@@ -232,17 +232,20 @@ BLANK_ATTACK = {"name": "", "effect": ""}
 def paired_effects(mine, theirs):
     """Pair each payload attack with the page's attack of the same name.
 
-    An attack the page does not carry is left unpaired rather than compared
-    with whatever sits in that position, and names that are missing or
-    repeated fall back to the printed order.
+    An unused payload slot is left out of the decision, so a card with one
+    named attack still pairs by name. An attack the page does not carry is
+    left unpaired rather than compared with whatever sits in that position,
+    and names that are missing or repeated fall back to the printed order.
     """
     names = [attack["name"].lower() for attack in theirs]
-    if not all(attack["name"] for attack in mine) or len(set(names)) != len(names):
+    if not any(attack["name"] for attack in mine) or len(set(names)) != len(names):
         return [(index, attack, theirs[index - 1] if index <= len(theirs) else BLANK_ATTACK)
                 for index, attack in enumerate(mine, 1)]
     by_name = {attack["name"].lower(): attack for attack in theirs}
     pairs = []
     for index, attack in enumerate(mine, 1):
+        if not attack["name"]:
+            continue
         match = by_name.get(attack["name"].lower())
         if match is None:
             unnamed = theirs[index - 1] if index <= len(theirs) else None

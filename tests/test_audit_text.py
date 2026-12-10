@@ -271,6 +271,19 @@ class TestPokemon:
         assert audit.check_pokemon(card, audit.parse_pokemon(page)) == [
             ["artist", "", ["Nisota Niso"]]]
 
+    def test_an_unused_slot_does_not_disable_name_matching(self):
+        card = dict(self.CARD, attacks={"1": {"name": "Mega Drain",
+                                              "effect": "Heal 30 damage from this Pokémon."},
+                                        "2": {"effect": None}})
+        page = """{{Cardtext/Attack/Pocket
+| name = Pound
+}}
+{{Cardtext/Attack/Pocket
+| name = Mega Drain
+| effect = Heal 30 damage from this Pokémon.
+}}"""
+        assert audit.check_pokemon(card, audit.parse_pokemon(page)) == []
+
     def test_an_effect_is_compared_on_the_attack_of_the_same_name(self):
         card = dict(self.CARD, attacks={"1": {"name": "Razor Leaf", "effect": None},
                                         "2": {"name": "Giant Bloom",
