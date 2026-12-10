@@ -207,6 +207,9 @@ def fetch_pages(titles):
         chunk = names[start:start + BATCH]
         data = api({"action": "query", "prop": "revisions", "rvprop": "content",
                     "rvslots": "main", "redirects": "1", "titles": "|".join(chunk)})
+        if "error" in data:
+            error = data["error"]
+            raise RuntimeError(f"bulbapedia: {error.get('code', '')} {error.get('info', '')}".strip())
         query = data["query"]
         for page in query.get("pages", []):
             if "missing" in page:

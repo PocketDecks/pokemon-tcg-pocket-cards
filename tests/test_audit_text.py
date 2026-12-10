@@ -5,7 +5,17 @@ some pages and without on others, and a trainer's class reads ``Pokémon Tool``
 where the payload says ``Tool``. Both were reported as findings until the
 parsers learned them, so both are pinned here.
 """
+import pytest
+
 import audit_text as audit
+
+
+class TestFetchPages:
+    def test_an_api_error_stops_the_batch(self, monkeypatch):
+        monkeypatch.setattr(audit, "api", lambda params: {
+            "error": {"code": "maxlag", "info": "Waiting for a database server"}})
+        with pytest.raises(RuntimeError, match="maxlag"):
+            audit.fetch_pages({"Bulbasaur (Genetic Apex 1)": {}})
 
 
 class TestIllustrators:

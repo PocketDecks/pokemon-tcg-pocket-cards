@@ -5,6 +5,8 @@ our payload, so the vote logic is pinned here alongside the two parser traps
 that produced false positives before: a repeated energy cost, and a free attack
 that Limitless renders as a ``0`` symbol.
 """
+import pytest
+
 import audit_sources as audit
 
 PAGE = """{{TCG Card Infobox/Pokémon/Pocket
@@ -132,6 +134,14 @@ class TestLimitless:
     def test_a_promo_set_keeps_its_limitless_code(self):
         assert audit.limitless_code("pa") == "P-A"
         assert audit.limitless_code("b3b") == "B3B"
+
+
+class TestFetchPages:
+    def test_an_api_error_stops_the_batch(self, monkeypatch):
+        monkeypatch.setattr(audit, "api", lambda params: {
+            "error": {"code": "maxlag", "info": "Waiting for a database server"}})
+        with pytest.raises(RuntimeError, match="maxlag"):
+            audit.fetch_pages({"Bulbasaur (Genetic Apex 1)": {}})
 
 
 class TestMarkdown:
