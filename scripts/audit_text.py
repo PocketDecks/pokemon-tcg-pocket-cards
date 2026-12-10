@@ -139,13 +139,15 @@ def illustrators(text):
 
 
 def parse_pokemon(text):
-    """Read stage, ability name, attack effects and illustrators from a card page."""
+    """Read stage, ability name and effect, attack effects and illustrators."""
     info_box = blocks(text, "TCG Card Infobox/Pokémon/Pocket")
     info = params(info_box[0]) if info_box else {}
-    out = {"stage": info.get("evo stage") or None, "ability": None,
+    out = {"stage": info.get("evo stage") or None, "ability": None, "ability_effect": None,
            "effects": [], "illustrators": illustrators(text)}
     for block in blocks(text, "Cardtext/Ability/Pocket"):
-        out["ability"] = plain(params(block).get("name", "")) or None
+        fields = params(block)
+        out["ability"] = plain(fields.get("name", "")) or None
+        out["ability_effect"] = plain(fields.get("effect", "")) or None
     for block in blocks(text, "Cardtext/Attack/Pocket"):
         out["effects"].append(plain(params(block).get("effect", "")))
     return out
@@ -184,6 +186,10 @@ def check_pokemon(card, wiki):
     mine = plain(ability.get("name") or "")
     if wiki["ability"] and (not mine or differs(mine, wiki["ability"], 0.85)):
         issues.append(["ability", mine, wiki["ability"]])
+    mine_effect = plain(ability.get("effect") or "")
+    if wiki["ability_effect"] and (not mine_effect
+                                   or differs(mine_effect, wiki["ability_effect"], 0.9)):
+        issues.append(["ability.effect", mine_effect, wiki["ability_effect"]])
     mine_effects = [plain((card.get("attacks") or {}).get(slot, {}).get("effect") or "")
                     for slot in ("1", "2")]
     for index in range(max(len(mine_effects), len(wiki["effects"]))):

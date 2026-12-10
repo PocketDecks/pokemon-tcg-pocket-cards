@@ -135,6 +135,26 @@ class TestPokemon:
 }}"""
         assert audit.check_pokemon(card, audit.parse_pokemon(page)) == []
 
+    def test_an_ability_effect_that_changed_is_a_finding(self):
+        card = dict(self.CARD, ability={"name": "Powder Heal",
+                                        "effect": "Heal 90 damage from this Pokémon."})
+        page = """{{Cardtext/Ability/Pocket
+| name = Powder Heal
+| effect = Heal 20 damage from this Pokémon.
+}}"""
+        issues = audit.check_pokemon(card, audit.parse_pokemon(page))
+        assert ["ability.effect", "Heal 90 damage from this Pokémon.",
+                "Heal 20 damage from this Pokémon."] in issues
+
+    def test_a_matching_ability_effect_is_not_a_finding(self):
+        card = dict(self.CARD, ability={"name": "Powder Heal",
+                                        "effect": "Heal 20 damage from this Pokémon."})
+        page = """{{Cardtext/Ability/Pocket
+| name = Powder Heal
+| effect = Heal 20 damage from this Pokémon.
+}}"""
+        assert audit.check_pokemon(card, audit.parse_pokemon(page)) == []
+
     def test_a_matching_artist_is_not_a_finding(self):
         page = "| illustrator = Nisota Niso\n"
         assert audit.check_pokemon(self.CARD, audit.parse_pokemon(page)) == []
