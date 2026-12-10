@@ -181,12 +181,15 @@ def parse_trainer(text):
 
 
 def artist_issue(card, wiki):
-    """The review row for a credit no print on the page lists."""
-    artist = card.get("artist")
+    """The review row for a credit the page does not list, or a missing one."""
+    artist = plain(card.get("artist") or "")
     listed = wiki.get("illustrators") or set()
-    if artist and listed:
-        if plain(artist).lower() not in {name.lower() for name in listed}:
-            return ["artist", artist, sorted(listed)]
+    if not listed:
+        return None
+    if not artist:
+        return ["artist", "", sorted(listed)]
+    if artist.lower() not in {name.lower() for name in listed}:
+        return ["artist", artist, sorted(listed)]
     return None
 
 

@@ -212,6 +212,12 @@ class TestPokemon:
         page = "| illustrator = Nisota Niso\n"
         assert audit.check_pokemon(self.CARD, audit.parse_pokemon(page)) == []
 
+    def test_a_missing_credit_is_a_finding_when_the_page_has_one(self):
+        card = dict(self.CARD, artist="")
+        page = "| illustrator = Nisota Niso\n"
+        assert audit.check_pokemon(card, audit.parse_pokemon(page)) == [
+            ["artist", "", ["Nisota Niso"]]]
+
     def test_an_effect_only_the_source_has_is_a_finding(self):
         card = dict(self.CARD, attacks={"1": {"effect": None}, "2": {"effect": None}})
         page = """{{Cardtext/Attack/Pocket
