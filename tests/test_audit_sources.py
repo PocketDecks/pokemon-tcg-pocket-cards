@@ -104,19 +104,41 @@ class TestVerdicts:
 class TestSerebii:
     PAGE = """<table>
 <tr><td class="main"><b>70 HP &nbsp;</b></td></tr>
+<tr><td colspan="4"><table>
 <tr><td><img src="/card/image/fighting.png"></td>
-<td><span class="main"><a href="/tcgpocket/dex/moves/flail.shtml"><b>Flail</b></a></span><br> effect</td>
+<td><span class="main"><a href="/tcgpocket/dex/moves/flail.shtml"><b>Flail</b></a></span><br>
+Take a <img src="/card/image/fire.png"> energy from your zone</td>
 <td class="main"><b>30</b></td></tr>
-<tr><td><b>Weakness</b></td><td><img src="/tcgpocket/image/grass.png"></td></tr>
-<tr><td><b>Retreat Cost</b></td><td><img src="/tcgpocket/image/colorless.png">
-<img src="/tcgpocket/image/colorless.png"></td></tr>
+</table></td></tr>
+<tr><td><b>Weakness</b></td><td><img src="/tcgpocket/image/grass.png">20</td>
+<td><b>Retreat Cost</b></td>
+<td><img src="/tcgpocket/image/colorless.png"></td></tr>
 </table>"""
 
     def test_values_and_attacks_are_read(self, monkeypatch):
         monkeypatch.setattr(audit, "get", lambda url: self.PAGE)
         stats = audit.serebii_stats("Promo-A", 108)
-        assert (stats["hp"], stats["weakness"], stats["retreat"]) == (70, "Grass", 2)
+        assert (stats["hp"], stats["weakness"], stats["retreat"]) == (70, "Grass", 1)
         assert stats["attacks"] == [{"name": "Flail", "damage": 30, "cost": "F"}]
+
+    def test_an_effect_icon_is_not_part_of_the_cost(self, monkeypatch):
+        monkeypatch.setattr(audit, "get", lambda url: self.PAGE)
+        assert audit.serebii_stats("Promo-A", 108)["attacks"][0]["cost"] == "F"
+
+    def test_a_free_attack_reads_as_an_empty_cost(self, monkeypatch):
+        page = """<table>
+<tr><td class="main"><b>30 HP</b></td></tr>
+<tr><td><img src="/card/image/empty.png" alt="None" /></td>
+<td><a href="/tcgpocket/dex/moves/toastytoss.shtml"><b>Toasty Toss</b></a><br>
+Take a <img src="/card/image/fire.png"> energy</td>
+<td class="main"><b></b></td></tr>
+<tr><td><b>Weakness</b></td><td></td>
+<td><b>Retreat Cost</b></td><td></td></tr>
+</table>"""
+        monkeypatch.setattr(audit, "get", lambda url: page)
+        stats = audit.serebii_stats("Wisdom of Sea and Sky", 32)
+        assert stats["attacks"] == [{"name": "Toasty Toss", "damage": None, "cost": ""}]
+        assert (stats["weakness"], stats["retreat"]) == ("", 0)
 
 
 class TestLimitless:

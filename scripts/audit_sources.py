@@ -203,6 +203,35 @@ def serebii_slug(set_name):
     return re.sub(r"[^a-z0-9-]", "", set_name.lower().replace(" ", ""))
 
 
+def serebii_cell(soup, label):
+    """The value cell that follows a labelled cell in the card's stat table."""
+    heading = soup.find("b", string=label)
+    if not heading:
+        return None
+    cell = heading.find_parent("td")
+    return cell.find_next_sibling("td") if cell else None
+
+
+def serebii_weakness(soup):
+    """Read the weakness icon, keeping an empty cell distinct from a missing one."""
+    cell = serebii_cell(soup, "Weakness")
+    if cell is None:
+        return None
+    icon = cell.find("img", src=re.compile(r"/tcgpocket/image/"))
+    if not icon:
+        return ""
+    kind = re.search(r"/tcgpocket/image/(\w+)\.png", icon["src"])
+    return kind.group(1).capitalize() if kind else None
+
+
+def serebii_retreat(soup):
+    """Count the colourless icons in the retreat cell."""
+    cell = serebii_cell(soup, "Retreat Cost")
+    if cell is None:
+        return None
+    return len(cell.find_all("img", src=re.compile(r"colorless\.png")))
+
+
 def serebii_stats(set_name, number):
     """Read HP, weakness, retreat and attacks from a Serebii card page."""
     soup = BeautifulSoup(get(SEREBII.format(slug=serebii_slug(set_name), num=number)), "html.parser")
@@ -210,24 +239,25 @@ def serebii_stats(set_name, number):
     text = soup.get_text(" ")
     hp = re.search(r"(\d+)\s*HP", text)
     stats["hp"] = int(hp.group(1)) if hp else None
-    weak = re.search(r"Weakness</b>.*?/tcgpocket/image/(\w+)\.png", str(soup), re.S)
-    stats["weakness"] = weak.group(1).capitalize() if weak else None
-    retreat = re.search(r"Retreat Cost</b>(.*?)</tr>", str(soup), re.S)
-    stats["retreat"] = retreat.group(1).count("colorless.png") if retreat else None
+    stats["weakness"] = serebii_weakness(soup)
+    stats["retreat"] = serebii_retreat(soup)
     for row in soup.find_all("tr"):
+        if row.find("tr"):
+            continue
         link = row.find("a", href=re.compile(r"/tcgpocket/dex/moves/"))
         if not link:
             continue
+        cells = row.find_all("td", recursive=False)
         letters = []
-        for icon in row.find_all("img", src=re.compile(r"/card/image/")):
+        for icon in cells[0].find_all("img", src=re.compile(r"/card/image/")) if cells else []:
+            if "empty.png" in icon["src"]:
+                continue
             kind = re.search(r"/card/image/(\w+)\.png", icon["src"])
             letters.append(ICON.get(kind.group(1).lower(), "?") if kind else "?")
         damage = None
-        for bold in reversed(row.find_all("b")):
-            digits = re.sub(r"[^0-9]", "", bold.get_text())
-            if digits:
-                damage = int(digits)
-                break
+        last = cells[-1].find("b") if cells else None
+        digits = re.sub(r"[^0-9]", "", last.get_text()) if last else ""
+        damage = int(digits) if digits else None
         stats["attacks"].append({
             "name": clean_name(link.get_text(" ", strip=True)),
             "damage": damage,
