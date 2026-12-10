@@ -167,6 +167,19 @@ class TestVerdicts:
                                      {"name": "Razor Leaf", "damage": 60, "cost": "GC"}])
         assert audit.diff(ours, theirs) == []
 
+    def test_a_single_attack_name_is_corroborated(self):
+        ours = view(attacks={"1": {"name": "Lick", "damage": 20, "cost": "P"}})
+        theirs = dict(WIKI, attacks=[{"name": "Bite", "damage": 20, "cost": "P"}])
+        assert audit.verdicts(ours, theirs, ours, theirs) == {"attack1.name": "ours"}
+
+    def test_two_attack_names_in_dispute_stay_unresolved(self):
+        ours = view(attacks={"1": {"name": "Lick", "damage": 20, "cost": "P"},
+                             "2": {"name": "Growl", "damage": None, "cost": "C"}})
+        theirs = dict(WIKI, attacks=[{"name": "Bite", "damage": 20, "cost": "P"},
+                                     {"name": "Howl", "damage": None, "cost": "C"}])
+        assert audit.verdicts(ours, theirs, ours, theirs) == {
+            "attack1.name": "unresolved", "attack2.name": "unresolved"}
+
     def test_a_different_attack_never_corroborates_a_value(self):
         ours = view(attacks={"1": {"name": "Razor Leaf", "damage": 60, "cost": "GC"}})
         theirs = dict(WIKI, attacks=[{"name": "Razor Leaf", "damage": 100, "cost": "GC"}])

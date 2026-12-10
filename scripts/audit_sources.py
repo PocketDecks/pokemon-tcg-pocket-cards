@@ -403,6 +403,9 @@ def votes(field, ours, wiki, limitless, serebii):
                 out[source] = value
             continue
         attacks = view.get("attacks") or []
+        if attribute == "name" and len(attacks) == 1:
+            out[source] = attacks[0]["name"]
+            continue
         match = next((a for a in attacks if name and a["name"].lower() == name.lower()), None)
         out[source] = match.get(attribute) if match else None
     return out
