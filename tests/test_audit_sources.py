@@ -142,6 +142,13 @@ Take a <img src="/card/image/fire.png"> energy from your zone</td>
         monkeypatch.setattr(audit, "get", lambda url: self.PAGE)
         assert audit.serebii_stats("Promo-A", 108)["attacks"][0]["cost"] == "F"
 
+    def test_an_apostrophe_survives_in_the_set_path(self):
+        assert audit.serebii_url("Team Rocket's Ambition", 1) == (
+            "https://www.serebii.net/tcgpocket/teamrocket%27sambition/001.shtml")
+
+    def test_a_promo_set_keeps_its_hyphen(self):
+        assert audit.serebii_url("Promo-A", 22).endswith("/promo-a/022.shtml")
+
     def test_a_free_attack_reads_as_an_empty_cost(self, monkeypatch):
         page = """<table>
 <tr><td class="main"><b>30 HP</b></td></tr>

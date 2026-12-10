@@ -24,6 +24,8 @@ from pathlib import Path
 
 from bs4 import BeautifulSoup
 
+from utils import serebii_slug
+
 API = "https://bulbapedia.bulbagarden.net/w/api.php"
 LIMITLESS = "https://pocket.limitlesstcg.com/cards/{set}/{num}"
 SEREBII = "https://www.serebii.net/tcgpocket/{slug}/{num:03d}.shtml"
@@ -200,9 +202,9 @@ def limitless_stats(set_code, number):
     return stats
 
 
-def serebii_slug(set_name):
-    """Turn a set name into the Serebii URL segment (``Promo-A`` to ``promo-a``)."""
-    return re.sub(r"[^a-z0-9-]", "", set_name.lower().replace(" ", ""))
+def serebii_url(set_name, number):
+    """The Serebii card URL, keeping the apostrophe and hyphen the site keeps."""
+    return SEREBII.format(slug=urllib.parse.quote(serebii_slug(set_name)), num=number)
 
 
 def serebii_cell(soup, label):
@@ -236,7 +238,7 @@ def serebii_retreat(soup):
 
 def serebii_stats(set_name, number):
     """Read HP, weakness, retreat and attacks from a Serebii card page."""
-    soup = BeautifulSoup(get(SEREBII.format(slug=serebii_slug(set_name), num=number)), "html.parser")
+    soup = BeautifulSoup(get(serebii_url(set_name, number)), "html.parser")
     stats = {"hp": None, "weakness": None, "retreat": None, "attacks": []}
     text = soup.get_text(" ")
     hp = re.search(r"(\d+)\s*HP", text)
