@@ -154,11 +154,22 @@ def parse_pokemon(text):
 
 
 def parse_trainer(text):
-    """Read the card class and effect text from a trainer page."""
+    """Read the card class, effect text and illustrators from a trainer page."""
     found = blocks(text, "TCGTrainerText")
     fields = params(found[0]) if found else {}
     return {"class": (fields.get("class") or "").strip() or None,
-            "effect": plain(fields.get("effect", ""))}
+            "effect": plain(fields.get("effect", "")),
+            "illustrators": illustrators(text)}
+
+
+def artist_issue(card, wiki):
+    """The review row for a credit no print on the page lists."""
+    artist = card.get("artist")
+    listed = wiki.get("illustrators") or set()
+    if artist and listed:
+        if plain(artist).lower() not in {name.lower() for name in listed}:
+            return ["artist", artist, sorted(listed)]
+    return None
 
 
 NUMBERS = re.compile(r"\d+")
@@ -204,10 +215,9 @@ def check_pokemon(card, wiki):
             continue
         if not mine_effect or not their_effect or differs(mine_effect, their_effect, 0.9):
             issues.append([f"effect{index + 1}", mine_effect, their_effect])
-    artist = card.get("artist")
-    if artist and wiki["illustrators"]:
-        if plain(artist).lower() not in {name.lower() for name in wiki["illustrators"]}:
-            issues.append(["artist", artist, sorted(wiki["illustrators"])])
+    artist = artist_issue(card, wiki)
+    if artist:
+        issues.append(artist)
     return issues
 
 
@@ -221,6 +231,9 @@ def check_trainer(card, wiki):
     effect = plain(card.get("card_text") or "")
     if wiki["effect"] and (not effect or differs(effect, wiki["effect"], 0.9)):
         issues.append(["text", effect, wiki["effect"]])
+    artist = artist_issue(card, wiki)
+    if artist:
+        issues.append(artist)
     return issues
 
 

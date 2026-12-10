@@ -103,6 +103,13 @@ class TestTrainer:
         assert audit.check_trainer(card, {"class": "Item", "effect": "Draw a card."}) == [
             ["text", "", "Draw a card."]]
 
+    def test_a_trainer_credit_is_checked_too(self):
+        card = {"id": "a1-216", "type": "Trainer", "subtype": "Item", "card_text": None,
+                "artist": "Ken Sugimori"}
+        page = "| illustrator = Toyste Beach\n"
+        assert audit.check_trainer(card, audit.parse_trainer(page)) == [
+            ["artist", "Ken Sugimori", ["Toyste Beach"]]]
+
 
 class TestPokemon:
     CARD = {"id": "a1-121", "type": "Pokémon", "stage": "Basic", "artist": "Nisota Niso",
