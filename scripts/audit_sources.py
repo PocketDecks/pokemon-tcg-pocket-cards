@@ -332,7 +332,7 @@ def votes(field, ours, wiki, limitless, serebii):
     sources = {"ours": ours, "bulbapedia": wiki, "limitless": limitless, "serebii": serebii}
     out = {}
     for name, view in sources.items():
-        if not view:
+        if not view or "error" in view:
             continue
         if field == "attacks":
             out[name] = len(view.get("attacks") or [])
