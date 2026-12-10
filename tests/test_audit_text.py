@@ -103,6 +103,16 @@ class TestPokemon:
     CARD = {"id": "a1-121", "type": "Pokémon", "stage": "Basic", "artist": "Nisota Niso",
             "ability": {"name": None}, "attacks": {"1": {"effect": None}, "2": {"effect": None}}}
 
+    def test_a_changed_number_is_a_finding(self):
+        card = dict(self.CARD, attacks={"1": {"effect": "Heal 90 damage from this Pokémon."},
+                                        "2": {"effect": None}})
+        page = """{{Cardtext/Attack/Pocket
+| name = Giant Bloom
+| effect = Heal 30 damage from this Pokémon.
+}}"""
+        assert audit.check_pokemon(card, audit.parse_pokemon(page)) == [
+            ["effect1", "Heal 90 damage from this Pokémon.", "Heal 30 damage from this Pokémon."]]
+
     def test_a_matching_artist_is_not_a_finding(self):
         page = "| illustrator = Nisota Niso\n"
         assert audit.check_pokemon(self.CARD, audit.parse_pokemon(page)) == []
