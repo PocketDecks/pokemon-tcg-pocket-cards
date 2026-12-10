@@ -87,6 +87,18 @@ class TestBlocks:
         assert len(audit.blocks(page, "Cardtext/Ability")) == 2
 
 
+class TestReport:
+    def test_an_article_without_a_card_template_is_not_counted_as_checked(self):
+        card = {"id": "a1-100", "type": "Trainer", "subtype": "Item", "card_text": None}
+        recognised, issues = audit.compare_card(card, "| illustrator = Asako Ito\n")
+        assert recognised is False
+        assert issues == [["artist", "", ["Asako Ito"]]]
+
+    def test_the_summary_names_the_unread_articles(self):
+        report = {"compared": 12, "rows": [], "unparsed": [{"id": "a1-100"}]}
+        assert "1 articles carried no card template" in audit.markdown(report)
+
+
 class TestTrainer:
     PAGE = """{{TCGTrainerText
 | class = Supporter

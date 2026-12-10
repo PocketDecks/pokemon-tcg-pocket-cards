@@ -326,9 +326,20 @@ def fetch_pages(titles):
     return pages
 
 
+def compare_card(card, text):
+    """Whether the page carries a card template, and the review rows for it."""
+    trainer = card["type"] == "Trainer"
+    wiki = parse_trainer(text) if trainer else parse_pokemon(text)
+    issues = check_trainer(card, wiki) if trainer else check_pokemon(card, wiki)
+    return bool(wiki.get("recognised")), issues
+
+
 def markdown(report):
     """Render the review rows as the body of a scheduled audit issue."""
-    lines = [f"Checked {report['compared']} cards; {len(report['rows'])} need a look.", ""]
+    looked = f"Checked {report['compared']} cards; {len(report['rows'])} need a look."
+    if report.get("unparsed"):
+        looked += f" {len(report['unparsed'])} articles carried no card template."
+    lines = [looked, ""]
     for row in report["rows"]:
         fields = ", ".join(f"`{field}` {mine!r} to {theirs!r}" for field, mine, theirs in row["issues"])
         title = row["title"].replace(" ", "_")
@@ -361,15 +372,17 @@ def main():
         titles[f"{card['name']} ({card['set_name']} {number})"] = card
     pages = fetch_pages(titles)
 
-    report = {"compared": 0, "missing": [], "rows": []}
+    report = {"compared": 0, "unparsed": [], "missing": [], "rows": []}
     for title, card in titles.items():
         text = pages.get(title)
         if not text:
             report["missing"].append({"id": card["id"], "title": title})
             continue
-        report["compared"] += 1
-        issues = (check_trainer(card, parse_trainer(text)) if card["type"] == "Trainer"
-                  else check_pokemon(card, parse_pokemon(text)))
+        recognised, issues = compare_card(card, text)
+        if recognised:
+            report["compared"] += 1
+        else:
+            report["unparsed"].append({"id": card["id"], "title": title})
         if issues:
             report["rows"].append({"id": card["id"], "title": title, "issues": issues})
 
