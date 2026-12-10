@@ -67,6 +67,13 @@ class TestDiff:
     def test_a_weakness_the_page_does_not_supply_is_not_a_clash(self):
         assert audit.diff(view(weakness="Grass"), dict(WIKI, weakness=None)) == []
 
+    def test_an_empty_weakness_field_is_a_confirmed_none(self):
+        page = """{{TCG Card Infobox/Pokémon/Pocket
+| hp = 50
+| weakness =
+}}"""
+        assert audit.bulbapedia_stats(page)["weakness"] == ""
+
     def test_a_free_attack_matches_an_empty_wiki_cost(self):
         ours = view(attacks={"1": {"name": "Flail", "damage": 30, "cost": "0"}})
         theirs = dict(WIKI, attacks=[{"name": "Flail", "damage": 30, "cost": ""}])

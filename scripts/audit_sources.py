@@ -146,7 +146,7 @@ def bulbapedia_stats(text):
         fields = simple_params(infobox[0])
         if fields.get("hp", "").isdigit():
             stats["hp"] = int(fields["hp"])
-        stats["weakness"] = fields.get("weakness") or None
+        stats["weakness"] = (fields.get("weakness") or "").strip()
         retreat = fields.get("retreat cost", "")
         if retreat.isdigit():
             stats["retreat"] = int(retreat)
