@@ -163,6 +163,7 @@ def parse_trainer(text):
 
 NUMBERS = re.compile(r"\d+")
 ARTICLES = re.compile(r"\b(?:a|an|one)\b", re.I)
+NEGATION = re.compile(r"\b(?:can't|cannot|can not|don't|doesn't|isn't|aren't|won't|no|not)\b", re.I)
 
 
 def numbers(text):
@@ -171,8 +172,10 @@ def numbers(text):
 
 
 def differs(mine, theirs, threshold):
-    """True when two texts disagree, including a lone changed number."""
+    """True when two texts disagree, including a changed number or a lost negation."""
     if numbers(mine) != numbers(theirs):
+        return True
+    if len(NEGATION.findall(mine)) != len(NEGATION.findall(theirs)):
         return True
     return SequenceMatcher(None, mine.lower(), theirs.lower()).ratio() < threshold
 
