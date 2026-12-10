@@ -20,7 +20,7 @@ Promo cards carry no release date and the game gives the series no booster, so t
 
 ## Cross-check the sources
 
-Two scripts compare the shipped payload with Bulbapedia, Limitless and Serebii. The weekly `Source audit` workflow runs both and opens an issue when a second source backs Bulbapedia against us.
+Two scripts compare the shipped payload with Bulbapedia. `audit_text.py` reads Bulbapedia alone, and `audit_sources.py` puts every clash to Limitless and Serebii as well. Only the values audit can attribute a row to a second source, and only its rows open or update the weekly issue. That workflow runs both scripts.
 
 ```bash
 python3 scripts/audit_sources.py --out audit.json --markdown audit.md
