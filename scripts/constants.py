@@ -122,6 +122,14 @@ COLLECTION_FIELDS = (
     "image", "image_png", "ex", "mega", "shiny", "special_tags",
     "tradable", "sharable", "trade_cost",
 )
+# Published values that the scraped page gets wrong. Each key is a card id as it
+# appears in the payloads, and its value replaces the fields named after the
+# transform builds the record. Limitless prints 60 HP for Promo-A 22, while the
+# printed card, Bulbapedia and Serebii all print 50, so a refresh would otherwise
+# write the wrong value back over the corrected payload.
+SOURCE_FIXES = {
+    "pa-022": {"health": 50},
+}
 TRADE_RULES = {
     ("◊", False, None): (True, True, 0),
     ("◊", False, "Parallel Foil"): (True, True, 0),
