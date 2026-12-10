@@ -1,8 +1,9 @@
 """Corrections applied over what the scrape returns.
 
-Limitless prints 60 HP for Promo-A 22. The printed card, Bulbapedia and
-Serebii all print 50, so the pipeline carries the correction in
-:data:`constants.SOURCE_FIXES` instead of re-asserting the wrong value on the
+Limitless prints 60 HP for Promo-A 22, credits Promo-A 108 Phanpy to the wrong
+illustrator and misspells the Haunter artist. The printed cards, Bulbapedia and
+Serebii agree with the corrected values, so the pipeline carries them in
+:data:`constants.SOURCE_FIXES` instead of re-asserting the wrong ones on the
 next refresh. These tests pin both sides: the transform applies the table, and
 the committed payloads agree with it.
 """

@@ -126,6 +126,8 @@ COLLECTION_FIELDS = (
 # record is built so a refresh cannot write them back.
 SOURCE_FIXES = {
     "pa-022": {"health": 50},
+    "pa-108": {"artist": "Kagemaru Himeno"},
+    "a1-121": {"artist": "Nisota Niso"},
 }
 TRADE_RULES = {
     ("◊", False, None): (True, True, 0),
