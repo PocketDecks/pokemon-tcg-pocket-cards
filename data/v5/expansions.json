@@ -934,5 +934,35 @@
         "image_png": null
       }
     ]
+  },
+  {
+    "id": "sp1",
+    "name": "First Partners",
+    "release_date": "2026-10-29",
+    "total_cards": 30,
+    "cards_url": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/data/v5/sp1/sp1.json",
+    "cards_url_min": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/data/v5/sp1/sp1.min.json",
+    "cards_core_url": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/data/v5/sp1/sp1.core.json",
+    "cards_core_url_min": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/data/v5/sp1/sp1.core.min.json",
+    "cards_core_no_image_url": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/data/v5/sp1/sp1.core.no-image.json",
+    "cards_core_no_image_url_min": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/data/v5/sp1/sp1.core.no-image.min.json",
+    "cards_gameplay_url": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/data/v5/sp1/sp1.gameplay.json",
+    "cards_gameplay_url_min": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/data/v5/sp1/sp1.gameplay.min.json",
+    "cards_gameplay_no_image_url": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/data/v5/sp1/sp1.gameplay.no-image.json",
+    "cards_gameplay_no_image_url_min": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/data/v5/sp1/sp1.gameplay.no-image.min.json",
+    "cards_collection_url": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/data/v5/sp1/sp1.collection.json",
+    "cards_collection_url_min": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/data/v5/sp1/sp1.collection.min.json",
+    "cards_collection_no_image_url": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/data/v5/sp1/sp1.collection.no-image.json",
+    "cards_collection_no_image_url_min": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/data/v5/sp1/sp1.collection.no-image.min.json",
+    "cards_no_image_url": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/data/v5/sp1/sp1.no-image.json",
+    "cards_no_image_url_min": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/data/v5/sp1/sp1.no-image.min.json",
+    "packs": [
+      {
+        "id": "sp1-booster",
+        "name": "Booster",
+        "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/packs/sp1-booster.webp",
+        "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/packs/sp1-booster.png"
+      }
+    ]
   }
 ]

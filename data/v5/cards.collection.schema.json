@@ -42,7 +42,8 @@
           "☆☆",
           "☆☆☆",
           "Crown Rare",
-          "Promo"
+          "Promo",
+          "???"
         ],
         "description": "The visual rarity indicator."
       },
@@ -85,7 +86,12 @@
               "description": "The visual rarity indicator of the alternate print."
             }
           },
-          "required": ["set_code", "set_name", "id", "rarity"]
+          "required": [
+            "set_code",
+            "set_name",
+            "id",
+            "rarity"
+          ]
         }
       },
       "image": {
@@ -112,7 +118,9 @@
       },
       "special_tags": {
         "type": "array",
-        "items": { "type": "string" },
+        "items": {
+          "type": "string"
+        },
         "description": "Tags like \"ancient\", \"future\", \"ultra_beasts\", or \"dual_type\". Present only when the card carries a tag."
       },
       "tradable": {
@@ -124,7 +132,10 @@
         "description": "True if the card can be sent as a wonder pick."
       },
       "trade_cost": {
-        "type": ["integer", "null"],
+        "type": [
+          "integer",
+          "null"
+        ],
         "description": "The number of trading tokens required to trade for the card, or null when it is not tradable."
       }
     },

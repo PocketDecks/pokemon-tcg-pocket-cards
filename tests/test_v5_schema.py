@@ -7,8 +7,8 @@ from tests.contract import CARD_KEYS
 from tests.utils import collect, report
 from constants import (ART_STYLES, ENERGY_TYPES, FIRST_RELEASE, GITHUB_BASE_URL,
                        PACK_POINTS, PNG_CARDS_DIR, PROMO_PREFIXES, RARITIES,
-                       SHINY_PACK_POINTS, STAGES, TRAINER_SUBTYPES, WEBP_CARDS_DIR,
-                       is_playable_trainer)
+                       SHINY_PACK_POINTS, SPECIAL_PACK_PREFIXES, STAGES, TRAINER_SUBTYPES,
+                       WEBP_CARDS_DIR, is_playable_trainer)
 
 ABILITY_KEYS = {"exists", "name", "effect"}
 ATTACK_KEYS = {"cost", "name", "damage", "effect"}
@@ -268,14 +268,15 @@ class TestRarityAndPackPoints:
 
         assert not fails, report(fails)
 
-    def test_pack_points_null_iff_promo(self, cards):
-        fails = collect(cards, lambda c: None if (c["pack_points"] is None) == (c["rarity"] == "Promo")
-                        else f"pack_points {c['pack_points']!r} with rarity {c['rarity']!r}")
+    def test_pack_points_null_iff_uncraftable(self, cards):
+        fails = collect(cards, lambda c: None if (c["pack_points"] is None) == (
+            c["rarity"] == "Promo" or c["set_code"] in SPECIAL_PACK_PREFIXES)
+            else f"pack_points {c['pack_points']!r} with rarity {c['rarity']!r}")
         assert not fails, report(fails)
 
     def test_pack_points_match_rarity_table(self, cards):
         def check(c):
-            if c["rarity"] == "Promo":
+            if c["pack_points"] is None:
                 return None
             table = SHINY_PACK_POINTS if c["shiny"] else PACK_POINTS
             expected = table.get(c["rarity"])
@@ -424,7 +425,7 @@ class TestArtStyle:
 
     def test_full_art_is_two_star(self, cards):
         fails = collect(cards, lambda c: None if c["art_style"] not in ("Full Art", "Special Illustration Art")
-                        or c["rarity"] in ("☆☆", "Promo") else f"{c['art_style']} with rarity {c['rarity']!r}")
+                        or c["rarity"] in ("☆☆", "Promo", "???") else f"{c['art_style']} with rarity {c['rarity']!r}")
         assert not fails, report(fails)
 
     def test_sia_is_ex_or_mega(self, cards):

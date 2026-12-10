@@ -26,7 +26,7 @@ def test_no_image_covers_the_same_cards_as_gameplay():
     full = _load(CARDS_JSON_PATH)
     gameplay = _load(P.V5_GAMEPLAY_CARDS_PATH)
     no_image = _load(P.V5_GAMEPLAY_NO_IMAGE_CARDS_PATH)
-    kept_ids = {card["id"] for card in full if card["rarity"] in CORE_RARITIES}
+    kept_ids = P.core_card_ids(full)
     assert kept_ids == {card["id"] for card in gameplay}
     assert kept_ids == {card["id"] for card in no_image}
 

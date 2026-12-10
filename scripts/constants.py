@@ -108,7 +108,7 @@ ENERGY_TYPES = (
     "Darkness", "Metal", "Dragon", "Colorless",
 )
 STAGES = ("Basic", "Stage 1", "Stage 2")
-RARITIES = ("◊", "◊◊", "◊◊◊", "◊◊◊◊", "☆", "☆☆", "☆☆☆", "Crown Rare", "Promo")
+RARITIES = ("◊", "◊◊", "◊◊◊", "◊◊◊◊", "☆", "☆☆", "☆☆☆", "Crown Rare", "Promo", "???")
 CORE_RARITIES = ("◊", "◊◊", "◊◊◊", "◊◊◊◊", "Promo")
 GAMEPLAY_FIELDS = (
     "id", "name", "set_code", "type", "subtype", "subtype_2", "stage", "evolves_from",
@@ -122,11 +122,8 @@ COLLECTION_FIELDS = (
     "image", "image_png", "ex", "mega", "shiny", "special_tags",
     "tradable", "sharable", "trade_cost",
 )
-# Published values that the scraped page gets wrong. Each key is a card id as it
-# appears in the payloads, and its value replaces the fields named after the
-# transform builds the record. Limitless prints 60 HP for Promo-A 22, while the
-# printed card, Bulbapedia and Serebii all print 50, so a refresh would otherwise
-# write the wrong value back over the corrected payload.
+# Values the scrape gets wrong, keyed by published card id. Applied after the
+# record is built so a refresh cannot write them back.
 SOURCE_FIXES = {
     "pa-022": {"health": 50},
 }
@@ -150,6 +147,9 @@ TRADE_RULES = {
     ("☆", False, None): (True, False, 4000),
     ("☆☆☆", False, "Immersive Art"): (False, False, None),
     ("Crown Rare", False, None): (False, False, None),
+    # Anomaly prints show as ??? in the game, carry no rarity symbol and cannot
+    # be traded.
+    ("???", False, "Full Art"): (False, False, None),
     ("Promo", False, None): (False, False, None),
 }
 PARALLEL_FOIL_RARITIES = ("◊", "◊◊", "◊◊◊")
@@ -159,6 +159,8 @@ ART_STYLES = (
 )
 TRAINER_SUBTYPES = ("Supporter", "Stadium", "Tool", "Item")
 PROMO_PREFIXES = ("pa", "pb", "pc")
+# Special packs sell no pack points, so their cards stay uncraftable like promos.
+SPECIAL_PACK_PREFIXES = ("sp1",)
 
 
 def is_playable_trainer(name):

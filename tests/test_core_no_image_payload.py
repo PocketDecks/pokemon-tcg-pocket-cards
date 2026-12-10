@@ -18,10 +18,15 @@ def test_no_image_covers_the_same_cards_as_core():
     full = _load(CARDS_JSON_PATH)
     core = _load(P.V5_CORE_CARDS_PATH)
     no_image = _load(P.V5_CORE_NO_IMAGE_CARDS_PATH)
-    kept_ids = {card["id"] for card in full if card["rarity"] in CORE_RARITIES}
+    kept_ids = P.core_card_ids(full)
     assert kept_ids == {card["id"] for card in core}
     assert kept_ids == {card["id"] for card in no_image}
-    assert {card["rarity"] for card in full if card["id"] in kept_ids} == set(CORE_RARITIES)
+    core_numbers = {card["deckBuilderNr"] for card in full
+                    if card["id"] in kept_ids and card["rarity"] in CORE_RARITIES}
+    stray = [card["id"] for card in full
+             if card["id"] in kept_ids and card["rarity"] not in CORE_RARITIES
+             and card["deckBuilderNr"] in core_numbers]
+    assert not stray, f"kept a cosmetic duplicate: {stray[:10]}"
 
 
 def test_no_image_matches_its_schema():
