@@ -361,7 +361,7 @@ def diff(ours, theirs):
         out.append(["hp", ours["hp"], theirs["hp"]])
     if ours["retreat"] != theirs["retreat"]:
         out.append(["retreat", ours["retreat"], theirs["retreat"]])
-    if norm(ours["weakness"]) != norm(theirs["weakness"]):
+    if theirs["weakness"] is not None and norm(ours["weakness"]) != norm(theirs["weakness"]):
         out.append(["weakness", ours["weakness"], theirs["weakness"]])
     if len(ours["attacks"]) != len(theirs["attacks"]):
         out.append(["attacks", len(ours["attacks"]), len(theirs["attacks"])])
@@ -392,7 +392,9 @@ def votes(field, ours, wiki, limitless, serebii):
             out[source] = len(view.get("attacks") or [])
             continue
         if slot is None:
-            out[source] = view.get(parts[0])
+            value = view.get(parts[0])
+            if value is not None:
+                out[source] = value
             continue
         attacks = view.get("attacks") or []
         match = next((a for a in attacks if name and a["name"].lower() == name.lower()), None)
