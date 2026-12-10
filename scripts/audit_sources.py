@@ -345,7 +345,7 @@ def votes(field, ours, wiki, limitless, serebii):
 
 
 def verdicts(ours, wiki, limitless, serebii):
-    """Classify a row by whether a second source backs Bulbapedia against us."""
+    """Attribute each clash to whichever source the third-party value backs."""
     out = {}
     for field, mine, theirs in diff(ours, wiki):
         seen = votes(field, ours, wiki, limitless, serebii)
@@ -353,11 +353,13 @@ def verdicts(ours, wiki, limitless, serebii):
         if serebii_value is None:
             out[field] = "unresolved"
             continue
-        agrees = (norm_cost(serebii_value) if field.endswith("cost")
-                  else norm(serebii_value)) == (norm_cost(theirs) if field.endswith("cost") else norm(theirs))
-        differs = (norm_cost(serebii_value) if field.endswith("cost")
-                   else norm(serebii_value)) != (norm_cost(mine) if field.endswith("cost") else norm(mine))
-        out[field] = "ours" if agrees and differs else "bulbapedia"
+        fold = norm_cost if field.endswith("cost") else norm
+        if fold(serebii_value) == fold(theirs):
+            out[field] = "ours"
+        elif fold(serebii_value) == fold(mine):
+            out[field] = "bulbapedia"
+        else:
+            out[field] = "unresolved"
     return out
 
 

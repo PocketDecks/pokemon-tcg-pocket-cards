@@ -88,6 +88,9 @@ class TestVerdicts:
         assert fields == {"hp": "unresolved"}
         assert audit.row_verdict(fields) == "unresolved"
 
+    def test_a_third_value_leaves_the_field_unresolved(self):
+        assert audit.verdicts(view(hp=60), WIKI, view(hp=60), view(hp=70)) == {"hp": "unresolved"}
+
     def test_the_second_attack_slot_is_compared_not_the_first(self):
         ours = view(attacks={"1": {"name": "Lick", "damage": 20, "cost": "P"},
                              "2": {"name": "Bite", "damage": 40, "cost": "C"}})
