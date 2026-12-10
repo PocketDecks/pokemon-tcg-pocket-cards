@@ -75,12 +75,12 @@ jobs:
             cat audit.md
             printf '\nRun: %s/%s/actions/runs/%s\n' \
               "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID"
-          } > issue.md
+          } > "$RUNNER_TEMP/issue.md"
           if [ -n "$existing" ]; then
-            gh issue comment "$existing" --body-file issue.md
+            gh issue comment "$existing" --body-file "$RUNNER_TEMP/issue.md"
           else
             gh issue create --title "Source audit: our payload disagrees with two sources" \
-              --body-file issue.md
+              --body-file "$RUNNER_TEMP/issue.md"
           fi
 
       - name: Fail when an audit did not finish
