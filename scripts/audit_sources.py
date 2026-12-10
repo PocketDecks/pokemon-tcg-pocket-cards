@@ -431,6 +431,16 @@ def verdicts(ours, wiki, limitless, serebii):
     return out
 
 
+def lookup(deadline, fetch):
+    """Fetch one diagnostic view unless the run's time budget is spent."""
+    if time.monotonic() > deadline:
+        return {"error": "diagnostic budget spent"}
+    try:
+        return fetch()
+    except Exception as error:
+        return {"error": str(error)}
+
+
 def row_verdict(fields):
     """Roll field verdicts into one verdict for the row."""
     values = set(fields.values())
@@ -512,6 +522,8 @@ def main():
     parser.add_argument("--no-serebii", action="store_true")
     parser.add_argument("--fail-on-ours", action="store_true",
                         help="exit 1 when a row is attributed to our payload")
+    parser.add_argument("--budget", type=int, default=900,
+                        help="seconds to spend on secondary-source lookups")
     args = parser.parse_args()
 
     cards = json.loads(Path(args.data).read_text(encoding="utf-8"))
@@ -542,20 +554,15 @@ def main():
                 "field_verdicts": {},
             })
 
+    deadline = time.monotonic() + args.budget
     for row in report["mismatches"]:
         card = next(c for c in cards if c["id"] == row["id"])
         number = int(card["id"].split("-")[1])
         if not args.no_limitless:
-            try:
-                row["limitless"] = limitless_stats(card["set_code"], number)
-            except Exception as error:
-                row["limitless"] = {"error": str(error)}
+            row["limitless"] = lookup(deadline, lambda: limitless_stats(card["set_code"], number))
             time.sleep(0.4)
         if not args.no_serebii:
-            try:
-                row["serebii"] = serebii_stats(card["set_name"], number)
-            except Exception as error:
-                row["serebii"] = {"error": str(error)}
+            row["serebii"] = lookup(deadline, lambda: serebii_stats(card["set_name"], number))
             time.sleep(0.4)
         row["field_verdicts"] = verdicts(row["ours"], row["bulbapedia"],
                                          row["limitless"], row["serebii"])

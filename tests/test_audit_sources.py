@@ -5,6 +5,8 @@ our payload, so the vote logic is pinned here alongside the two parser traps
 that produced false positives before: a repeated energy cost, and a free attack
 that Limitless renders as a ``0`` symbol.
 """
+import time
+
 import pytest
 
 import audit_sources as audit
@@ -271,6 +273,22 @@ class TestSelect:
     def test_an_unknown_code_stops_the_run(self):
         with pytest.raises(SystemExit, match="typo"):
             audit.select(self.CARDS, {"a1", "typo"})
+
+
+class TestLookup:
+    def test_a_lookup_inside_the_budget_is_returned(self):
+        assert audit.lookup(time.monotonic() + 60, lambda: {"hp": 50}) == {"hp": 50}
+
+    def test_a_lookup_after_the_budget_never_runs(self):
+        called = []
+        view = audit.lookup(time.monotonic() - 1, lambda: called.append(1))
+        assert view == {"error": "diagnostic budget spent"}
+        assert called == []
+
+    def test_a_failing_lookup_is_recorded(self):
+        def boom():
+            raise RuntimeError("timeout")
+        assert audit.lookup(time.monotonic() + 60, boom) == {"error": "timeout"}
 
 
 class TestMarkdown:
