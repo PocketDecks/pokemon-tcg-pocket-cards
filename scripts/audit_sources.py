@@ -4,8 +4,10 @@
 Phase 1 compares every Pokémon card in ``data/v5/cards.json`` with its Bulbapedia
 card page: HP, retreat cost, weakness, and each attack's name, damage and energy
 cost. Phase 2 fetches Limitless, our own scrape target, and phase 3 fetches
-Serebii, so every clash ends up with a verdict: our payload is wrong, Limitless
-is wrong, Bulbapedia is wrong, or the row stays unresolved.
+Serebii, so each clash ends up with a verdict: ``ours`` when Serebii backs
+Bulbapedia against us, ``bulbapedia`` when it backs us, and ``unresolved`` when
+it matches neither or could not be read. The Limitless value is recorded beside
+the others for inspection and never receives a verdict of its own.
 
 Usage:
     python scripts/audit_sources.py [--sets a1,pa] [--out audit.json]
