@@ -361,8 +361,8 @@ def build_expansion_entry(prefix, expansion_name, cards, artwork=None):
     return entry
 
 
-def update_expansions(set_code, expansion_name, cards):
-    r"""update_expansions(set_code, expansion_name, cards) -> list of dict
+def update_expansions(set_code, expansion_name, cards, artwork=None):
+    r"""update_expansions(set_code, expansion_name, cards, artwork=None) -> list of dict
 
     Build or update the entry for a set in the expansions index file
     at ``EXPANSIONS_JSON_PATH``. Creates the entry if it does not
@@ -381,6 +381,8 @@ def update_expansions(set_code, expansion_name, cards):
             (e.g. ``"Genetic Apex"``)
         cards (list of dict): all cards in the set. Each card must
             have ``pack``, ``release_date``, and ``set_code`` keys.
+        artwork (set of str, optional): pack ids with a webp and a png on
+            disk. Looked up when the caller does not supply one.
 
     Returns:
         list of dict: the pack objects for this expansion. Each dict
@@ -389,7 +391,7 @@ def update_expansions(set_code, expansion_name, cards):
     """
     prefix = set_code_to_prefix(set_code)
     expansions = _load_existing_json(EXPANSIONS_JSON_PATH)
-    entry = build_expansion_entry(prefix, expansion_name, cards)
+    entry = build_expansion_entry(prefix, expansion_name, cards, artwork)
 
     existing = next((e for e in expansions if e["id"] == prefix), None)
     if existing:

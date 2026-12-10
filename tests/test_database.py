@@ -9,6 +9,7 @@ import pytest
 
 import database
 import projections
+import set_writer
 import utils
 from constants import PROMO_SET_RELEASES
 from utils import minified_path, write_json_pair
@@ -250,6 +251,14 @@ class TestUpdateExpansions:
         packs = update_expansions("A1", "Genetic Apex", [card("a1-001", pack="Mewtwo")])
         assert packs[0]["image"].endswith("/webp/packs/a1-mewtwo.webp")
         assert packs[0]["image_png"].endswith("/png/packs/a1-mewtwo.png")
+
+    def test_the_single_set_writer_checks_artwork_before_writing(self, v5_dir, monkeypatch):
+        monkeypatch.setattr(set_writer, "pack_artwork",
+                            lambda: (_ for _ in ()).throw(RuntimeError("no pack artwork")))
+        monkeypatch.setattr(set_writer, "validate_schema", lambda *args, **kwargs: None)
+        with pytest.raises(RuntimeError, match="no pack artwork"):
+            set_writer.V5Writer("A1", "Genetic Apex").write([card("a1-001")])
+        assert not (v5_dir / "a1").exists()
 
     def test_a_promo_pack_shows_artwork_when_the_file_exists(self, v5_dir, monkeypatch):
         monkeypatch.setattr(database, "pack_artwork", lambda: {"pa-promov1"})

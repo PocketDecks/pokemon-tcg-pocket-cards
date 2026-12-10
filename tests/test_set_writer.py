@@ -41,13 +41,15 @@ class TestV5Writer:
         w = V5Writer("a1", "Genetic Apex")
         cards = [{"id": "a1-001"}]
         with patch("set_writer.validate_schema") as vs, \
+             patch("set_writer.pack_artwork", return_value={"a1-mewtwo"}) as pa, \
              patch("set_writer.write_set_file", return_value=2) as wsf, \
              patch("set_writer.update_expansions", return_value=["Mewtwo"]) as ue, \
              patch("set_writer._load_existing_json", return_value=[{"id": "a1"}]) as le:
             added, packs = w.write(cards)
         assert vs.call_count == 2
+        pa.assert_called_once_with()
         wsf.assert_called_once_with(cards)
-        ue.assert_called_once_with("a1", "Genetic Apex", cards)
+        ue.assert_called_once_with("a1", "Genetic Apex", cards, {"a1-mewtwo"})
         le.assert_called_once_with(EXPANSIONS_JSON_PATH)
         assert (added, packs) == (2, ["Mewtwo"])
 
