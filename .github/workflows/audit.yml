@@ -30,16 +30,22 @@ jobs:
 
       - name: Audit core values
         id: sources
-        run: |
-          status=0
-          python scripts/audit_sources.py --out audit.json --markdown audit.md --fail-on-ours || status=$?
-          if [ ! -f audit.md ]; then
-            echo "The audit did not finish, so it wrote no report. Read the workflow log for the error." > audit.md
-          fi
-          echo "status=$status" >> "$GITHUB_OUTPUT"
+        continue-on-error: true
+        run: python scripts/audit_sources.py --out audit.json --markdown audit.md
 
       - name: Audit text, illustrators and trainer classes
+        id: text
+        continue-on-error: true
         run: python scripts/audit_text.py --out audit_text.json --markdown audit_text.md
+
+      - name: Read the core counts
+        id: counts
+        run: |
+          if [ -f audit.json ]; then
+            echo "ours=$(python -c 'import json; print(json.load(open("audit.json"))["counts"]["ours"])')" >> "$GITHUB_OUTPUT"
+          else
+            echo "ours=" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Upload the reports
         if: always()
@@ -54,7 +60,7 @@ jobs:
           retention-days: 30
 
       - name: Open or update the audit issue
-        if: steps.sources.outputs.status != '0'
+        if: ${{ !cancelled() && steps.counts.outputs.ours != '' && steps.counts.outputs.ours != '0' }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -66,3 +72,7 @@ jobs:
             gh issue create --title "Source audit: our payload disagrees with two sources" \
               --body-file audit.md
           fi
+
+      - name: Fail when an audit did not finish
+        if: ${{ !cancelled() && (steps.sources.outcome == 'failure' || steps.text.outcome == 'failure') }}
+        run: exit 1
