@@ -251,6 +251,13 @@ class TestSelect:
 
 
 class TestMarkdown:
+    def test_the_header_names_which_sources_the_count_covers(self):
+        report = {"compared": 2, "missing": [], "counts": {"ours": 0, "bulbapedia": 0, "unresolved": 0},
+                  "mismatches": []}
+        body = audit.markdown(report)
+        assert "Compared 2 cards against Bulbapedia." in body
+        assert "Every clash was then put to Limitless and Serebii." in body
+
     def test_only_rows_attributed_to_us_are_listed(self):
         report = {"compared": 2, "missing": [], "counts": {"ours": 1, "bulbapedia": 1, "unresolved": 0},
                   "mismatches": [

@@ -460,7 +460,8 @@ def markdown(report):
     """Render the report as the body of a scheduled audit issue."""
     counts = report["counts"]
     lines = [
-        f"Compared {report['compared']} cards against Bulbapedia, Limitless and Serebii.",
+        f"Compared {report['compared']} cards against Bulbapedia.",
+        "Every clash was then put to Limitless and Serebii.",
         "",
         f"- our payload is wrong: {counts['ours']}",
         f"- Bulbapedia is wrong: {counts['bulbapedia']}",
