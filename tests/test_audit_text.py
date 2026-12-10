@@ -126,6 +126,15 @@ class TestPokemon:
 }}"""
         assert audit.check_pokemon(card, audit.parse_pokemon(page)) == []
 
+    def test_one_and_a_number_are_the_same_count(self):
+        card = dict(self.CARD, attacks={"1": {"effect": "Switch with 1 of your Benched Pokémon."},
+                                        "2": {"effect": None}})
+        page = """{{Cardtext/Attack/Pocket
+| name = Switch
+| effect = Switch with one of your Benched Pokémon.
+}}"""
+        assert audit.check_pokemon(card, audit.parse_pokemon(page)) == []
+
     def test_a_matching_artist_is_not_a_finding(self):
         page = "| illustrator = Nisota Niso\n"
         assert audit.check_pokemon(self.CARD, audit.parse_pokemon(page)) == []

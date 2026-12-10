@@ -160,11 +160,11 @@ def parse_trainer(text):
 
 
 NUMBERS = re.compile(r"\d+")
-ARTICLES = re.compile(r"\b(?:a|an)\b", re.I)
+ARTICLES = re.compile(r"\b(?:a|an|one)\b", re.I)
 
 
 def numbers(text):
-    """The numbers in a text, reading ``a`` and ``an`` as one."""
+    """The numbers in a text, reading ``a``, ``an`` and ``one`` as one."""
     return NUMBERS.findall(ARTICLES.sub("1", text))
 
 
