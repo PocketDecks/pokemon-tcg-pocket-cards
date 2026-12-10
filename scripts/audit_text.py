@@ -179,6 +179,7 @@ def parse_trainer(text):
     fields = params(found[0]) if found else {}
     return {"class": (fields.get("class") or "").strip() or None,
             "effect": plain(fields.get("effect", "")),
+            "recognised": bool(found),
             "illustrators": illustrators(text)}
 
 
@@ -293,6 +294,8 @@ def check_trainer(card, wiki):
     effect = plain(card.get("card_text") or "")
     if wiki["effect"] and (not effect or differs(effect, wiki["effect"], 0.9)):
         issues.append(["text", effect, wiki["effect"]])
+    elif effect and wiki.get("recognised") and not wiki["effect"]:
+        issues.append(["text", effect, ""])
     artist = artist_issue(card, wiki)
     if artist:
         issues.append(artist)

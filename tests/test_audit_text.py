@@ -126,6 +126,14 @@ class TestTrainer:
         assert audit.check_trainer(card, {"class": "Item", "effect": "Draw a card."}) == [
             ["text", "", "Draw a card."]]
 
+    def test_text_only_the_payload_has_is_a_finding(self):
+        card = {"id": "a1-100", "type": "Trainer", "subtype": "Item", "card_text": "Draw a card."}
+        page = """{{TCGTrainerText
+| class = Item
+| effect =
+}}"""
+        assert audit.check_trainer(card, audit.parse_trainer(page)) == [["text", "Draw a card.", ""]]
+
     def test_a_trainer_credit_is_checked_too(self):
         card = {"id": "a1-216", "type": "Trainer", "subtype": "Item", "card_text": None,
                 "artist": "Ken Sugimori"}
