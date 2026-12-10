@@ -18,6 +18,17 @@ class TestFetchPages:
             audit.fetch_pages({"Bulbasaur (Genetic Apex 1)": {}})
 
 
+class TestSelect:
+    CARDS = [{"set_code": "a1"}, {"set_code": "pa"}]
+
+    def test_a_known_code_keeps_its_cards(self):
+        assert audit.select(self.CARDS, {"pa"}) == [{"set_code": "pa"}]
+
+    def test_an_unknown_code_stops_the_run(self):
+        with pytest.raises(SystemExit, match="typo"):
+            audit.select(self.CARDS, {"a1", "typo"})
+
+
 class TestIllustrators:
     def test_a_tight_field_is_read(self):
         assert audit.illustrators("|illustrator=Asako Ito|") == {"Asako Ito"}

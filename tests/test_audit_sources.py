@@ -175,6 +175,20 @@ class TestFetchPages:
             audit.fetch_pages({"Bulbasaur (Genetic Apex 1)": {}})
 
 
+class TestSelect:
+    CARDS = [{"set_code": "a1"}, {"set_code": "pa"}]
+
+    def test_a_known_code_keeps_its_cards(self):
+        assert audit.select(self.CARDS, {"pa"}) == [{"set_code": "pa"}]
+
+    def test_no_code_keeps_every_card(self):
+        assert audit.select(self.CARDS, set()) == self.CARDS
+
+    def test_an_unknown_code_stops_the_run(self):
+        with pytest.raises(SystemExit, match="typo"):
+            audit.select(self.CARDS, {"a1", "typo"})
+
+
 class TestMarkdown:
     def test_only_rows_attributed_to_us_are_listed(self):
         report = {"compared": 2, "missing": [], "counts": {"ours": 1, "bulbapedia": 1, "unresolved": 0},

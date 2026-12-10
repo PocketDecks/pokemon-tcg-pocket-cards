@@ -419,6 +419,14 @@ def markdown(report):
     return "\n".join(lines) + "\n"
 
 
+def select(cards, wanted):
+    """The cards whose set was asked for, refusing a set code no card carries."""
+    unknown = sorted(wanted - {card["set_code"] for card in cards})
+    if unknown:
+        raise SystemExit(f"unknown set code: {', '.join(unknown)}")
+    return [card for card in cards if not wanted or card["set_code"] in wanted]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", default="data/v5/cards.json")
@@ -433,9 +441,7 @@ def main():
 
     cards = json.loads(Path(args.data).read_text(encoding="utf-8"))
     wanted = {code.strip() for code in args.sets.split(",") if code.strip()}
-    cards = [card for card in cards if card["type"] != "Trainer"]
-    if wanted:
-        cards = [card for card in cards if card["set_code"] in wanted]
+    cards = [card for card in select(cards, wanted) if card["type"] != "Trainer"]
 
     titles = {}
     for card in cards:
