@@ -334,6 +334,26 @@ def named_attack_diffs(ours, theirs):
     return out
 
 
+def paired_attacks(ours, theirs):
+    """Pair our attacks with the source's by name, whatever order it printed.
+
+    ``None`` means the names are duplicated or do not line up, so the caller
+    falls back to the printed order.
+    """
+    mine = [attack["name"].lower() for attack in ours["attacks"]]
+    other = [attack["name"].lower() for attack in theirs["attacks"]]
+    if len(set(mine)) != len(mine) or len(set(other)) != len(other):
+        return None
+    by_name = {attack["name"].lower(): attack for attack in theirs["attacks"]}
+    pairs = []
+    for index, attack in enumerate(ours["attacks"], 1):
+        match = by_name.get(attack["name"].lower())
+        if match is None:
+            return None
+        pairs.append((index, attack, match))
+    return pairs
+
+
 def diff(ours, theirs):
     """List the fields where our payload and a source disagree."""
     out = []
@@ -346,7 +366,11 @@ def diff(ours, theirs):
     if len(ours["attacks"]) != len(theirs["attacks"]):
         out.append(["attacks", len(ours["attacks"]), len(theirs["attacks"])])
         return out + named_attack_diffs(ours, theirs)
-    for index, (mine, other) in enumerate(zip(ours["attacks"], theirs["attacks"]), 1):
+    pairs = paired_attacks(ours, theirs)
+    if pairs is None:
+        pairs = [(index, mine, other)
+                 for index, (mine, other) in enumerate(zip(ours["attacks"], theirs["attacks"]), 1)]
+    for index, mine, other in pairs:
         out.extend(attack_diffs(index, mine, other))
     return out
 
@@ -372,8 +396,6 @@ def votes(field, ours, wiki, limitless, serebii):
             continue
         attacks = view.get("attacks") or []
         match = next((a for a in attacks if name and a["name"].lower() == name.lower()), None)
-        if match is None and slot < len(attacks):
-            match = attacks[slot]
         out[source] = match.get(attribute) if match else None
     return out
 

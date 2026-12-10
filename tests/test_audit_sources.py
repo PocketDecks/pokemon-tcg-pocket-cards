@@ -141,6 +141,19 @@ class TestVerdicts:
         theirs = dict(WIKI, attacks=[{"name": "Lick", "damage": 20, "cost": "PP"}])
         assert audit.verdicts(ours, theirs, ours, ours) == {"attack1.cost": "bulbapedia"}
 
+    def test_attacks_printed_in_reverse_order_are_paired_by_name(self):
+        ours = view(attacks={"1": {"name": "Razor Leaf", "damage": 60, "cost": "GC"},
+                             "2": {"name": "Giant Bloom", "damage": 100, "cost": "GGC"}})
+        theirs = dict(WIKI, attacks=[{"name": "Giant Bloom", "damage": 100, "cost": "GGC"},
+                                     {"name": "Razor Leaf", "damage": 60, "cost": "GC"}])
+        assert audit.diff(ours, theirs) == []
+
+    def test_a_different_attack_never_corroborates_a_value(self):
+        ours = view(attacks={"1": {"name": "Razor Leaf", "damage": 60, "cost": "GC"}})
+        theirs = dict(WIKI, attacks=[{"name": "Razor Leaf", "damage": 100, "cost": "GC"}])
+        serebii = dict(WIKI, attacks=[{"name": "Giant Bloom", "damage": 100, "cost": "GGC"}])
+        assert audit.verdicts(ours, theirs, ours, serebii) == {"attack1.damage": "unresolved"}
+
 
 class TestSerebii:
     PAGE = """<table>
