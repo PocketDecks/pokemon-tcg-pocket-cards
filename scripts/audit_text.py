@@ -223,8 +223,9 @@ def differs(mine, theirs, threshold):
 def check_pokemon(card, wiki):
     """Compare one Pokémon card with its parsed page and list the review rows."""
     issues = []
-    if wiki["stage"] and card.get("stage") and plain(wiki["stage"]).lower() != card["stage"].lower():
-        issues.append(["stage", card["stage"], wiki["stage"]])
+    mine_stage = (card.get("stage") or "").strip()
+    if wiki["stage"] and mine_stage.lower() != plain(wiki["stage"]).lower():
+        issues.append(["stage", mine_stage, wiki["stage"]])
     ability = card.get("ability") or {}
     mine = plain(ability.get("name") or "")
     if wiki["ability"] and (not mine or differs(mine, wiki["ability"], 0.85)):

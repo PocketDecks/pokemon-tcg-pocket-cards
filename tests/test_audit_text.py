@@ -252,3 +252,8 @@ class TestPokemon:
     def test_a_wrong_stage_is_reported(self):
         page = "{{TCG Card Infobox/Pokémon/Pocket\n| evo stage = Stage 1\n}}"
         assert audit.check_pokemon(self.CARD, audit.parse_pokemon(page))[0] == ["stage", "Basic", "Stage 1"]
+
+    def test_a_stage_only_the_page_has_is_reported(self):
+        card = dict(self.CARD, stage="")
+        page = "{{TCG Card Infobox/Pokémon/Pocket\n| evo stage = Stage 1\n}}"
+        assert audit.check_pokemon(card, audit.parse_pokemon(page))[0] == ["stage", "", "Stage 1"]
