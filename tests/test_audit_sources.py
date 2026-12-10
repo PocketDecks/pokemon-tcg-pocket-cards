@@ -95,6 +95,12 @@ class TestVerdicts:
                                      {"name": "Bite", "damage": 50, "cost": "C"}])
         assert list(audit.verdicts(ours, theirs, ours, None)) == ["attack2.damage"]
 
+    def test_an_attack_count_clash_is_voted_on_the_counts(self):
+        ours = view(attacks={"1": {"name": "Lick", "damage": 20, "cost": "P"}})
+        theirs = dict(WIKI, attacks=[{"name": "Lick", "damage": 20, "cost": "P"},
+                                     {"name": "Bite", "damage": 40, "cost": "C"}])
+        assert audit.verdicts(ours, theirs, theirs, theirs) == {"attacks": "ours"}
+
     def test_a_cost_clash_is_voted_on_its_letters(self):
         ours = view(attacks={"1": {"name": "Lick", "damage": 20, "cost": "P"}})
         theirs = dict(WIKI, attacks=[{"name": "Lick", "damage": 20, "cost": "PP"}])

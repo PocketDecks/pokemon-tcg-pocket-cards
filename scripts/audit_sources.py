@@ -332,6 +332,9 @@ def votes(field, ours, wiki, limitless, serebii):
     for name, view in sources.items():
         if not view:
             continue
+        if field == "attacks":
+            out[name] = len(view.get("attacks") or [])
+            continue
         if len(parts) == 2 and parts[0].startswith("attack"):
             index = int(parts[0].replace("attack", "")) - 1
             attacks = view.get("attacks") or []
