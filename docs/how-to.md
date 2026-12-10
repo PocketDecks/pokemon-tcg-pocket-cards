@@ -16,7 +16,7 @@ Promo sets add cards over time. Running the command for a promo set re-scrapes t
 python3 scripts/add_expansion.py pb
 ```
 
-Promo cards carry no release date and the game gives the series no booster, so the expansions entry fills both gaps. The series date comes from `PROMO_SET_RELEASES` in `scripts/constants.py`, which mirrors Bulbapedia. A promo pack shows artwork only when both `images/webp/packs/<id>.webp` and `images/png/packs/<id>.png` exist, and the pack downloader fills those files from Serebii.
+Promo cards carry no release date and the game gives the series no booster, so the expansions entry fills both gaps. The series date comes from `PROMO_SET_RELEASES` in `scripts/constants.py`, which mirrors Bulbapedia. A promo pack shows artwork only when both `images/webp/packs/<id>.webp` and `images/png/packs/<id>.png` exist before the index is rebuilt: the downloader skips any pack whose entry has no artwork, so it cannot fill in the first copy.
 
 ## Cross-check the sources
 
