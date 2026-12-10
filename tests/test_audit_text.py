@@ -153,6 +153,17 @@ class TestPokemon:
         assert ["effect1", "The Defending Pokémon can retreat.",
                 "The Defending Pokémon can't retreat."] in issues
 
+    def test_a_changed_energy_symbol_is_a_finding(self):
+        card = dict(self.CARD, attacks={"1": {"effect": "Discard a [R] Energy from this Pokémon."},
+                                        "2": {"effect": None}})
+        page = """{{Cardtext/Attack/Pocket
+| name = Toasty Toss
+| effect = Discard a {{e|Water}} Energy from this Pokémon.
+}}"""
+        assert audit.check_pokemon(card, audit.parse_pokemon(page)) == [
+            ["effect1", "Discard a [R] Energy from this Pokémon.",
+             "Discard a [W] Energy from this Pokémon."]]
+
     def test_a_number_and_an_article_are_the_same_count(self):
         card = dict(self.CARD, attacks={"1": {"effect": "Draw 1 card."}, "2": {"effect": None}})
         page = """{{Cardtext/Attack/Pocket

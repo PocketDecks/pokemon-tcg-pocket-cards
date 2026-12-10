@@ -194,6 +194,7 @@ def artist_issue(card, wiki):
 
 
 NUMBERS = re.compile(r"\d+")
+ENERGY_TOKEN = re.compile(r"\[[A-Z]\]")
 ARTICLES = re.compile(r"\b(?:a|an|one)\b", re.I)
 NEGATION = re.compile(r"\b(?:can't|cannot|can not|don't|doesn't|isn't|aren't|won't|no|not)\b", re.I)
 
@@ -203,9 +204,16 @@ def numbers(text):
     return NUMBERS.findall(ARTICLES.sub("1", text))
 
 
+def energy_tokens(text):
+    """The energy symbols in a text, in printed order."""
+    return ENERGY_TOKEN.findall(text)
+
+
 def differs(mine, theirs, threshold):
-    """True when two texts disagree, including a changed number or a lost negation."""
+    """True when two texts disagree, including a changed number, energy or negation."""
     if numbers(mine) != numbers(theirs):
+        return True
+    if energy_tokens(mine) != energy_tokens(theirs):
         return True
     if len(NEGATION.findall(mine)) != len(NEGATION.findall(theirs)):
         return True
