@@ -104702,7 +104702,7 @@
     "type": "Pokémon",
     "subtype": "Colorless",
     "stage": "Basic",
-    "health": 60,
+    "health": 50,
     "retreat": 1,
     "weakness": "Fighting",
     "ability": {
