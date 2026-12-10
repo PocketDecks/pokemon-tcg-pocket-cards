@@ -1,0 +1,273 @@
+#!/usr/bin/env python3
+"""Second-pass audit: stage, ability, effect text, illustrator and trainer subtype.
+
+Companion to ``audit_sources.py``, which covers HP, retreat, weakness and attack
+values. Every row here is a review item rather than a finding: Bulbapedia's
+tabbed illustrator list covers every print on a combined page, and its effect
+text keeps wiki markup the normaliser can flatten differently.
+
+Usage:
+    python scripts/audit_text.py [--data data/v5/cards.json] [--out audit_text.json]
+                                 [--markdown audit_text.md]
+"""
+import argparse
+import json
+import re
+import sys
+import time
+import unicodedata
+import urllib.parse
+import urllib.request
+from difflib import SequenceMatcher
+from pathlib import Path
+
+API = "https://bulbapedia.bulbagarden.net/w/api.php"
+UA = "pokemon-tcg-pocket-cards/1.0 (dataset audit)"
+BATCH = 50
+ENERGY = {"Grass": "G", "Fire": "R", "Water": "W", "Lightning": "L", "Psychic": "P",
+          "Fighting": "F", "Darkness": "D", "Metal": "M", "Dragon": "N", "Colorless": "C"}
+SUBTYPES = {"Tool": "Tool", "Pokémon Tool": "Tool"}
+
+
+def canonical_subtype(name):
+    """Fold the two names Bulbapedia and the payload use for a Tool card."""
+    return SUBTYPES.get((name or "").strip(), (name or "").strip())
+
+
+def get(url):
+    """Fetch a URL as text."""
+    request = urllib.request.Request(url, headers={"User-Agent": UA})
+    with urllib.request.urlopen(request, timeout=90) as response:
+        return response.read().decode("utf-8", "replace")
+
+
+def api(params):
+    """Call the Bulbapedia API with the shared JSON and maxlag parameters."""
+    query = dict(params, format="json", formatversion="2", maxlag="5")
+    return json.loads(get(API + "?" + urllib.parse.urlencode(query)), strict=False)
+
+
+def blocks(text, name):
+    """Return every complete ``{{name ...}}`` block, nested braces included."""
+    out = []
+    for match in re.finditer(r"\{\{" + re.escape(name), text):
+        depth = 0
+        for index in range(match.start(), len(text) - 1):
+            pair = text[index:index + 2]
+            if pair == "{{":
+                depth += 1
+            elif pair == "}}":
+                depth -= 1
+                if depth == 0:
+                    out.append(text[match.start():index + 2])
+                    break
+    return out
+
+
+def params(block):
+    """Split a template block into its top-level ``|key=value`` fields.
+
+    A pipe inside ``{{...}}`` or inside a ``[[...]]`` link belongs to the value,
+    not to the template, so both are skipped when splitting.
+    """
+    body = block[2:-2]
+    fields, brace, link, chunk = {}, 0, 0, []
+    index = 0
+    while index < len(body):
+        pair = body[index:index + 2]
+        if pair == "{{":
+            brace += 1
+        elif pair == "}}":
+            brace -= 1
+        elif pair == "[[":
+            link += 1
+        elif pair == "]]":
+            link -= 1
+        char = body[index]
+        if char == "|" and brace == 0 and link == 0:
+            part = "".join(chunk)
+            chunk = []
+            if "=" in part:
+                key, _, value = part.partition("=")
+                fields[key.strip()] = value.strip()
+        else:
+            chunk.append(char)
+        index += 1
+    part = "".join(chunk)
+    if "=" in part:
+        key, _, value = part.partition("=")
+        fields[key.strip()] = value.strip()
+    return fields
+
+
+def tcg_label(block):
+    """The visible label of a ``{{TCG ...}}`` or ``{{DL ...}}`` link, without markup."""
+    label = block[2:-2].split("|")[-1].strip()
+    label = re.sub(r"</?big>", "", label)
+    return re.sub(r"'{2,}", "", label).strip()
+
+
+def plain(text):
+    """Flatten wikitext to comparable prose, keeping energy costs bracketed."""
+    text = re.sub(r"\{\{TCG Icon[^{}]*\}\}", "", text)
+    text = re.sub(r"\{\{(?:TCG|DL|cat|ct)[^{}]*\}\}", lambda m: tcg_label(m.group(0)), text)
+    text = re.sub(r"\{\{e\|([^}|]+)\}\}",
+                  lambda m: "[" + ENERGY.get(m.group(1).strip(), m.group(1).strip()) + "]", text)
+    text = re.sub(r"\{\{([^{}|]+)\|([^{}]*)\}\}", r"\2", text)
+    text = re.sub(r"\{\{([^{}]*)\}\}", r"\1", text)
+    text = re.sub(r"\[\[:?[^\]|]*\|([^\]]*)\]\]", r"\1", text)
+    text = re.sub(r"\[\[:?([^\]]*)\]\]", r"\1", text)
+    text = re.sub(r"</?big>", "", text)
+    text = text.replace("''", "").replace("<br>", " ").replace("<br/>", " ")
+    text = text.replace("–", "-").replace("—", "-").replace("’", "'").replace("‘", "'")
+    text = unicodedata.normalize("NFKC", text)
+    text = re.sub(r"\[\s*([A-Z])\s*\]", r"[\1]", text)
+    return " ".join(text.split()).strip()
+
+
+def illustrators(text):
+    """Every illustrator named on the page, including one per print tab.
+
+    Bulbapedia writes the field as ``|illustrator=Name`` or ``| illustrator = Name``.
+    """
+    found = set()
+    for value in re.findall(r"\|\s*illustrator\s*=\s*([^\n|]+)", text):
+        name = plain(value)
+        if name:
+            found.add(name)
+    return found
+
+
+def parse_pokemon(text):
+    """Read stage, ability name, attack effects and illustrators from a card page."""
+    info_box = blocks(text, "TCG Card Infobox/Pokémon/Pocket")
+    info = params(info_box[0]) if info_box else {}
+    out = {"stage": info.get("evo stage") or None, "ability": None,
+           "effects": [], "illustrators": illustrators(text)}
+    for block in blocks(text, "Cardtext/Ability/Pocket"):
+        out["ability"] = plain(params(block).get("name", "")) or None
+    for block in blocks(text, "Cardtext/Attack/Pocket"):
+        out["effects"].append(plain(params(block).get("effect", "")))
+    return out
+
+
+def parse_trainer(text):
+    """Read the card class and effect text from a trainer page."""
+    found = blocks(text, "TCGTrainerText")
+    fields = params(found[0]) if found else {}
+    return {"class": (fields.get("class") or "").strip() or None,
+            "effect": plain(fields.get("effect", ""))}
+
+
+def similar(left, right, threshold):
+    """True when two strings fall below the given similarity ratio."""
+    return SequenceMatcher(None, left.lower(), right.lower()).ratio() < threshold
+
+
+def check_pokemon(card, wiki):
+    """Compare one Pokémon card with its parsed page and list the review rows."""
+    issues = []
+    if wiki["stage"] and card.get("stage") and plain(wiki["stage"]).lower() != card["stage"].lower():
+        issues.append(["stage", card["stage"], wiki["stage"]])
+    ability = card.get("ability") or {}
+    mine = plain(ability.get("name") or "")
+    if wiki["ability"] and mine and similar(mine, wiki["ability"], 0.85):
+        issues.append(["ability", mine, wiki["ability"]])
+    effects = [plain((card.get("attacks") or {}).get(slot, {}).get("effect") or "") for slot in ("1", "2")]
+    effects = [effect for effect in effects if effect]
+    theirs = [effect for effect in wiki["effects"] if effect]
+    if len(effects) == len(theirs):
+        for index, (mine_effect, their_effect) in enumerate(zip(effects, theirs), 1):
+            if similar(mine_effect, their_effect, 0.9):
+                issues.append([f"effect{index}", mine_effect, their_effect])
+    artist = card.get("artist")
+    if artist and wiki["illustrators"]:
+        if plain(artist).lower() not in {name.lower() for name in wiki["illustrators"]}:
+            issues.append(["artist", artist, sorted(wiki["illustrators"])])
+    return issues
+
+
+def check_trainer(card, wiki):
+    """Compare one trainer card with its parsed page and list the review rows."""
+    issues = []
+    mine = (card.get("subtype") or "").strip()
+    theirs = wiki["class"]
+    if theirs and mine and canonical_subtype(mine).lower() != canonical_subtype(theirs).lower():
+        issues.append(["subtype", mine, theirs])
+    effect = plain(card.get("card_text") or "")
+    if theirs is not None and wiki["effect"] and effect and similar(effect, wiki["effect"], 0.9):
+        issues.append(["text", effect, wiki["effect"]])
+    return issues
+
+
+def fetch_pages(titles):
+    """Fetch Bulbapedia wikitext for every title, following redirects."""
+    pages, names = {}, list(titles)
+    for start in range(0, len(names), BATCH):
+        chunk = names[start:start + BATCH]
+        data = api({"action": "query", "prop": "revisions", "rvprop": "content",
+                    "rvslots": "main", "redirects": "1", "titles": "|".join(chunk)})
+        query = data["query"]
+        for page in query.get("pages", []):
+            if "missing" in page:
+                continue
+            pages[page["title"]] = page["revisions"][0]["slots"]["main"]["content"]
+        for redirect in query.get("redirects", []):
+            pages[redirect["from"]] = pages.get(redirect["to"])
+        for normal in query.get("normalized", []):
+            pages[normal["from"]] = pages.get(normal["to"])
+        print(f"  {min(start + BATCH, len(names))}/{len(names)}", file=sys.stderr)
+        time.sleep(0.3)
+    return pages
+
+
+def markdown(report):
+    """Render the review rows as the body of a scheduled audit issue."""
+    lines = [f"Checked {report['compared']} cards; {len(report['rows'])} need a look.", ""]
+    for row in report["rows"]:
+        fields = ", ".join(f"`{field}` {mine!r} to {theirs!r}" for field, mine, theirs in row["issues"])
+        title = row["title"].replace(" ", "_")
+        lines.append(f"- {row['id']}: [{row['title']}](https://bulbapedia.bulbagarden.net/wiki/{title}): {fields}")
+    return "\n".join(lines) + "\n"
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--data", default="data/v5/cards.json")
+    parser.add_argument("--sets", default="")
+    parser.add_argument("--out", default="audit_text.json")
+    parser.add_argument("--markdown", default="")
+    args = parser.parse_args()
+
+    cards = json.loads(Path(args.data).read_text(encoding="utf-8"))
+    wanted = {code.strip() for code in args.sets.split(",") if code.strip()}
+    if wanted:
+        cards = [card for card in cards if card["set_code"] in wanted]
+    titles = {}
+    for card in cards:
+        number = int(card["id"].split("-")[1])
+        titles[f"{card['name']} ({card['set_name']} {number})"] = card
+    pages = fetch_pages(titles)
+
+    report = {"compared": 0, "missing": [], "rows": []}
+    for title, card in titles.items():
+        text = pages.get(title)
+        if not text:
+            report["missing"].append({"id": card["id"], "title": title})
+            continue
+        report["compared"] += 1
+        issues = (check_trainer(card, parse_trainer(text)) if card["type"] == "Trainer"
+                  else check_pokemon(card, parse_pokemon(text)))
+        if issues:
+            report["rows"].append({"id": card["id"], "title": title, "issues": issues})
+
+    Path(args.out).write_text(json.dumps(report, indent=1, ensure_ascii=False), encoding="utf-8")
+    if args.markdown:
+        Path(args.markdown).write_text(markdown(report), encoding="utf-8")
+    print(json.dumps({"compared": report["compared"], "missing": len(report["missing"]),
+                      "rows": len(report["rows"])}, indent=1))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

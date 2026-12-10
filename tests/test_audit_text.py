@@ -1,0 +1,95 @@
+"""The text audit's parsers and comparisons.
+
+Bulbapedia writes its illustrator field with spaces around the equals sign on
+some pages and without on others, and a trainer's class reads ``Pokémon Tool``
+where the payload says ``Tool``. Both were reported as findings until the
+parsers learned them, so both are pinned here.
+"""
+import audit_text as audit
+
+
+class TestIllustrators:
+    def test_a_tight_field_is_read(self):
+        assert audit.illustrators("|illustrator=Asako Ito|") == {"Asako Ito"}
+
+    def test_a_spaced_field_is_read(self):
+        assert audit.illustrators("| illustrator = Akira Komayama\n") == {"Akira Komayama"}
+
+    def test_every_print_tab_contributes_a_name(self):
+        page = """|illustrator = PLANETA Yamashita
+| tab caption = Ultra Rare
+|illustrator = toriyufu
+"""
+        assert audit.illustrators(page) == {"PLANETA Yamashita", "toriyufu"}
+
+
+class TestPlain:
+    def test_energy_templates_become_bracketed_letters(self):
+        assert audit.plain("Heal 50 from your {{e|Grass}} Pokémon.") == "Heal 50 from your [G] Pokémon."
+
+    def test_a_spaced_payload_letter_matches_the_template_form(self):
+        assert audit.plain("[ G ] Pokémon") == audit.plain("{{e|Grass}} Pokémon")
+
+    def test_a_link_keeps_its_label(self):
+        assert audit.plain("Discard a [[Energy (TCG)|Energy]] card") == "Discard a Energy card"
+
+    def test_a_tcg_id_template_keeps_its_last_parameter(self):
+        text = "Put your {{TCG ID|Mew (TCG Pocket)|Mew ex|Mew '''''<big>ex</big>'''''}} into your hand."
+        assert audit.plain(text) == "Put your Mew ex into your hand."
+
+    def test_a_tcg_icon_is_dropped(self):
+        assert audit.plain("Lapras{{TCG Icon|ex}}") == "Lapras"
+
+    def test_a_disambiguation_link_keeps_its_label(self):
+        text = "Put your {{DL|Mew (TCG Pocket)|Mew ex|Mew '''''<big>ex</big>'''''}} into your hand."
+        assert audit.plain(text) == "Put your Mew ex into your hand."
+
+    def test_a_category_link_keeps_its_label(self):
+        text = "used {{cat|TCG Pocket cards with Sweets Relay|Sweets Relay}} during your last turn"
+        assert audit.plain(text) == "used Sweets Relay during your last turn"
+
+
+class TestTrainer:
+    PAGE = """{{TCGTrainerText
+| class = Supporter
+| effect = Heal 50 damage from 1 of your {{e|Grass}} Pokémon.
+}}"""
+
+    def test_a_pipe_inside_a_link_stays_in_the_effect(self):
+        page = """{{Cardtext/Attack/Pocket
+| name = Sweets Relay
+| effect = If 1 of your Pokémon used [[:Category:TCG Pocket cards with Sweets Relay|Sweets Relay]] this turn.
+}}"""
+        block = audit.blocks(page, "Cardtext/Attack/Pocket")[0]
+        assert audit.params(block)["effect"].endswith("this turn.")
+
+    def test_the_class_and_effect_are_read(self):
+        wiki = audit.parse_trainer(self.PAGE)
+        assert wiki["class"] == "Supporter"
+        assert wiki["effect"] == "Heal 50 damage from 1 of your [G] Pokémon."
+
+    def test_a_tool_subtype_is_not_a_mismatch(self):
+        card = {"id": "a1-100", "type": "Trainer", "subtype": "Tool", "card_text": "Attach to a Pokémon."}
+        for name in ("Tool", "Pokémon Tool"):
+            assert audit.check_trainer(card, {"class": name, "effect": "Attach to a Pokémon."}) == []
+
+    def test_a_wrong_class_is_reported(self):
+        card = {"id": "a1-100", "type": "Trainer", "subtype": "Item", "card_text": None}
+        assert audit.check_trainer(card, {"class": "Supporter", "effect": ""}) == [["subtype", "Item", "Supporter"]]
+
+
+class TestPokemon:
+    CARD = {"id": "a1-121", "type": "Pokémon", "stage": "Basic", "artist": "Nisota Niso",
+            "ability": {"name": None}, "attacks": {"1": {"effect": None}, "2": {"effect": None}}}
+
+    def test_a_matching_artist_is_not_a_finding(self):
+        page = "| illustrator = Nisota Niso\n"
+        assert audit.check_pokemon(self.CARD, audit.parse_pokemon(page)) == []
+
+    def test_an_artist_missing_from_every_print_tab_is_a_finding(self):
+        page = "| illustrator = Asako Ito\n"
+        assert audit.check_pokemon(self.CARD, audit.parse_pokemon(page)) == [["artist", "Nisota Niso", ["Asako Ito"]]]
+
+    def test_a_wrong_stage_is_reported(self):
+        page = "{{TCG Card Infobox/Pokémon/Pocket\n| evo stage = Stage 1\n}}"
+        assert audit.check_pokemon(self.CARD, audit.parse_pokemon(page))[0] == ["stage", "Basic", "Stage 1"]

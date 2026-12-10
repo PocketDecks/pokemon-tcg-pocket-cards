@@ -29,7 +29,7 @@ The **[V5](../data/v5/cards.min.json)** dataset is an array of card objects. The
 | `weakness`           | string  | The energy type the Pokémon is weak to.                                                                                                                         |
 | `ability`            | object  | Contains `exists` (boolean), `name` (string), and `effect` (string).                                                                                            |
 | `card_text`          | string  | The mechanical rules text for Trainer cards.                                                                                                                    |
-| `attacks`            | object  | Contains keys `1` and `2`. Each holds `cost`, `name`, `damage` (integer), and `effect` (string).                                                                 |
+| `attacks`            | object  | Contains keys `1` and `2`. Each holds `cost`, `name`, `damage` (integer), and `effect` (string). A free attack carries `cost` of `"0"`, which is how the scrape renders the zero-energy symbol. |
 | `points`             | integer | Points awarded to the opponent when knocked out (1, 2, or 3).                                                                                                   |
 | `deckBuilderNr`      | integer | The internal integer used by the game client for deck rendering.                                                                                                |
 | `artist`             | string  | The credited illustrator.                                                                                                                                       |

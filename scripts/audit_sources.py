@@ -1,0 +1,460 @@
+#!/usr/bin/env python3
+"""Cross-check the shipped card values against Bulbapedia, Limitless and Serebii.
+
+Phase 1 compares every Pokémon card in ``data/v5/cards.json`` with its Bulbapedia
+card page: HP, retreat cost, weakness, and each attack's name, damage and energy
+cost. Phase 2 fetches Limitless, our own scrape target, and phase 3 fetches
+Serebii, so every clash ends up with a verdict: our payload is wrong, Limitless
+is wrong, Bulbapedia is wrong, or the row stays unresolved.
+
+Usage:
+    python scripts/audit_sources.py [--sets a1,pa] [--out audit.json]
+                                    [--markdown audit.md] [--fail-on-ours]
+"""
+import argparse
+import json
+import re
+import sys
+import time
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+from bs4 import BeautifulSoup
+
+API = "https://bulbapedia.bulbagarden.net/w/api.php"
+LIMITLESS = "https://pocket.limitlesstcg.com/cards/{set}/{num}"
+SEREBII = "https://www.serebii.net/tcgpocket/{slug}/{num:03d}.shtml"
+UA = "pokemon-tcg-pocket-cards/1.0 (dataset audit)"
+LETTER = {
+    "Grass": "G", "Fire": "R", "Water": "W", "Lightning": "L", "Psychic": "P",
+    "Fighting": "F", "Darkness": "D", "Metal": "M", "Dragon": "N", "Colorless": "C",
+}
+ICON = {name.lower(): letter for name, letter in LETTER.items()}
+APOSTROPHES = str.maketrans({"’": "'", "‘": "'", "´": "'"})
+BATCH = 50
+ATTACK_FIELDS = ("name", "damage", "cost")
+
+
+def get(url, retries=3):
+    """Fetch a URL as text, retrying a few times before giving up."""
+    for attempt in range(retries):
+        try:
+            request = urllib.request.Request(url, headers={"User-Agent": UA})
+            with urllib.request.urlopen(request, timeout=60) as response:
+                return response.read().decode("utf-8", "replace")
+        except Exception:
+            if attempt == retries - 1:
+                raise
+            time.sleep(2 * (attempt + 1))
+    raise RuntimeError(f"no response from {url}")
+
+
+def api(params):
+    """Call the Bulbapedia API with the shared JSON and maxlag parameters."""
+    query = dict(params, format="json", formatversion="2", maxlag="5")
+    return json.loads(get(API + "?" + urllib.parse.urlencode(query)))
+
+
+def template_blocks(text, name):
+    """Return every complete ``{{name ...}}`` block, nested braces included."""
+    blocks = []
+    for match in re.finditer(r"\{\{" + re.escape(name), text):
+        depth = 0
+        for index in range(match.start(), len(text) - 1):
+            pair = text[index:index + 2]
+            if pair == "{{":
+                depth += 1
+            elif pair == "}}":
+                depth -= 1
+                if depth == 0:
+                    blocks.append(text[match.start():index + 2])
+                    break
+    return blocks
+
+
+def simple_params(block):
+    """Split a template block into its top-level ``|key=value`` fields.
+
+    A pipe inside ``{{...}}`` or inside a ``[[...]]`` link belongs to the value,
+    not to the template, so both are skipped when splitting.
+    """
+    body = block[2:-2]
+    fields, brace, link, chunk = {}, 0, 0, []
+    index = 0
+    while index < len(body):
+        pair = body[index:index + 2]
+        if pair == "{{":
+            brace += 1
+        elif pair == "}}":
+            brace -= 1
+        elif pair == "[[":
+            link += 1
+        elif pair == "]]":
+            link -= 1
+        char = body[index]
+        if char == "|" and brace == 0 and link == 0:
+            part = "".join(chunk)
+            chunk = []
+            if "=" in part:
+                key, _, value = part.partition("=")
+                fields[key.strip()] = value.strip()
+        else:
+            chunk.append(char)
+        index += 1
+    part = "".join(chunk)
+    if "=" in part:
+        key, _, value = part.partition("=")
+        fields[key.strip()] = value.strip()
+    return fields
+
+
+def clean_name(text):
+    """Normalise apostrophes and strip wiki emphasis from a card or attack name."""
+    return text.translate(APOSTROPHES).replace("''", "").strip()
+
+
+COST_TOKEN = re.compile(r"\{\{repeat\|(.*?)\|(\d+)\}\}|\{\{e\|([^}|]+)")
+
+
+def energy_cost(cost_text):
+    """Expand a Bulbapedia cost field into energy letters, in printed order.
+
+    A repeated cost is written ``{{repeat|{{e|Colorless}}|4}}``, which a plain
+    ``{{e|...}}`` scan reads as one symbol, so the repeat is expanded first.
+    """
+    letters = []
+    for match in COST_TOKEN.finditer(cost_text):
+        if match.group(3):
+            letters.append(LETTER.get(match.group(3).strip(), "0"))
+            continue
+        unit = [LETTER.get(name.strip(), "0")
+                for name in re.findall(r"\{\{e\|([^}|]+)", match.group(1))]
+        letters.extend(unit * int(match.group(2)))
+    return "".join(letters)
+
+
+def bulbapedia_stats(text):
+    """Read HP, weakness, retreat and attacks from a Bulbapedia card page."""
+    stats = {"hp": None, "weakness": None, "retreat": None, "attacks": []}
+    infobox = template_blocks(text, "TCG Card Infobox/Pokémon/Pocket")
+    if infobox:
+        fields = simple_params(infobox[0])
+        if fields.get("hp", "").isdigit():
+            stats["hp"] = int(fields["hp"])
+        stats["weakness"] = fields.get("weakness") or None
+        retreat = fields.get("retreat cost", "")
+        if retreat.isdigit():
+            stats["retreat"] = int(retreat)
+    for block in template_blocks(text, "Cardtext/Attack/Pocket"):
+        fields = simple_params(block)
+        damage = re.sub(r"[^0-9]", "", fields.get("damage", ""))
+        stats["attacks"].append({
+            "name": clean_name(fields.get("name", "")),
+            "damage": int(damage) if damage else None,
+            "cost": energy_cost(fields.get("cost", "")),
+        })
+    return stats
+
+
+def limitless_code(set_code):
+    """Map a repo set code (``pa``) to the code Limitless uses (``P-A``)."""
+    if set_code.startswith("p"):
+        return f"P-{set_code[1:].upper()}"
+    return set_code.upper()
+
+
+def limitless_stats(set_code, number):
+    """Read HP, weakness, retreat and attacks from a Limitless card page."""
+    soup = BeautifulSoup(get(LIMITLESS.format(set=limitless_code(set_code), num=number)), "html.parser")
+    stats = {"hp": None, "weakness": None, "retreat": None, "attacks": []}
+    title = soup.find("p", class_="card-text-title")
+    if title:
+        hp = re.search(r"-\s*(\d+)\s*HP", " ".join(title.get_text(" ").split()))
+        stats["hp"] = int(hp.group(1)) if hp else None
+    wrr = soup.find("p", class_="card-text-wrr")
+    if wrr:
+        text = wrr.get_text(" ")
+        weak = re.search(r"Weakness:\s*([A-Za-z]+)", text)
+        retreat = re.search(r"Retreat:\s*(\d+)", text)
+        stats["weakness"] = weak.group(1) if weak else None
+        stats["retreat"] = int(retreat.group(1)) if retreat else None
+    for attack in soup.find_all("div", class_="card-text-attack"):
+        info = attack.find("p", class_="card-text-attack-info")
+        if not info:
+            continue
+        cost = "".join(span.get_text(strip=True) for span in info.find_all("span", class_="ptcg-symbol"))
+        clone = BeautifulSoup(str(info), "html.parser")
+        for span in clone.find_all("span", class_="ptcg-symbol"):
+            span.decompose()
+        text = " ".join(clone.get_text(" ").split())
+        damage = re.search(r"(\d+)\s*[+\-×x]?\s*$", text)
+        name = re.sub(r"\s*\d+\s*[+\-×x]?\s*$", "", text).strip()
+        stats["attacks"].append({
+            "name": clean_name(name),
+            "damage": int(damage.group(1)) if damage else None,
+            "cost": cost,
+        })
+    return stats
+
+
+def serebii_slug(set_name):
+    """Turn a set name into the Serebii URL segment (``Promo-A`` to ``promo-a``)."""
+    return re.sub(r"[^a-z0-9-]", "", set_name.lower().replace(" ", ""))
+
+
+def serebii_stats(set_name, number):
+    """Read HP, weakness, retreat and attacks from a Serebii card page."""
+    soup = BeautifulSoup(get(SEREBII.format(slug=serebii_slug(set_name), num=number)), "html.parser")
+    stats = {"hp": None, "weakness": None, "retreat": None, "attacks": []}
+    text = soup.get_text(" ")
+    hp = re.search(r"(\d+)\s*HP", text)
+    stats["hp"] = int(hp.group(1)) if hp else None
+    weak = re.search(r"Weakness</b>.*?/tcgpocket/image/(\w+)\.png", str(soup), re.S)
+    stats["weakness"] = weak.group(1).capitalize() if weak else None
+    retreat = re.search(r"Retreat Cost</b>(.*?)</tr>", str(soup), re.S)
+    stats["retreat"] = retreat.group(1).count("colorless.png") if retreat else None
+    for row in soup.find_all("tr"):
+        link = row.find("a", href=re.compile(r"/tcgpocket/dex/moves/"))
+        if not link:
+            continue
+        letters = []
+        for icon in row.find_all("img", src=re.compile(r"/card/image/")):
+            kind = re.search(r"/card/image/(\w+)\.png", icon["src"])
+            letters.append(ICON.get(kind.group(1).lower(), "?") if kind else "?")
+        damage = None
+        for bold in reversed(row.find_all("b")):
+            digits = re.sub(r"[^0-9]", "", bold.get_text())
+            if digits:
+                damage = int(digits)
+                break
+        stats["attacks"].append({
+            "name": clean_name(link.get_text(" ", strip=True)),
+            "damage": damage,
+            "cost": "".join(letters),
+        })
+    return stats
+
+
+def payload_view(card):
+    """Project one payload card into the five fields the audit compares."""
+    attacks = []
+    for slot in ("1", "2"):
+        attack = (card.get("attacks") or {}).get(slot) or {}
+        if attack.get("name"):
+            attacks.append({
+                "name": clean_name(attack["name"]),
+                "damage": attack.get("damage"),
+                "cost": attack.get("cost") or "",
+            })
+    return {
+        "hp": card.get("health"),
+        "weakness": card.get("weakness"),
+        "retreat": card.get("retreat"),
+        "attacks": attacks,
+    }
+
+
+def norm(value):
+    """Fold the spellings both wikis use for "no weakness" into one empty value."""
+    text = str(value).lower()
+    return {"none": "", "": "", "null": ""}.get(text, text)
+
+
+def norm_cost(cost):
+    """Treat a free attack's ``0`` the same as Bulbapedia's empty cost field."""
+    text = "" if cost in (None, "") else str(cost)
+    return "" if set(text) <= {"0"} else "".join(sorted(text.upper()))
+
+
+def diff(ours, theirs):
+    """List the fields where our payload and a source disagree."""
+    out = []
+    if ours["hp"] != theirs["hp"]:
+        out.append(["hp", ours["hp"], theirs["hp"]])
+    if ours["retreat"] != theirs["retreat"]:
+        out.append(["retreat", ours["retreat"], theirs["retreat"]])
+    if norm(ours["weakness"]) != norm(theirs["weakness"]):
+        out.append(["weakness", ours["weakness"], theirs["weakness"]])
+    if len(ours["attacks"]) != len(theirs["attacks"]):
+        out.append(["attacks", len(ours["attacks"]), len(theirs["attacks"])])
+        return out
+    for index, (mine, other) in enumerate(zip(ours["attacks"], theirs["attacks"]), 1):
+        if mine["name"].lower() != other["name"].lower():
+            out.append([f"attack{index}.name", mine["name"], other["name"]])
+        if mine["damage"] != other["damage"]:
+            out.append([f"attack{index}.damage", mine["damage"], other["damage"]])
+        if norm_cost(mine["cost"]) != norm_cost(other["cost"]):
+            out.append([f"attack{index}.cost", mine["cost"], other["cost"]])
+    return out
+
+
+def field_key(field):
+    """Reduce ``attack2.cost`` to the attack slot it belongs to."""
+    return field.split(".")[0]
+
+
+def votes(field, ours, wiki, limitless, serebii):
+    """Collect the source values for one disputed field, skipping absent ones."""
+    parts = field.split(".")
+    sources = {"ours": ours, "bulbapedia": wiki, "limitless": limitless, "serebii": serebii}
+    out = {}
+    for name, view in sources.items():
+        if not view:
+            continue
+        if len(parts) == 2 and parts[0].startswith("attack"):
+            index = int(parts[0].replace("attack", "")) - 1
+            attacks = view.get("attacks") or []
+            out[name] = attacks[index].get(parts[1]) if index < len(attacks) else None
+            continue
+        out[name] = view.get(parts[0])
+    return out
+
+
+def verdicts(ours, wiki, limitless, serebii):
+    """Classify a row by whether a second source backs Bulbapedia against us."""
+    out = {}
+    for field, mine, theirs in diff(ours, wiki):
+        seen = votes(field, ours, wiki, limitless, serebii)
+        serebii_value = seen.get("serebii")
+        if serebii_value is None:
+            out[field] = "unresolved"
+            continue
+        agrees = (norm_cost(serebii_value) if field.endswith("cost")
+                  else norm(serebii_value)) == (norm_cost(theirs) if field.endswith("cost") else norm(theirs))
+        differs = (norm_cost(serebii_value) if field.endswith("cost")
+                   else norm(serebii_value)) != (norm_cost(mine) if field.endswith("cost") else norm(mine))
+        out[field] = "ours" if agrees and differs else "bulbapedia"
+    return out
+
+
+def row_verdict(fields):
+    """Roll field verdicts into one verdict for the row."""
+    values = set(fields.values())
+    if "ours" in values:
+        return "ours"
+    if values == {"bulbapedia"}:
+        return "bulbapedia"
+    return "unresolved"
+
+
+def fetch_pages(titles):
+    """Fetch Bulbapedia wikitext for every title, following redirects."""
+    pages, names = {}, list(titles)
+    for start in range(0, len(names), BATCH):
+        chunk = names[start:start + BATCH]
+        response = api({"action": "query", "prop": "revisions", "rvprop": "content",
+                        "rvslots": "main", "redirects": "1", "titles": "|".join(chunk)})
+        query = response.get("query", {})
+        for page in query.get("pages", []):
+            if page.get("missing"):
+                continue
+            pages[page["title"]] = page["revisions"][0]["slots"]["main"]["content"]
+        for redirect in query.get("redirects", []):
+            pages[redirect["from"]] = pages.get(redirect["to"])
+        for normal in query.get("normalized", []):
+            pages[normal["from"]] = pages.get(normal["to"])
+        print(f"bulbapedia {min(start + BATCH, len(names))}/{len(names)}", file=sys.stderr)
+        time.sleep(0.3)
+    return pages
+
+
+def markdown(report):
+    """Render the report as the body of a scheduled audit issue."""
+    counts = report["counts"]
+    lines = [
+        f"Compared {report['compared']} cards against Bulbapedia, Limitless and Serebii.",
+        "",
+        f"- our payload is wrong: {counts['ours']}",
+        f"- Bulbapedia is wrong: {counts['bulbapedia']}",
+        f"- unresolved: {counts['unresolved']}",
+        f"- no article: {len(report['missing'])}",
+    ]
+    rows = [row for row in report["mismatches"] if row["verdict"] == "ours"]
+    if rows:
+        lines.extend(["", "## Rows where a second source backs Bulbapedia", ""])
+        for row in rows:
+            fields = ", ".join(f"`{field}` {mine!r} to {theirs!r}"
+                               for field, mine, theirs in row["fields"])
+            title = row["title"].replace(" ", "_")
+            lines.append(f"- {row['id']}: [{row['title']}](https://bulbapedia.bulbagarden.net/wiki/{title}): {fields}")
+    return "\n".join(lines) + "\n"
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--data", default="data/v5/cards.json")
+    parser.add_argument("--sets", default="", help="comma-separated set codes, e.g. a1,pa")
+    parser.add_argument("--out", default="audit.json")
+    parser.add_argument("--markdown", default="")
+    parser.add_argument("--no-limitless", action="store_true")
+    parser.add_argument("--no-serebii", action="store_true")
+    parser.add_argument("--fail-on-ours", action="store_true",
+                        help="exit 1 when a row is attributed to our payload")
+    args = parser.parse_args()
+
+    cards = json.loads(Path(args.data).read_text(encoding="utf-8"))
+    wanted = {code.strip() for code in args.sets.split(",") if code.strip()}
+    cards = [card for card in cards if card["type"] != "Trainer"]
+    if wanted:
+        cards = [card for card in cards if card["set_code"] in wanted]
+
+    titles = {}
+    for card in cards:
+        number = int(card["id"].split("-")[1])
+        titles[f"{card['name']} ({card['set_name']} {number})"] = card
+    pages = fetch_pages(titles)
+
+    report = {"compared": 0, "missing": [], "mismatches": []}
+    for title, card in titles.items():
+        content = pages.get(title)
+        if not content:
+            report["missing"].append({"id": card["id"], "title": title})
+            continue
+        report["compared"] += 1
+        ours = payload_view(card)
+        theirs = bulbapedia_stats(content)
+        found = diff(ours, theirs)
+        if found:
+            report["mismatches"].append({
+                "id": card["id"], "title": title, "fields": found,
+                "ours": ours, "bulbapedia": theirs,
+                "limitless": None, "serebii": None, "verdict": "unresolved",
+                "field_verdicts": {},
+            })
+
+    for row in report["mismatches"]:
+        card = next(c for c in cards if c["id"] == row["id"])
+        number = int(card["id"].split("-")[1])
+        if not args.no_limitless:
+            try:
+                row["limitless"] = limitless_stats(card["set_code"], number)
+            except Exception as error:
+                row["limitless"] = {"error": str(error)}
+            time.sleep(0.4)
+        if not args.no_serebii:
+            try:
+                row["serebii"] = serebii_stats(card["set_name"], number)
+            except Exception as error:
+                row["serebii"] = {"error": str(error)}
+            time.sleep(0.4)
+        row["field_verdicts"] = verdicts(row["ours"], row["bulbapedia"],
+                                         row["limitless"], row["serebii"])
+        row["verdict"] = row_verdict(row["field_verdicts"])
+
+    report["counts"] = {
+        name: sum(1 for row in report["mismatches"] if row["verdict"] == name)
+        for name in ("ours", "bulbapedia", "unresolved")
+    }
+    Path(args.out).write_text(json.dumps(report, indent=1, ensure_ascii=False), encoding="utf-8")
+    if args.markdown:
+        Path(args.markdown).write_text(markdown(report), encoding="utf-8")
+    print(json.dumps({"compared": report["compared"], "missing": len(report["missing"]),
+                      "mismatches": len(report["mismatches"]), **report["counts"]}, indent=1))
+    if args.fail_on_ours and report["counts"]["ours"]:
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

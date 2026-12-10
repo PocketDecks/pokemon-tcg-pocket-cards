@@ -16,6 +16,23 @@ Promo sets add cards over time. Running the command for a promo set re-scrapes t
 python3 scripts/add_expansion.py pb
 ```
 
+Promo cards carry no release date and the game gives the series no booster, so the expansions entry takes both from Bulbapedia: the series date from `PROMO_SET_RELEASES` in `scripts/constants.py`, and pack artwork only for packs whose files exist under `images/webp/packs` and `images/png/packs`.
+
+## Cross-check the sources
+
+Two scripts compare the shipped payload with Bulbapedia, Limitless and Serebii. The weekly `Source audit` workflow runs both and opens an issue when a second source backs Bulbapedia against us.
+
+```bash
+python3 scripts/audit_sources.py --out audit.json --markdown audit.md
+python3 scripts/audit_text.py --out audit_text.json --markdown audit_text.md
+```
+
+`audit_sources.py` covers HP, retreat, weakness and attack name, damage and cost, and is the one that can fail a run: `--fail-on-ours` exits non-zero only when Serebii agrees with Bulbapedia and disagrees with us, so a wiki typo cannot break the build. `--sets a1,pa` narrows a run while iterating.
+
+`audit_text.py` covers stage, ability, effect text, illustrator and trainer class. These are review rows, not findings: Bulbapedia's tabbed illustrator list spans every print on a combined page, and its effect text keeps wiki markup the normaliser flattens differently. Settle an illustrator row by reading the credit band off the shipped PNG.
+
+Read both as a three-way vote rather than a two-way diff. Limitless and the payload agree by construction, so a row is our bug only when the second source backs Bulbapedia against both.
+
 ## Scrape a chronological range of sets
 
 If you are building the database from scratch or need to backfill multiple sets, use the arrow syntax (`->`). The script resolves the timeline and scrapes every set in chronological order.

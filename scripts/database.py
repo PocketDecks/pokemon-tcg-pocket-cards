@@ -27,7 +27,8 @@ in both directions, and maintains the expansions index.
 import os
 import re
 from constants import (CARDS_JSON_PATH, EXPANSIONS_JSON_PATH, GITHUB_BASE_URL,
-                       PROMO_PREFIXES, V4_JSON_PATH, V5_CARDS_URL_BASE, V5_DIR)
+                       PNG_PACKS_DIR, PROMO_PREFIXES, PROMO_SET_RELEASES,
+                       V4_JSON_PATH, V5_CARDS_URL_BASE, V5_DIR, WEBP_PACKS_DIR)
 from utils import (set_code_to_prefix, slugify, _load_existing_json,
                    minified_path, write_json_pair)
 
@@ -284,6 +285,16 @@ def compile_v5_database():
     projections.compile_projections(all_cards, V5_DIR)
 
 
+def pack_artwork():
+    """Pack ids that have artwork in both the webp and the png pack folders."""
+    try:
+        webp = {name[:-5] for name in os.listdir(WEBP_PACKS_DIR) if name.endswith(".webp")}
+        png = {name[:-4] for name in os.listdir(PNG_PACKS_DIR) if name.endswith(".png")}
+    except FileNotFoundError:
+        return set()
+    return webp & png
+
+
 def build_expansion_entry(prefix, expansion_name, cards):
     r"""build_expansion_entry(prefix, expansion_name, cards) -> dict
 
@@ -293,8 +304,9 @@ def build_expansion_entry(prefix, expansion_name, cards):
     Packs come from the distinct ``pack`` values, excluding the
     ``"Shared(...)"`` marker and the expansion name itself, neither of
     which names a real pack. A set with no named packs gets a single
-    generic ``"Booster"``. Promo packs have no artwork in the game, so
-    their image URLs are None.
+    generic ``"Booster"``. Promo sets date themselves from
+    ``PROMO_SET_RELEASES`` and show pack artwork only where a file exists,
+    since the game gives promo cards neither.
 
     Args:
         prefix (str): lowercase set prefix (e.g. ``"a1"``, ``"pa"``)
@@ -306,13 +318,15 @@ def build_expansion_entry(prefix, expansion_name, cards):
         ``cards_url``, ``cards_url_min``, ``packs``
     """
     is_promo = prefix in PROMO_PREFIXES
+    artwork = pack_artwork()
 
     def pack_entry(pack_id, name):
+        painted = not is_promo or pack_id in artwork
         return {
             "id": pack_id,
             "name": name,
-            "image": None if is_promo else f"{GITHUB_BASE_URL}/webp/packs/{pack_id}.webp",
-            "image_png": None if is_promo else f"{GITHUB_BASE_URL}/png/packs/{pack_id}.png",
+            "image": f"{GITHUB_BASE_URL}/webp/packs/{pack_id}.webp" if painted else None,
+            "image_png": f"{GITHUB_BASE_URL}/png/packs/{pack_id}.png" if painted else None,
         }
 
     unique_packs = sorted({c["pack"] for c in cards
@@ -324,7 +338,7 @@ def build_expansion_entry(prefix, expansion_name, cards):
     entry = {
         "id": prefix,
         "name": expansion_name,
-        "release_date": min(dates) if dates else None,
+        "release_date": min(dates) if dates else PROMO_SET_RELEASES.get(prefix),
         "total_cards": len(cards),
         "cards_url": f"{V5_CARDS_URL_BASE}/{prefix}/{prefix}.json",
         "cards_url_min": f"{V5_CARDS_URL_BASE}/{prefix}/{prefix}.min.json",

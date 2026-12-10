@@ -11,7 +11,8 @@ import os
 import jsonschema
 import pytest
 
-from constants import CARDS_SCHEMA_PATH, DATA_DIR, EXPANSIONS_SCHEMA_PATH, ROOT_DIR, V5_DIR
+from constants import (CARDS_SCHEMA_PATH, DATA_DIR, EXPANSIONS_SCHEMA_PATH,
+                       PROMO_SET_RELEASES, ROOT_DIR, V5_DIR)
 from database import _set_sort_key
 from projections import SHARD_VARIANTS
 from utils import minified_path
@@ -204,7 +205,7 @@ class TestLayout:
         wrong = []
         for exp in expansions:
             dates = [c["release_date"] for c in per_set_cards.get(exp["id"], []) if c["release_date"]]
-            expected = min(dates) if dates else None
+            expected = min(dates) if dates else PROMO_SET_RELEASES.get(exp["id"])
             if exp["release_date"] != expected:
                 wrong.append(f"{exp['id']}: {exp['release_date']} != {expected}")
         assert not wrong, report(wrong)

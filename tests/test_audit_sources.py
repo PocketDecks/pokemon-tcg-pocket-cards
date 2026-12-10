@@ -1,0 +1,147 @@
+"""The source audit's parsers and verdicts.
+
+The audit only earns a CI failure when a second source backs Bulbapedia against
+our payload, so the vote logic is pinned here alongside the two parser traps
+that produced false positives before: a repeated energy cost, and a free attack
+that Limitless renders as a ``0`` symbol.
+"""
+import audit_sources as audit
+
+PAGE = """{{TCG Card Infobox/Pokémon/Pocket
+| hp = 50
+| weakness = Darkness
+| retreat cost = 2
+| illustrator = Nisota Niso
+}}
+{{Cardtext/Attack/Pocket
+| cost = {{e|Psychic}}
+| name = Lick
+| damage = 20
+}}
+"""
+WIKI = {"hp": 50, "weakness": "Darkness", "retreat": 2,
+        "attacks": [{"name": "Lick", "damage": 20, "cost": "P"}]}
+
+
+def view(hp=50, weakness="Darkness", retreat=2, attacks=None):
+    attacks = attacks if attacks is not None else {"1": {"name": "Lick", "damage": 20, "cost": "P"}}
+    return audit.payload_view({"health": hp, "weakness": weakness, "retreat": retreat, "attacks": attacks})
+
+
+class TestEnergyCost:
+    def test_a_repeated_cost_expands_to_every_symbol(self):
+        assert audit.energy_cost("{{repeat|{{e|Colorless}}|4}}") == "CCCC"
+
+    def test_plain_costs_are_read_in_order(self):
+        assert audit.energy_cost("{{e|Fire}}{{e|Colorless}}") == "RC"
+
+    def test_a_repeat_and_a_plain_cost_add_up(self):
+        assert audit.energy_cost("{{e|Fighting}}{{repeat|{{e|Colorless}}|2}}") == "FCC"
+
+    def test_an_empty_cost_is_empty(self):
+        assert audit.energy_cost("") == ""
+
+
+class TestBulbapedia:
+    def test_infobox_values_are_read(self):
+        stats = audit.bulbapedia_stats(PAGE)
+        assert (stats["hp"], stats["weakness"], stats["retreat"]) == (50, "Darkness", 2)
+
+    def test_an_attack_is_read(self):
+        assert audit.bulbapedia_stats(PAGE)["attacks"] == WIKI["attacks"]
+
+    def test_a_page_without_an_hp_field_reports_none(self):
+        stats = audit.bulbapedia_stats("{{TCG Card Infobox/Pokémon/Pocket\n| hp =\n}}")
+        assert stats["hp"] is None
+
+
+class TestDiff:
+    def test_a_free_attack_matches_an_empty_wiki_cost(self):
+        ours = view(attacks={"1": {"name": "Flail", "damage": 30, "cost": "0"}})
+        theirs = dict(WIKI, attacks=[{"name": "Flail", "damage": 30, "cost": ""}])
+        assert audit.diff(ours, theirs) == []
+
+    def test_no_weakness_matches_an_empty_wiki_field(self):
+        assert audit.diff(view(weakness=""), dict(WIKI, weakness=None)) == []
+
+    def test_a_wrong_hp_is_reported(self):
+        assert audit.diff(view(hp=60), WIKI) == [["hp", 60, 50]]
+
+    def test_a_wrong_attack_cost_is_reported(self):
+        ours = view(attacks={"1": {"name": "Lick", "damage": 20, "cost": "D"}})
+        assert audit.diff(ours, WIKI) == [["attack1.cost", "D", "P"]]
+
+
+class TestVerdicts:
+    def test_a_second_source_backing_bulbapedia_makes_it_ours(self):
+        fields = audit.verdicts(view(hp=60), WIKI, view(hp=60), view(hp=50))
+        assert fields == {"hp": "ours"}
+        assert audit.row_verdict(fields) == "ours"
+
+    def test_a_second_source_backing_us_makes_it_bulbapedia(self):
+        assert audit.verdicts(view(hp=40), WIKI, view(hp=40), view(hp=40)) == {"hp": "bulbapedia"}
+
+    def test_no_second_source_leaves_the_row_unresolved(self):
+        fields = audit.verdicts(view(hp=60), WIKI, view(hp=60), None)
+        assert fields == {"hp": "unresolved"}
+        assert audit.row_verdict(fields) == "unresolved"
+
+    def test_the_second_attack_slot_is_compared_not_the_first(self):
+        ours = view(attacks={"1": {"name": "Lick", "damage": 20, "cost": "P"},
+                             "2": {"name": "Bite", "damage": 40, "cost": "C"}})
+        theirs = dict(WIKI, attacks=[{"name": "Lick", "damage": 20, "cost": "P"},
+                                     {"name": "Bite", "damage": 50, "cost": "C"}])
+        assert list(audit.verdicts(ours, theirs, ours, None)) == ["attack2.damage"]
+
+    def test_a_cost_clash_is_voted_on_its_letters(self):
+        ours = view(attacks={"1": {"name": "Lick", "damage": 20, "cost": "P"}})
+        theirs = dict(WIKI, attacks=[{"name": "Lick", "damage": 20, "cost": "PP"}])
+        assert audit.verdicts(ours, theirs, ours, ours) == {"attack1.cost": "bulbapedia"}
+
+
+class TestSerebii:
+    PAGE = """<table>
+<tr><td class="main"><b>70 HP &nbsp;</b></td></tr>
+<tr><td><img src="/card/image/fighting.png"></td>
+<td><span class="main"><a href="/tcgpocket/dex/moves/flail.shtml"><b>Flail</b></a></span><br> effect</td>
+<td class="main"><b>30</b></td></tr>
+<tr><td><b>Weakness</b></td><td><img src="/tcgpocket/image/grass.png"></td></tr>
+<tr><td><b>Retreat Cost</b></td><td><img src="/tcgpocket/image/colorless.png">
+<img src="/tcgpocket/image/colorless.png"></td></tr>
+</table>"""
+
+    def test_values_and_attacks_are_read(self, monkeypatch):
+        monkeypatch.setattr(audit, "get", lambda url: self.PAGE)
+        stats = audit.serebii_stats("Promo-A", 108)
+        assert (stats["hp"], stats["weakness"], stats["retreat"]) == (70, "Grass", 2)
+        assert stats["attacks"] == [{"name": "Flail", "damage": 30, "cost": "F"}]
+
+
+class TestLimitless:
+    PAGE = """<p class="card-text-title">Phanpy - 70 HP</p>
+<p class="card-text-wrr">Weakness: Grass Retreat: 2</p>
+<div class="card-text-attack"><p class="card-text-attack-info">
+<span class="ptcg-symbol">F</span> Flail 30</p></div>"""
+
+    def test_values_and_attacks_are_read(self, monkeypatch):
+        monkeypatch.setattr(audit, "get", lambda url: self.PAGE)
+        stats = audit.limitless_stats("pa", 108)
+        assert (stats["hp"], stats["weakness"], stats["retreat"]) == (70, "Grass", 2)
+        assert stats["attacks"] == [{"name": "Flail", "damage": 30, "cost": "F"}]
+
+    def test_a_promo_set_keeps_its_limitless_code(self):
+        assert audit.limitless_code("pa") == "P-A"
+        assert audit.limitless_code("b3b") == "B3B"
+
+
+class TestMarkdown:
+    def test_only_rows_attributed_to_us_are_listed(self):
+        report = {"compared": 2, "missing": [], "counts": {"ours": 1, "bulbapedia": 1, "unresolved": 0},
+                  "mismatches": [
+                      {"id": "pa-022", "title": "Jigglypuff (Promo-A 22)", "verdict": "ours",
+                       "fields": [["hp", 60, 50]]},
+                      {"id": "a1-001", "title": "Bulbasaur (Genetic Apex 1)", "verdict": "bulbapedia",
+                       "fields": [["hp", 70, 60]]}]}
+        body = audit.markdown(report)
+        assert "pa-022" in body and "a1-001" not in body
+        assert "- our payload is wrong: 1" in body

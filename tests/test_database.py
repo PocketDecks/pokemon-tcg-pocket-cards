@@ -10,6 +10,7 @@ import pytest
 import database
 import projections
 import utils
+from constants import PROMO_SET_RELEASES
 from utils import minified_path, write_json_pair
 from database import (_card_number, _set_sort_key, append_to_v4, build_expansion_entry,
                       compile_v5_database, read_all_v5_cards,
@@ -213,8 +214,13 @@ class TestUpdateExpansions:
         assert packs[0]["image"].endswith("/webp/packs/a1-mewtwo.webp")
         assert packs[0]["image_png"].endswith("/png/packs/a1-mewtwo.png")
 
-    def test_promo_packs_have_no_images(self, v5_dir):
+    def test_a_promo_pack_shows_artwork_when_the_file_exists(self, v5_dir):
         packs = update_expansions("P-A", "Promo-A", [card("pa-001", pack="Promo V1")])
+        assert packs[0]["image"].endswith("/webp/packs/pa-promov1.webp")
+        assert packs[0]["image_png"].endswith("/png/packs/pa-promov1.png")
+
+    def test_a_promo_pack_without_artwork_keeps_none(self, v5_dir):
+        packs = update_expansions("P-A", "Promo-A", [card("pa-001", pack="Promo V99")])
         assert packs[0]["image"] is None and packs[0]["image_png"] is None
 
     def test_release_date_is_the_earliest_non_null(self, v5_dir):
@@ -224,8 +230,13 @@ class TestUpdateExpansions:
             card("a1-003", release_date="2025-01-01")])
         assert read(v5_dir / "expansions.json")[0]["release_date"] == "2024-10-30"
 
-    def test_release_date_is_null_when_no_card_has_one(self, v5_dir):
+    def test_a_promo_set_takes_its_bulbapedia_date(self, v5_dir):
         update_expansions("P-A", "Promo-A", [card("pa-001", release_date=None)])
+        stored = read(v5_dir / "expansions.json")[0]
+        assert stored["release_date"] == PROMO_SET_RELEASES["pa"]
+
+    def test_a_set_with_no_dates_and_no_table_entry_stays_null(self, v5_dir):
+        update_expansions("B3b", "Everyday Wonders", [card("b3b-001", release_date=None)])
         assert read(v5_dir / "expansions.json")[0]["release_date"] is None
 
     def test_entry_is_updated_in_place_not_duplicated(self, v5_dir):

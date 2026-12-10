@@ -128,6 +128,7 @@ SOURCE_FIXES = {
     "pa-022": {"health": 50},
     "pa-108": {"artist": "Kagemaru Himeno"},
     "a1-121": {"artist": "Nisota Niso"},
+    "b4-019": {"name": "Teal Mask Ogerpon"},
 }
 TRADE_RULES = {
     ("◊", False, None): (True, True, 0),
@@ -161,6 +162,12 @@ ART_STYLES = (
 )
 TRAINER_SUBTYPES = ("Supporter", "Stadium", "Tool", "Item")
 PROMO_PREFIXES = ("pa", "pb", "pc")
+# Promo cards carry no release date of their own; Bulbapedia dates the series.
+PROMO_SET_RELEASES = {
+    "pa": "2024-10-30",
+    "pb": "2025-10-30",
+    "pc": "2026-11-01",
+}
 # Special packs sell no pack points, so their cards stay uncraftable like promos.
 SPECIAL_PACK_PREFIXES = ("sp1",)
 

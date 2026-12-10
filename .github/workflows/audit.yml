@@ -1,0 +1,68 @@
+name: Source audit
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Audit core values
+        id: sources
+        run: |
+          status=0
+          python scripts/audit_sources.py --out audit.json --markdown audit.md --fail-on-ours || status=$?
+          if [ ! -f audit.md ]; then
+            echo "The audit did not finish, so it wrote no report. Read the workflow log for the error." > audit.md
+          fi
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+
+      - name: Audit text, illustrators and trainer classes
+        run: python scripts/audit_text.py --out audit_text.json --markdown audit_text.md
+
+      - name: Upload the reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: audit-reports
+          path: |
+            audit.json
+            audit.md
+            audit_text.json
+            audit_text.md
+          retention-days: 30
+
+      - name: Open or update the audit issue
+        if: steps.sources.outputs.status != '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          existing=$(gh issue list --state open --search 'Source audit in:title' \
+            --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body-file audit.md
+          else
+            gh issue create --title "Source audit: our payload disagrees with two sources" \
+              --body-file audit.md
+          fi
