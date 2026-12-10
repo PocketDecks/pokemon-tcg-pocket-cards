@@ -121,9 +121,18 @@ def clean_name(text):
 COST_TOKEN = re.compile(r"\{\{repeat\|(.*?)\|(\d+)\}\}|\{\{e\|([^}|]+)")
 
 
+FREE_COSTS = {"none", "free", "no cost"}
+
+
 def letter_for(name):
-    """The single-letter symbol for an energy name, in any case."""
+    """The single-letter symbol for an energy name, in any case.
+
+    Bulbapedia writes a free attack as ``{{e|None}}``, so that spelling is an
+    empty cost rather than an unreadable one.
+    """
     name = name.strip()
+    if name.lower() in FREE_COSTS:
+        return ""
     return LETTER.get(name) or ICON.get(name.lower(), "?")
 
 

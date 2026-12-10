@@ -48,6 +48,12 @@ class TestEnergyCost:
     def test_a_lower_case_energy_name_in_a_cost_is_read(self):
         assert audit.energy_cost("{{e|lightning}}") == "L"
 
+    def test_the_wiki_spells_a_free_cost_none(self):
+        assert audit.energy_cost("{{e|None}}") == ""
+        ours = view(attacks={"1": {"name": "Flail", "damage": 30, "cost": "0"}})
+        theirs = dict(WIKI, attacks=[{"name": "Flail", "damage": 30, "cost": ""}])
+        assert audit.diff(ours, theirs) == []
+
     def test_an_unknown_energy_name_is_not_read_as_a_free_attack(self):
         assert audit.energy_cost("{{e|Mystery}}") == "?"
         ours = view(attacks={"1": {"name": "Lick", "damage": 20, "cost": "0"}})
