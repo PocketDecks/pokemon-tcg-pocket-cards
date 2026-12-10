@@ -166,6 +166,15 @@ class TestPokemon:
 }}"""
         assert audit.check_pokemon(card, audit.parse_pokemon(page)) == []
 
+    def test_an_ability_only_the_payload_has_is_a_finding(self):
+        card = dict(self.CARD, ability={"name": "Powder Heal", "effect": None})
+        page = "{{TCG Card Infobox/Pokémon/Pocket\n| evo stage = Basic\n}}"
+        assert audit.check_pokemon(card, audit.parse_pokemon(page)) == [["ability", "Powder Heal", ""]]
+
+    def test_an_unrecognised_page_reports_no_ability_change(self):
+        card = dict(self.CARD, ability={"name": "Powder Heal", "effect": None})
+        assert audit.check_pokemon(card, audit.parse_pokemon("plain wikitext")) == []
+
     def test_a_matching_artist_is_not_a_finding(self):
         page = "| illustrator = Nisota Niso\n"
         assert audit.check_pokemon(self.CARD, audit.parse_pokemon(page)) == []
