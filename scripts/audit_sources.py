@@ -321,11 +321,6 @@ def diff(ours, theirs):
     return out
 
 
-def field_key(field):
-    """Reduce ``attack2.cost`` to the attack slot it belongs to."""
-    return field.split(".")[0]
-
-
 def votes(field, ours, wiki, limitless, serebii):
     """Collect the source values for one disputed field, skipping absent ones."""
     parts = field.split(".")
