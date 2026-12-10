@@ -91,12 +91,14 @@ class TestVerdicts:
     def test_a_third_value_leaves_the_field_unresolved(self):
         assert audit.verdicts(view(hp=60), WIKI, view(hp=60), view(hp=70)) == {"hp": "unresolved"}
 
-    def test_the_second_attack_slot_is_compared_not_the_first(self):
+    def test_the_second_attack_slot_is_voted_on_its_own_damage(self):
         ours = view(attacks={"1": {"name": "Lick", "damage": 20, "cost": "P"},
                              "2": {"name": "Bite", "damage": 40, "cost": "C"}})
         theirs = dict(WIKI, attacks=[{"name": "Lick", "damage": 20, "cost": "P"},
                                      {"name": "Bite", "damage": 50, "cost": "C"}])
-        assert list(audit.verdicts(ours, theirs, ours, None)) == ["attack2.damage"]
+        serebii = dict(WIKI, attacks=[{"name": "Lick", "damage": 10, "cost": "P"},
+                                      {"name": "Bite", "damage": 50, "cost": "C"}])
+        assert audit.verdicts(ours, theirs, ours, serebii) == {"attack2.damage": "ours"}
 
     def test_an_attack_count_clash_is_voted_on_the_counts(self):
         ours = view(attacks={"1": {"name": "Lick", "damage": 20, "cost": "P"}})
