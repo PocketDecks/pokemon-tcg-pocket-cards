@@ -43,6 +43,12 @@ class TestEnergyCost:
     def test_an_empty_cost_is_empty(self):
         assert audit.energy_cost("") == ""
 
+    def test_an_unknown_energy_name_is_not_read_as_a_free_attack(self):
+        assert audit.energy_cost("{{e|Mystery}}") == "?"
+        ours = view(attacks={"1": {"name": "Lick", "damage": 20, "cost": "0"}})
+        theirs = dict(WIKI, attacks=[{"name": "Lick", "damage": 20, "cost": "?"}])
+        assert audit.diff(ours, theirs) == [["attack1.cost", "0", "?"]]
+
 
 class TestBulbapedia:
     def test_infobox_values_are_read(self):

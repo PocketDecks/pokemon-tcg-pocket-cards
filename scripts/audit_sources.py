@@ -130,9 +130,9 @@ def energy_cost(cost_text):
     letters = []
     for match in COST_TOKEN.finditer(cost_text):
         if match.group(3):
-            letters.append(LETTER.get(match.group(3).strip(), "0"))
+            letters.append(LETTER.get(match.group(3).strip(), "?"))
             continue
-        unit = [LETTER.get(name.strip(), "0")
+        unit = [LETTER.get(name.strip(), "?")
                 for name in re.findall(r"\{\{e\|([^}|]+)", match.group(1))]
         letters.extend(unit * int(match.group(2)))
     return "".join(letters)
