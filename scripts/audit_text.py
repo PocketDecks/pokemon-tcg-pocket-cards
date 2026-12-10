@@ -48,9 +48,17 @@ def api(params):
 
 
 def blocks(text, name):
-    """Return every complete ``{{name ...}}`` block, nested braces included."""
+    """Return every complete ``{{name ...}}`` block, nested braces included.
+
+    A name that is a prefix of a longer template is ignored, so
+    ``Cardtext/Ability`` finds both the plain block and ``/Pocket`` without
+    swallowing ``Cardtext/AbilityHeader``.
+    """
     out = []
     for match in re.finditer(r"\{\{" + re.escape(name), text):
+        following = text[match.end():match.end() + 1]
+        if following.isalnum() or following == "_":
+            continue
         depth = 0
         for index in range(match.start(), len(text) - 1):
             pair = text[index:index + 2]
@@ -101,8 +109,17 @@ def params(block):
 
 
 def tcg_label(block):
-    """The visible label of a ``{{TCG ...}}`` or ``{{DL ...}}`` link, without markup."""
-    label = block[2:-2].split("|")[-1].strip()
+    """The visible label of a ``{{TCG ...}}`` or ``{{DL ...}}`` template.
+
+    ``{{TCG ID|set|name|number}}`` renders the card name and uses the number
+    only to build the link target, so the name is the label there.
+    """
+    head, *parts = block[2:-2].split("|")
+    parts = [part.strip() for part in parts]
+    if len(parts) >= 3 and head.strip().upper() == "TCG ID":
+        label = parts[1]
+    else:
+        label = parts[-1] if parts else ""
     label = re.sub(r"</?big>", "", label)
     return re.sub(r"'{2,}", "", label).strip()
 
@@ -119,7 +136,8 @@ def plain(text):
     text = re.sub(r"\[\[:?([^\]]*)\]\]", r"\1", text)
     text = re.sub(r"</?big>", "", text)
     text = text.replace("''", "").replace("<br>", " ").replace("<br/>", " ")
-    text = text.replace("–", "-").replace("—", "-").replace("’", "'").replace("‘", "'")
+    text = text.replace("–", "-").replace("—", "-").replace("−", "-")
+    text = text.replace("’", "'").replace("‘", "'")
     text = unicodedata.normalize("NFKC", text)
     text = re.sub(r"\[\s*([A-Z])\s*\]", r"[\1]", text)
     return " ".join(text.split()).strip()
@@ -144,11 +162,11 @@ def parse_pokemon(text):
     info = params(info_box[0]) if info_box else {}
     out = {"stage": info.get("evo stage") or None, "ability": None, "ability_effect": None,
            "effects": [], "illustrators": illustrators(text), "recognised": bool(info_box)}
-    for block in blocks(text, "Cardtext/Ability/Pocket"):
+    for block in blocks(text, "Cardtext/Ability"):
         fields = params(block)
         out["ability"] = plain(fields.get("name", "")) or None
         out["ability_effect"] = plain(fields.get("effect", "")) or None
-    for block in blocks(text, "Cardtext/Attack/Pocket"):
+    for block in blocks(text, "Cardtext/Attack"):
         out["effects"].append(plain(params(block).get("effect", "")))
     return out
 

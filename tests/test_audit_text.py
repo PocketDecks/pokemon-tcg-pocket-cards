@@ -58,6 +58,14 @@ class TestPlain:
         text = "Put your {{TCG ID|Mew (TCG Pocket)|Mew ex|Mew '''''<big>ex</big>'''''}} into your hand."
         assert audit.plain(text) == "Put your Mew ex into your hand."
 
+    def test_a_tcg_id_collector_number_does_not_replace_the_name(self):
+        text = "If this Pokémon has {{TCG ID|Mega Rising|Lucky Mittens|220}} attached, flip 4 coins."
+        assert audit.plain(text) == "If this Pokémon has Lucky Mittens attached, flip 4 coins."
+
+    def test_a_minus_sign_reads_as_a_hyphen(self):
+        assert (audit.plain("This Pokémon takes −10 damage from attacks.")
+                == audit.plain("This Pokémon takes -10 damage from attacks."))
+
     def test_a_tcg_icon_is_dropped(self):
         assert audit.plain("Lapras{{TCG Icon|ex}}") == "Lapras"
 
@@ -68,6 +76,15 @@ class TestPlain:
     def test_a_category_link_keeps_its_label(self):
         text = "used {{cat|TCG Pocket cards with Sweets Relay|Sweets Relay}} during your last turn"
         assert audit.plain(text) == "used Sweets Relay during your last turn"
+
+
+class TestBlocks:
+    def test_a_longer_template_name_is_not_a_prefix_match(self):
+        assert audit.blocks("{{Cardtext/AbilityHeader|type=Fighting}}", "Cardtext/Ability") == []
+
+    def test_the_plain_and_pocket_forms_are_both_found(self):
+        page = "{{Cardtext/Ability|name=Shell Armor}}{{Cardtext/Ability/Pocket|name=Other}}"
+        assert len(audit.blocks(page, "Cardtext/Ability")) == 2
 
 
 class TestTrainer:
@@ -170,6 +187,15 @@ class TestPokemon:
         page = """{{Cardtext/Ability/Pocket
 | name = Powder Heal
 | effect = Heal 20 damage from this Pokémon.
+}}"""
+        assert audit.check_pokemon(card, audit.parse_pokemon(page)) == []
+
+    def test_an_ability_block_without_the_pocket_suffix_is_read(self):
+        card = dict(self.CARD, ability={"name": "Shell Armor",
+                                        "effect": "This Pokémon takes −10 damage from attacks."})
+        page = """{{Cardtext/Ability
+|name=Shell Armor
+|effect=This Pokémon takes –10 damage from attacks.
 }}"""
         assert audit.check_pokemon(card, audit.parse_pokemon(page)) == []
 
