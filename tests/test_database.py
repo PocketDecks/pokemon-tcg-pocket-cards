@@ -202,6 +202,24 @@ class TestPackArtwork:
         with pytest.raises(FileNotFoundError, match="nonexistent-packs"):
             database.pack_artwork()
 
+    def test_folders_with_no_matching_file_are_an_error(self, monkeypatch, tmp_path):
+        webp = tmp_path / "webp"
+        png = tmp_path / "png"
+        webp.mkdir()
+        png.mkdir()
+        (webp / "a1-booster.webp").write_bytes(b"")
+        (png / "pa-campaign.png").write_bytes(b"")
+        monkeypatch.setattr(database, "WEBP_PACKS_DIR", str(webp))
+        monkeypatch.setattr(database, "PNG_PACKS_DIR", str(png))
+        with pytest.raises(RuntimeError, match="no pack artwork matches"):
+            database.pack_artwork()
+
+    def test_a_missing_folder_is_reported_before_any_payload_write(self, v5_dir, monkeypatch):
+        monkeypatch.setattr(database, "WEBP_PACKS_DIR", "/nonexistent-packs")
+        with pytest.raises(FileNotFoundError):
+            database.compile_v5_database()
+        assert not any(v5_dir.iterdir())
+
     def test_a_pack_needs_a_file_in_both_folders(self, monkeypatch, tmp_path):
         webp = tmp_path / "webp"
         png = tmp_path / "png"

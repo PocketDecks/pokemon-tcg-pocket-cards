@@ -256,6 +256,7 @@ def compile_v5_database():
        to ``V5_DIR/cards.json``.
     """
     os.makedirs(V5_DIR, exist_ok=True)
+    artwork = pack_artwork()
     all_cards = read_all_v5_cards()
     sync_alternate_versions(all_cards)
 
@@ -270,7 +271,7 @@ def compile_v5_database():
         cards.sort(key=_card_number)
         write_json_pair(cards, os.path.join(V5_DIR, prefix, f"{prefix}.json"))
         if cards:
-            entry = build_expansion_entry(prefix, cards[0]["set_name"], cards)
+            entry = build_expansion_entry(prefix, cards[0]["set_name"], cards, artwork)
             if prefix in by_id:
                 by_id[prefix].update(entry)
             else:
@@ -295,14 +296,19 @@ def pack_names(directory, suffix):
 
 def pack_artwork():
     """Pack ids that have artwork in both the webp and the png pack folders."""
-    return pack_names(WEBP_PACKS_DIR, ".webp") & pack_names(PNG_PACKS_DIR, ".png")
+    shared = pack_names(WEBP_PACKS_DIR, ".webp") & pack_names(PNG_PACKS_DIR, ".png")
+    if not shared:
+        raise RuntimeError("no pack artwork matches both folders: "
+                           f"{WEBP_PACKS_DIR} and {PNG_PACKS_DIR}")
+    return shared
 
 
-def build_expansion_entry(prefix, expansion_name, cards):
-    r"""build_expansion_entry(prefix, expansion_name, cards) -> dict
+def build_expansion_entry(prefix, expansion_name, cards, artwork=None):
+    r"""build_expansion_entry(prefix, expansion_name, cards, artwork=None) -> dict
 
-    Build one expansion index entry. Pure: reads nothing and writes
-    nothing, so the caller controls when the index hits disk.
+    Build one expansion index entry. It writes nothing, so the caller
+    decides when the index hits disk; the only read is the pack-artwork
+    lookup when the caller does not supply one.
 
     Packs come from the distinct ``pack`` values, excluding the
     ``"Shared(...)"`` marker and the expansion name itself, neither of
@@ -315,13 +321,14 @@ def build_expansion_entry(prefix, expansion_name, cards):
         prefix (str): lowercase set prefix (e.g. ``"a1"``, ``"pa"``)
         expansion_name (str): human-readable name
         cards (list of dict): every card in the set
+        artwork (set of str): pack ids with a webp and a png on disk
 
     Returns:
         dict: ``id``, ``name``, ``release_date``, ``total_cards``,
         ``cards_url``, ``cards_url_min``, ``packs``
     """
     is_promo = prefix in PROMO_PREFIXES
-    artwork = pack_artwork()
+    artwork = pack_artwork() if artwork is None else artwork
 
     def pack_entry(pack_id, name):
         painted = not is_promo or pack_id in artwork
