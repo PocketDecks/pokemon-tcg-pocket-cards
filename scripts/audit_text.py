@@ -199,14 +199,14 @@ def artist_issue(card, wiki):
     return None
 
 
-NUMBERS = re.compile(r"\d+")
+NUMBERS = re.compile(r"[+-]?\d+")
 ENERGY_TOKEN = re.compile(r"\[[A-Z]\]")
 ARTICLES = re.compile(r"\b(?:a|an|one)\b", re.I)
 NEGATION = re.compile(r"\b(?:can't|cannot|can not|don't|doesn't|isn't|aren't|won't|no|not)\b", re.I)
 
 
 def numbers(text):
-    """The numbers in a text, reading ``a``, ``an`` and ``one`` as one."""
+    """The numbers in a text, keeping a sign and reading ``a``, ``an`` and ``one`` as one."""
     return NUMBERS.findall(ARTICLES.sub("1", text))
 
 
