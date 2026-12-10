@@ -43,6 +43,9 @@ class TestEnergyCost:
     def test_an_empty_cost_is_empty(self):
         assert audit.energy_cost("") == ""
 
+    def test_a_lower_case_energy_name_in_a_cost_is_read(self):
+        assert audit.energy_cost("{{e|lightning}}") == "L"
+
     def test_an_unknown_energy_name_is_not_read_as_a_free_attack(self):
         assert audit.energy_cost("{{e|Mystery}}") == "?"
         ours = view(attacks={"1": {"name": "Lick", "damage": 20, "cost": "0"}})

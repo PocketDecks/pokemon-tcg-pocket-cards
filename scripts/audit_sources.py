@@ -121,6 +121,12 @@ def clean_name(text):
 COST_TOKEN = re.compile(r"\{\{repeat\|(.*?)\|(\d+)\}\}|\{\{e\|([^}|]+)")
 
 
+def letter_for(name):
+    """The single-letter symbol for an energy name, in any case."""
+    name = name.strip()
+    return LETTER.get(name) or ICON.get(name.lower(), "?")
+
+
 def energy_cost(cost_text):
     """Expand a Bulbapedia cost field into energy letters, in printed order.
 
@@ -130,9 +136,9 @@ def energy_cost(cost_text):
     letters = []
     for match in COST_TOKEN.finditer(cost_text):
         if match.group(3):
-            letters.append(LETTER.get(match.group(3).strip(), "?"))
+            letters.append(letter_for(match.group(3)))
             continue
-        unit = [LETTER.get(name.strip(), "?")
+        unit = [letter_for(name)
                 for name in re.findall(r"\{\{e\|([^}|]+)", match.group(1))]
         letters.extend(unit * int(match.group(2)))
     return "".join(letters)
