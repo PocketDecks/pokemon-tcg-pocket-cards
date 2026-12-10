@@ -26,6 +26,7 @@ UA = "pokemon-tcg-pocket-cards/1.0 (dataset audit)"
 BATCH = 50
 ENERGY = {"Grass": "G", "Fire": "R", "Water": "W", "Lightning": "L", "Psychic": "P",
           "Fighting": "F", "Darkness": "D", "Metal": "M", "Dragon": "N", "Colorless": "C"}
+ENERGY_LOWER = {name.lower(): letter for name, letter in ENERGY.items()}
 SUBTYPES = {"Tool": "Tool", "Pokémon Tool": "Tool"}
 
 
@@ -129,7 +130,9 @@ def plain(text):
     text = re.sub(r"\{\{TCG Icon[^{}]*\}\}", "", text)
     text = re.sub(r"\{\{(?:TCG|DL|cat|ct)[^{}]*\}\}", lambda m: tcg_label(m.group(0)), text)
     text = re.sub(r"\{\{e\|([^}|]+)\}\}",
-                  lambda m: "[" + ENERGY.get(m.group(1).strip(), m.group(1).strip()) + "]", text)
+                  lambda m: "[" + (ENERGY.get(m.group(1).strip())
+                                   or ENERGY_LOWER.get(m.group(1).strip().lower())
+                                   or m.group(1).strip()) + "]", text)
     text = re.sub(r"\{\{([^{}|]+)\|([^{}]*)\}\}", r"\2", text)
     text = re.sub(r"\{\{([^{}]*)\}\}", r"\1", text)
     text = re.sub(r"\[\[:?[^\]|]*\|([^\]]*)\]\]", r"\1", text)

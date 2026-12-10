@@ -48,6 +48,9 @@ class TestPlain:
     def test_energy_templates_become_bracketed_letters(self):
         assert audit.plain("Heal 50 from your {{e|Grass}} Pokémon.") == "Heal 50 from your [G] Pokémon."
 
+    def test_a_lower_case_energy_name_reads_the_same(self):
+        assert audit.plain("Attach 2 {{e|lightning}} Energy") == "Attach 2 [L] Energy"
+
     def test_a_spaced_payload_letter_matches_the_template_form(self):
         assert audit.plain("[ G ] Pokémon") == audit.plain("{{e|Grass}} Pokémon")
 
