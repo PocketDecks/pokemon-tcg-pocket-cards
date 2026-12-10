@@ -251,12 +251,14 @@ class TestUpdateExpansions:
         assert packs[0]["image"].endswith("/webp/packs/a1-mewtwo.webp")
         assert packs[0]["image_png"].endswith("/png/packs/a1-mewtwo.png")
 
-    def test_a_promo_pack_shows_artwork_when_the_file_exists(self, v5_dir):
+    def test_a_promo_pack_shows_artwork_when_the_file_exists(self, v5_dir, monkeypatch):
+        monkeypatch.setattr(database, "pack_artwork", lambda: {"pa-promov1"})
         packs = update_expansions("P-A", "Promo-A", [card("pa-001", pack="Promo V1")])
         assert packs[0]["image"].endswith("/webp/packs/pa-promov1.webp")
         assert packs[0]["image_png"].endswith("/png/packs/pa-promov1.png")
 
-    def test_a_promo_pack_without_artwork_keeps_none(self, v5_dir):
+    def test_a_promo_pack_without_artwork_keeps_none(self, v5_dir, monkeypatch):
+        monkeypatch.setattr(database, "pack_artwork", lambda: {"pa-promov1"})
         packs = update_expansions("P-A", "Promo-A", [card("pa-001", pack="Promo V99")])
         assert packs[0]["image"] is None and packs[0]["image_png"] is None
 
