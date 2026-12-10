@@ -196,6 +196,25 @@ class TestBuildExpansionEntry:
         assert (v5_dir / "expansions.json").exists() is before
 
 
+class TestPackArtwork:
+    def test_a_missing_folder_is_an_error(self, monkeypatch):
+        monkeypatch.setattr(database, "WEBP_PACKS_DIR", "/nonexistent-packs")
+        with pytest.raises(FileNotFoundError, match="nonexistent-packs"):
+            database.pack_artwork()
+
+    def test_a_pack_needs_a_file_in_both_folders(self, monkeypatch, tmp_path):
+        webp = tmp_path / "webp"
+        png = tmp_path / "png"
+        webp.mkdir()
+        png.mkdir()
+        for name in ("a1-booster.webp", "pa-campaign.webp"):
+            (webp / name).write_bytes(b"")
+        (png / "a1-booster.png").write_bytes(b"")
+        monkeypatch.setattr(database, "WEBP_PACKS_DIR", str(webp))
+        monkeypatch.setattr(database, "PNG_PACKS_DIR", str(png))
+        assert database.pack_artwork() == {"a1-booster"}
+
+
 class TestUpdateExpansions:
     def test_named_packs_become_pack_entries(self, v5_dir):
         packs = update_expansions("A1", "Genetic Apex", [

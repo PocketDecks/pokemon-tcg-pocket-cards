@@ -285,14 +285,17 @@ def compile_v5_database():
     projections.compile_projections(all_cards, V5_DIR)
 
 
+def pack_names(directory, suffix):
+    """The pack ids a pack folder holds, or an error naming the folder it lacks."""
+    try:
+        return {name[:-len(suffix)] for name in os.listdir(directory) if name.endswith(suffix)}
+    except FileNotFoundError:
+        raise FileNotFoundError(f"pack artwork folder is missing: {directory}") from None
+
+
 def pack_artwork():
     """Pack ids that have artwork in both the webp and the png pack folders."""
-    try:
-        webp = {name[:-5] for name in os.listdir(WEBP_PACKS_DIR) if name.endswith(".webp")}
-        png = {name[:-4] for name in os.listdir(PNG_PACKS_DIR) if name.endswith(".png")}
-    except FileNotFoundError:
-        return set()
-    return webp & png
+    return pack_names(WEBP_PACKS_DIR, ".webp") & pack_names(PNG_PACKS_DIR, ".png")
 
 
 def build_expansion_entry(prefix, expansion_name, cards):
