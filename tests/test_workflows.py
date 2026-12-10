@@ -1,7 +1,24 @@
 """The audit workflow keeps the guards that make a weekly run trustworthy."""
+import re
 from pathlib import Path
 
 WORKFLOWS = Path(__file__).resolve().parents[1] / ".github/workflows"
+
+
+def test_every_action_is_pinned_to_a_commit():
+    """A floating tag lets a compromised release run with our token."""
+    for path in WORKFLOWS.glob("*.yml"):
+        for match in re.finditer(r"uses: ([\w.-]+/[\w.-]+)@(\S+)",
+                                 path.read_text(encoding="utf-8")):
+            assert re.fullmatch(r"[0-9a-f]{40}", match.group(2)), f"{path.name}: {match.group(0)}"
+
+
+def test_every_job_has_a_timeout():
+    """A hung step otherwise sits for the six-hour default."""
+    for path in WORKFLOWS.glob("*.yml"):
+        text = path.read_text(encoding="utf-8")
+        jobs = text.split("jobs:", 1)[1]
+        assert jobs.count("runs-on:") == jobs.count("timeout-minutes:"), path.name
 
 
 def test_the_audit_issue_lookup_uses_the_exact_title():
