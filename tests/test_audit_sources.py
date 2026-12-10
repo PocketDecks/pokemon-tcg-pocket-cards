@@ -112,6 +112,19 @@ class TestVerdicts:
                                      {"name": "Bite", "damage": 40, "cost": "C"}])
         assert audit.verdicts(ours, theirs, ours, {"error": "timeout"}) == {"attacks": "unresolved"}
 
+    def test_a_matched_attack_is_still_compared_after_a_count_clash(self):
+        ours = view(attacks={"1": {"name": "Lick", "damage": 10, "cost": "P"}})
+        theirs = dict(WIKI, attacks=[{"name": "Lick", "damage": 20, "cost": "P"},
+                                     {"name": "Bite", "damage": 40, "cost": "C"}])
+        fields = audit.verdicts(ours, theirs, theirs, theirs)
+        assert fields == {"attacks": "ours", "attack1.damage": "ours"}
+
+    def test_an_attack_only_we_carry_is_not_paired_by_position(self):
+        ours = view(attacks={"1": {"name": "Bite", "damage": 40, "cost": "C"}})
+        theirs = dict(WIKI, attacks=[{"name": "Lick", "damage": 20, "cost": "P"},
+                                     {"name": "Bite", "damage": 40, "cost": "C"}])
+        assert audit.named_attack_diffs(ours, theirs) == []
+
     def test_a_cost_clash_is_voted_on_its_letters(self):
         ours = view(attacks={"1": {"name": "Lick", "damage": 20, "cost": "P"}})
         theirs = dict(WIKI, attacks=[{"name": "Lick", "damage": 20, "cost": "PP"}])

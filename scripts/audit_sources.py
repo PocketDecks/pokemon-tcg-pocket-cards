@@ -301,6 +301,33 @@ def norm_cost(cost):
     return "" if set(text) <= {"0"} else "".join(sorted(text.upper()))
 
 
+def attack_diffs(index, mine, other):
+    """The fields that differ for one attack, numbered by its payload slot."""
+    out = []
+    if mine["name"].lower() != other["name"].lower():
+        out.append([f"attack{index}.name", mine["name"], other["name"]])
+    if mine["damage"] != other["damage"]:
+        out.append([f"attack{index}.damage", mine["damage"], other["damage"]])
+    if norm_cost(mine["cost"]) != norm_cost(other["cost"]):
+        out.append([f"attack{index}.cost", mine["cost"], other["cost"]])
+    return out
+
+
+def named_attack_diffs(ours, theirs):
+    """Compare the attacks that keep a one-to-one name match when counts differ."""
+    mine = [attack["name"].lower() for attack in ours["attacks"]]
+    other = [attack["name"].lower() for attack in theirs["attacks"]]
+    if len(set(mine)) != len(mine) or len(set(other)) != len(other):
+        return []
+    by_name = {attack["name"].lower(): attack for attack in theirs["attacks"]}
+    out = []
+    for index, attack in enumerate(ours["attacks"], 1):
+        match = by_name.get(attack["name"].lower())
+        if match:
+            out.extend(attack_diffs(index, attack, match))
+    return out
+
+
 def diff(ours, theirs):
     """List the fields where our payload and a source disagree."""
     out = []
@@ -312,14 +339,9 @@ def diff(ours, theirs):
         out.append(["weakness", ours["weakness"], theirs["weakness"]])
     if len(ours["attacks"]) != len(theirs["attacks"]):
         out.append(["attacks", len(ours["attacks"]), len(theirs["attacks"])])
-        return out
+        return out + named_attack_diffs(ours, theirs)
     for index, (mine, other) in enumerate(zip(ours["attacks"], theirs["attacks"]), 1):
-        if mine["name"].lower() != other["name"].lower():
-            out.append([f"attack{index}.name", mine["name"], other["name"]])
-        if mine["damage"] != other["damage"]:
-            out.append([f"attack{index}.damage", mine["damage"], other["damage"]])
-        if norm_cost(mine["cost"]) != norm_cost(other["cost"]):
-            out.append([f"attack{index}.cost", mine["cost"], other["cost"]])
+        out.extend(attack_diffs(index, mine, other))
     return out
 
 
@@ -327,19 +349,26 @@ def votes(field, ours, wiki, limitless, serebii):
     """Collect the source values for one disputed field, skipping absent ones."""
     parts = field.split(".")
     sources = {"ours": ours, "bulbapedia": wiki, "limitless": limitless, "serebii": serebii}
+    slot, attribute, name = None, None, None
+    if len(parts) == 2 and parts[0].startswith("attack"):
+        slot, attribute = int(parts[0].replace("attack", "")) - 1, parts[1]
+        mine = ours.get("attacks") or []
+        name = mine[slot]["name"] if slot < len(mine) else None
     out = {}
-    for name, view in sources.items():
+    for source, view in sources.items():
         if not view or "error" in view:
             continue
         if field == "attacks":
-            out[name] = len(view.get("attacks") or [])
+            out[source] = len(view.get("attacks") or [])
             continue
-        if len(parts) == 2 and parts[0].startswith("attack"):
-            index = int(parts[0].replace("attack", "")) - 1
-            attacks = view.get("attacks") or []
-            out[name] = attacks[index].get(parts[1]) if index < len(attacks) else None
+        if slot is None:
+            out[source] = view.get(parts[0])
             continue
-        out[name] = view.get(parts[0])
+        attacks = view.get("attacks") or []
+        match = next((a for a in attacks if name and a["name"].lower() == name.lower()), None)
+        if match is None and slot < len(attacks):
+            match = attacks[slot]
+        out[source] = match.get(attribute) if match else None
     return out
 
 
