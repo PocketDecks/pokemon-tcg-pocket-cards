@@ -71,11 +71,16 @@ jobs:
           existing=$(gh issue list --state open \
             --search '"Source audit: our payload disagrees with two sources" in:title' \
             --json number --jq '.[0].number // empty')
+          {
+            cat audit.md
+            printf '\nRun: %s/%s/actions/runs/%s\n' \
+              "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID"
+          } > issue.md
           if [ -n "$existing" ]; then
-            gh issue comment "$existing" --body-file audit.md
+            gh issue comment "$existing" --body-file issue.md
           else
             gh issue create --title "Source audit: our payload disagrees with two sources" \
-              --body-file audit.md
+              --body-file issue.md
           fi
 
       - name: Fail when an audit did not finish
