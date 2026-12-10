@@ -327,7 +327,7 @@ def transform_cards(raw_cards, set_profile, expansion_name, release_date=None):
                 if f"{set_code_to_prefix(alt['set_code'].upper())}-{str(alt['id']).zfill(3)}" != f"{set_profile.prefix}-{num_zfill}"
             ],
         }
-        # Only published fields the scrape gets wrong; see SOURCE_FIXES.
+        # Values the scrape gets wrong; see SOURCE_FIXES.
         record_dict.update(SOURCE_FIXES.get(record_dict["id"], {}))
         # Optional second energy type (dual-type Pokemon only); the key is
         # omitted on every other card rather than written as null, and sits

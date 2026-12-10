@@ -6,8 +6,8 @@ so a future refactor cannot quietly change it:
 
 - the set is numbered 1 to 30, the three unnumbered secret Mew taking 28, 29
   and 30 in red, green and blue order
-- the 27 numbered cards are ☆ Illustration Arts and the secret Mew are ☆☆ Full
-  Arts, which is what the trade table prices them at
+- the 27 numbered cards are ☆ Illustration Arts; the secret Mew are ??? anomaly
+  prints with Full Art artwork, and the trade table marks them untradable
 - nothing in the set is craftable, because special packs sell no pack points
 """
 from constants import SPECIAL_PACK_PREFIXES

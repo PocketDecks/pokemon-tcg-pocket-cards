@@ -81,11 +81,10 @@ GAMEPLAY_TRAINER_FOSSIL_FIELDS = (
 def core_card_ids(cards):
     r"""core_card_ids(cards) -> set of str
 
-    The ids the core payload keeps, and the complement gameplay uses. A card
-    is kept when its rarity is a diamond one or Promo, and also when no card
-    of those rarities shares its ``deckBuilderNr``: the special packs print
-    star-rarity cards that exist nowhere else, so dropping them as cosmetic
-    duplicates would leave deck builders without a playable card.
+    The ids the core payload keeps, which gameplay mirrors. A card is kept when
+    its rarity is a diamond one or Promo, and also when no such card shares its
+    ``deckBuilderNr``: special packs print star-only cards that exist nowhere
+    else, and dropping them would leave deck builders without a playable card.
 
     Args:
         cards (list of dict): cards in v5 format
@@ -105,12 +104,11 @@ def build_core_cards(cards):
 
     Project each gameplay card onto :data:`CORE_FIELDS`, preserving the
     field order of the full payload. Star rares and the Crown Rare are
-    cosmetic duplicates of a kept card, so they are dropped, unless the card
-    appears at that rarity only, as the special-pack cards do (see
-    :func:`core_card_ids`). Records are sparse: a field that does not apply
-    (a null value, or ``ex`` and ``mega`` on a Trainer) is omitted. Fossil
-    items keep their playable ``stage``, ``health`` and ``points``, so those
-    survive on them.
+    cosmetic duplicates of a kept card, so they are dropped, except the ones
+    that appear at no other rarity (see :func:`core_card_ids`). Records are
+    sparse: a field that does not apply (a null value, or ``ex`` and ``mega``
+    on a Trainer) is omitted. Fossil items keep their playable ``stage``,
+    ``health`` and ``points``, so those survive on them.
 
     Args:
         cards (list of dict): cards in v5 format

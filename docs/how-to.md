@@ -45,10 +45,10 @@ free of transcription errors, and Serebii disagreed with the printed card on
 two Promo-A cards that Limitless got right.
 
 Special packs sell no pack points, so every card keeps `pack_points` null. The
-cards are `☆` unless Bulbapedia shows no rarity symbol, in which case the
-rarity is `???`, which marks an anomaly print: the game lists it as "???" and it
-cannot be traded. Number the cards from 1 upward; an unnumbered anomaly print
-takes the next number in source order, because the payload contract has no gaps.
+cards are `☆` unless Bulbapedia shows no rarity symbol; those get the `???`
+rarity, which marks an anomaly print and carries no trade price. Number the
+cards from 1 upward, and give an unnumbered anomaly print the next number in
+source order, because the payload contract has no gaps.
 
 Then regenerate the payloads:
 
