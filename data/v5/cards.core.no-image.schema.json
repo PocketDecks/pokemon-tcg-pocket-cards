@@ -46,13 +46,17 @@
           "◊◊",
           "◊◊◊",
           "◊◊◊◊",
+          "☆",
+          "☆☆",
           "Promo"
         ],
-        "description": "The visual rarity indicator."
+        "description": "The visual rarity indicator. A star rarity appears here only when the card has no diamond print, as the special packs print."
       },
       "special_tags": {
         "type": "array",
-        "items": { "type": "string" },
+        "items": {
+          "type": "string"
+        },
         "description": "Tags like \"ancient\", \"future\", \"ultra_beasts\", or \"dual_type\". Present only when the card carries a tag."
       },
       "ex": {

@@ -49,7 +49,14 @@
     "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c1/001.webp",
     "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/cards/c1/001.png",
     "flavour_text": "For some time after its birth, it uses the nutrients that are packed into the seed on its back in order to grow.",
-    "alternate_versions": []
+    "alternate_versions": [
+      {
+        "set_code": "sp1",
+        "set_name": "First Partners",
+        "id": 1,
+        "rarity": "☆"
+      }
+    ]
   },
   {
     "id": "c1-002",
@@ -870,7 +877,14 @@
     "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c1/016.webp",
     "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/cards/c1/016.png",
     "flavour_text": "The flame on its tail shows the strength of its life-force. If Charmander is weak, the flame also burns weakly.",
-    "alternate_versions": []
+    "alternate_versions": [
+      {
+        "set_code": "sp1",
+        "set_name": "First Partners",
+        "id": 2,
+        "rarity": "☆"
+      }
+    ]
   },
   {
     "id": "c1-017",
@@ -1586,7 +1600,14 @@
     "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c1/029.webp",
     "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/cards/c1/029.png",
     "flavour_text": "After birth, its back swells and hardens into a shell. It sprays a potent foam from its mouth.",
-    "alternate_versions": []
+    "alternate_versions": [
+      {
+        "set_code": "sp1",
+        "set_name": "First Partners",
+        "id": 3,
+        "rarity": "☆"
+      }
+    ]
   },
   {
     "id": "c1-030",
@@ -2186,7 +2207,14 @@
     "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c1/040.webp",
     "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/cards/c1/040.png",
     "flavour_text": "Its happy-go-lucky look is an act intended to fool its enemies. It will suddenly drop the facade and overwhelm its foes with its blinding speed.",
-    "alternate_versions": []
+    "alternate_versions": [
+      {
+        "set_code": "sp1",
+        "set_name": "First Partners",
+        "id": 18,
+        "rarity": "☆"
+      }
+    ]
   },
   {
     "id": "c1-041",

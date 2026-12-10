@@ -260158,7 +260158,14 @@
     "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c1/001.webp",
     "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/cards/c1/001.png",
     "flavour_text": "For some time after its birth, it uses the nutrients that are packed into the seed on its back in order to grow.",
-    "alternate_versions": []
+    "alternate_versions": [
+      {
+        "set_code": "sp1",
+        "set_name": "First Partners",
+        "id": 1,
+        "rarity": "☆"
+      }
+    ]
   },
   {
     "id": "c1-002",
@@ -260979,7 +260986,14 @@
     "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c1/016.webp",
     "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/cards/c1/016.png",
     "flavour_text": "The flame on its tail shows the strength of its life-force. If Charmander is weak, the flame also burns weakly.",
-    "alternate_versions": []
+    "alternate_versions": [
+      {
+        "set_code": "sp1",
+        "set_name": "First Partners",
+        "id": 2,
+        "rarity": "☆"
+      }
+    ]
   },
   {
     "id": "c1-017",
@@ -261695,7 +261709,14 @@
     "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c1/029.webp",
     "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/cards/c1/029.png",
     "flavour_text": "After birth, its back swells and hardens into a shell. It sprays a potent foam from its mouth.",
-    "alternate_versions": []
+    "alternate_versions": [
+      {
+        "set_code": "sp1",
+        "set_name": "First Partners",
+        "id": 3,
+        "rarity": "☆"
+      }
+    ]
   },
   {
     "id": "c1-030",
@@ -262295,7 +262316,14 @@
     "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c1/040.webp",
     "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/cards/c1/040.png",
     "flavour_text": "Its happy-go-lucky look is an act intended to fool its enemies. It will suddenly drop the facade and overwhelm its foes with its blinding speed.",
-    "alternate_versions": []
+    "alternate_versions": [
+      {
+        "set_code": "sp1",
+        "set_name": "First Partners",
+        "id": 18,
+        "rarity": "☆"
+      }
+    ]
   },
   {
     "id": "c1-041",
@@ -287748,6 +287776,1633 @@
         "set_code": "c1",
         "set_name": "Dual Fusion",
         "id": 211,
+        "rarity": "☆☆"
+      }
+    ]
+  },
+  {
+    "id": "sp1-001",
+    "name": "Bulbasaur",
+    "set_code": "sp1",
+    "set_name": "First Partners",
+    "pack": "First Partners",
+    "release_date": "2026-10-29",
+    "type": "Pokémon",
+    "subtype": "Grass",
+    "stage": "Basic",
+    "evolves_from": null,
+    "rarity": "☆",
+    "pack_points": null,
+    "ex": false,
+    "mega": false,
+    "shiny": false,
+    "special_tags": null,
+    "art_style": "Illustration Art",
+    "health": 70,
+    "retreat": 2,
+    "weakness": "Fire",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "card_text": null,
+    "attacks": {
+      "1": {
+        "cost": "GC",
+        "name": "Leech Seed",
+        "damage": 30,
+        "effect": "Heal 10 damage from this Pokémon."
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "tradable": true,
+    "sharable": false,
+    "trade_cost": 4000,
+    "deckBuilderNr": 2178,
+    "artist": "Saboteri",
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/sp1/001.webp",
+    "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/cards/sp1/001.png",
+    "flavour_text": "There is a plant seed on its back right from the day this Pokémon is born. The seed slowly grows larger.",
+    "alternate_versions": [
+      {
+        "set_code": "c1",
+        "set_name": "Dual Fusion",
+        "id": 1,
+        "rarity": "◊"
+      }
+    ]
+  },
+  {
+    "id": "sp1-002",
+    "name": "Charmander",
+    "set_code": "sp1",
+    "set_name": "First Partners",
+    "pack": "First Partners",
+    "release_date": "2026-10-29",
+    "type": "Pokémon",
+    "subtype": "Fire",
+    "stage": "Basic",
+    "evolves_from": null,
+    "rarity": "☆",
+    "pack_points": null,
+    "ex": false,
+    "mega": false,
+    "shiny": false,
+    "special_tags": null,
+    "art_style": "Illustration Art",
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Water",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "card_text": null,
+    "attacks": {
+      "1": {
+        "cost": "RC",
+        "name": "Ember",
+        "damage": 50,
+        "effect": "Discard a [R] Energy from this Pokémon."
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "tradable": true,
+    "sharable": false,
+    "trade_cost": 4000,
+    "deckBuilderNr": 2193,
+    "artist": "Saboteri",
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/sp1/002.webp",
+    "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/cards/sp1/002.png",
+    "flavour_text": "From the time it is born, a flame burns at the tip of its tail. Its life would end if the flame were to go out.",
+    "alternate_versions": [
+      {
+        "set_code": "c1",
+        "set_name": "Dual Fusion",
+        "id": 16,
+        "rarity": "◊"
+      }
+    ]
+  },
+  {
+    "id": "sp1-003",
+    "name": "Squirtle",
+    "set_code": "sp1",
+    "set_name": "First Partners",
+    "pack": "First Partners",
+    "release_date": "2026-10-29",
+    "type": "Pokémon",
+    "subtype": "Water",
+    "stage": "Basic",
+    "evolves_from": null,
+    "rarity": "☆",
+    "pack_points": null,
+    "ex": false,
+    "mega": false,
+    "shiny": false,
+    "special_tags": null,
+    "art_style": "Illustration Art",
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "card_text": null,
+    "attacks": {
+      "1": {
+        "cost": "W",
+        "name": "Bubble",
+        "damage": 10,
+        "effect": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "tradable": true,
+    "sharable": false,
+    "trade_cost": 4000,
+    "deckBuilderNr": 2206,
+    "artist": "Saboteri",
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/sp1/003.webp",
+    "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/cards/sp1/003.png",
+    "flavour_text": "When it retracts its long neck into its shell, it squirts out water with vigorous force.",
+    "alternate_versions": [
+      {
+        "set_code": "c1",
+        "set_name": "Dual Fusion",
+        "id": 29,
+        "rarity": "◊"
+      }
+    ]
+  },
+  {
+    "id": "sp1-004",
+    "name": "Chikorita",
+    "set_code": "sp1",
+    "set_name": "First Partners",
+    "pack": "First Partners",
+    "release_date": "2026-10-29",
+    "type": "Pokémon",
+    "subtype": "Grass",
+    "stage": "Basic",
+    "evolves_from": null,
+    "rarity": "☆",
+    "pack_points": null,
+    "ex": false,
+    "mega": false,
+    "shiny": false,
+    "special_tags": null,
+    "art_style": "Illustration Art",
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Fire",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "card_text": null,
+    "attacks": {
+      "1": {
+        "cost": "GC",
+        "name": "Razor Leaf",
+        "damage": 40,
+        "effect": null
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "tradable": true,
+    "sharable": false,
+    "trade_cost": 4000,
+    "deckBuilderNr": 2388,
+    "artist": "Saboteri",
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/sp1/004.webp",
+    "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/cards/sp1/004.png",
+    "flavour_text": "A sweet aroma gently wafts from the leaf on its head. It is docile and loves to soak up sun rays.",
+    "alternate_versions": []
+  },
+  {
+    "id": "sp1-005",
+    "name": "Cyndaquil",
+    "set_code": "sp1",
+    "set_name": "First Partners",
+    "pack": "First Partners",
+    "release_date": "2026-10-29",
+    "type": "Pokémon",
+    "subtype": "Fire",
+    "stage": "Basic",
+    "evolves_from": null,
+    "rarity": "☆",
+    "pack_points": null,
+    "ex": false,
+    "mega": false,
+    "shiny": false,
+    "special_tags": null,
+    "art_style": "Illustration Art",
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Water",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "card_text": null,
+    "attacks": {
+      "1": {
+        "cost": "R",
+        "name": "Tackle",
+        "damage": 20,
+        "effect": null
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "tradable": true,
+    "sharable": false,
+    "trade_cost": 4000,
+    "deckBuilderNr": 2389,
+    "artist": "Saboteri",
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/sp1/005.webp",
+    "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/cards/sp1/005.png",
+    "flavour_text": "It is timid and always curls itself up in a ball. If attacked, it flares up its back for protection.",
+    "alternate_versions": []
+  },
+  {
+    "id": "sp1-006",
+    "name": "Totodile",
+    "set_code": "sp1",
+    "set_name": "First Partners",
+    "pack": "First Partners",
+    "release_date": "2026-10-29",
+    "type": "Pokémon",
+    "subtype": "Water",
+    "stage": "Basic",
+    "evolves_from": null,
+    "rarity": "☆",
+    "pack_points": null,
+    "ex": false,
+    "mega": false,
+    "shiny": false,
+    "special_tags": null,
+    "art_style": "Illustration Art",
+    "health": 70,
+    "retreat": 2,
+    "weakness": "Lightning",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "card_text": null,
+    "attacks": {
+      "1": {
+        "cost": "WWC",
+        "name": "Bite",
+        "damage": 60,
+        "effect": null
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "tradable": true,
+    "sharable": false,
+    "trade_cost": 4000,
+    "deckBuilderNr": 2390,
+    "artist": "Saboteri",
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/sp1/006.webp",
+    "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/cards/sp1/006.png",
+    "flavour_text": "Its powerful, well-developed jaws are capable of crushing anything. Even its Trainer must be careful.",
+    "alternate_versions": []
+  },
+  {
+    "id": "sp1-007",
+    "name": "Treecko",
+    "set_code": "sp1",
+    "set_name": "First Partners",
+    "pack": "First Partners",
+    "release_date": "2026-10-29",
+    "type": "Pokémon",
+    "subtype": "Grass",
+    "stage": "Basic",
+    "evolves_from": null,
+    "rarity": "☆",
+    "pack_points": null,
+    "ex": false,
+    "mega": false,
+    "shiny": false,
+    "special_tags": null,
+    "art_style": "Illustration Art",
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Fire",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "card_text": null,
+    "attacks": {
+      "1": {
+        "cost": "GC",
+        "name": "Pound",
+        "damage": 40,
+        "effect": null
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "tradable": true,
+    "sharable": false,
+    "trade_cost": 4000,
+    "deckBuilderNr": 2391,
+    "artist": "Saboteri",
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/sp1/007.webp",
+    "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/cards/sp1/007.png",
+    "flavour_text": "Treecko has small hooks on the bottom of its feet that enable it to scale vertical walls. This Pokémon attacks by slamming foes with its thick tail.",
+    "alternate_versions": []
+  },
+  {
+    "id": "sp1-008",
+    "name": "Torchic",
+    "set_code": "sp1",
+    "set_name": "First Partners",
+    "pack": "First Partners",
+    "release_date": "2026-10-29",
+    "type": "Pokémon",
+    "subtype": "Fire",
+    "stage": "Basic",
+    "evolves_from": null,
+    "rarity": "☆",
+    "pack_points": null,
+    "ex": false,
+    "mega": false,
+    "shiny": false,
+    "special_tags": null,
+    "art_style": "Illustration Art",
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Water",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "card_text": null,
+    "attacks": {
+      "1": {
+        "cost": "RC",
+        "name": "Peck",
+        "damage": 40,
+        "effect": null
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "tradable": true,
+    "sharable": false,
+    "trade_cost": 4000,
+    "deckBuilderNr": 2392,
+    "artist": "Saboteri",
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/sp1/008.webp",
+    "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/cards/sp1/008.png",
+    "flavour_text": "Torchic sticks with its Trainer, following behind with unsteady steps. This Pokémon breathes fire of over 1,800 degrees Fahrenheit, including fireballs that leave the foe scorched black.",
+    "alternate_versions": []
+  },
+  {
+    "id": "sp1-009",
+    "name": "Mudkip",
+    "set_code": "sp1",
+    "set_name": "First Partners",
+    "pack": "First Partners",
+    "release_date": "2026-10-29",
+    "type": "Pokémon",
+    "subtype": "Water",
+    "stage": "Basic",
+    "evolves_from": null,
+    "rarity": "☆",
+    "pack_points": null,
+    "ex": false,
+    "mega": false,
+    "shiny": false,
+    "special_tags": null,
+    "art_style": "Illustration Art",
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "card_text": null,
+    "attacks": {
+      "1": {
+        "cost": "WC",
+        "name": "Mud-Slap",
+        "damage": 40,
+        "effect": null
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "tradable": true,
+    "sharable": false,
+    "trade_cost": 4000,
+    "deckBuilderNr": 2393,
+    "artist": "Saboteri",
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/sp1/009.webp",
+    "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/cards/sp1/009.png",
+    "flavour_text": "The fin on Mudkip's head acts as highly sensitive radar. Using this fin to sense movements of water and air, this Pokémon can determine what is taking place around it without using its eyes.",
+    "alternate_versions": []
+  },
+  {
+    "id": "sp1-010",
+    "name": "Turtwig",
+    "set_code": "sp1",
+    "set_name": "First Partners",
+    "pack": "First Partners",
+    "release_date": "2026-10-29",
+    "type": "Pokémon",
+    "subtype": "Grass",
+    "stage": "Basic",
+    "evolves_from": null,
+    "rarity": "☆",
+    "pack_points": null,
+    "ex": false,
+    "mega": false,
+    "shiny": false,
+    "special_tags": null,
+    "art_style": "Illustration Art",
+    "health": 70,
+    "retreat": 2,
+    "weakness": "Fire",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "card_text": null,
+    "attacks": {
+      "1": {
+        "cost": "GGC",
+        "name": "Razor Leaf",
+        "damage": 60,
+        "effect": null
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "tradable": true,
+    "sharable": false,
+    "trade_cost": 4000,
+    "deckBuilderNr": 2394,
+    "artist": "Saboteri",
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/sp1/010.webp",
+    "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/cards/sp1/010.png",
+    "flavour_text": "Made from soil, the shell on its back hardens when it drinks water. It lives along lakes.",
+    "alternate_versions": []
+  },
+  {
+    "id": "sp1-011",
+    "name": "Chimchar",
+    "set_code": "sp1",
+    "set_name": "First Partners",
+    "pack": "First Partners",
+    "release_date": "2026-10-29",
+    "type": "Pokémon",
+    "subtype": "Fire",
+    "stage": "Basic",
+    "evolves_from": null,
+    "rarity": "☆",
+    "pack_points": null,
+    "ex": false,
+    "mega": false,
+    "shiny": false,
+    "special_tags": null,
+    "art_style": "Illustration Art",
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Water",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "card_text": null,
+    "attacks": {
+      "1": {
+        "cost": "R",
+        "name": "Fury Swipes",
+        "damage": 10,
+        "effect": "Flip 3 coins. This attack does 10 damage for each heads."
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "tradable": true,
+    "sharable": false,
+    "trade_cost": 4000,
+    "deckBuilderNr": 2395,
+    "artist": "Saboteri",
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/sp1/011.webp",
+    "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/cards/sp1/011.png",
+    "flavour_text": "It agilely scales sheer cliffs to live atop craggy mountains. Its fire is put out when it sleeps.",
+    "alternate_versions": []
+  },
+  {
+    "id": "sp1-012",
+    "name": "Piplup",
+    "set_code": "sp1",
+    "set_name": "First Partners",
+    "pack": "First Partners",
+    "release_date": "2026-10-29",
+    "type": "Pokémon",
+    "subtype": "Water",
+    "stage": "Basic",
+    "evolves_from": null,
+    "rarity": "☆",
+    "pack_points": null,
+    "ex": false,
+    "mega": false,
+    "shiny": false,
+    "special_tags": null,
+    "art_style": "Illustration Art",
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "card_text": null,
+    "attacks": {
+      "1": {
+        "cost": "W",
+        "name": "Peck",
+        "damage": 20,
+        "effect": null
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "tradable": true,
+    "sharable": false,
+    "trade_cost": 4000,
+    "deckBuilderNr": 2396,
+    "artist": "Saboteri",
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/sp1/012.webp",
+    "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/cards/sp1/012.png",
+    "flavour_text": "Because it is very proud, it hates accepting food from people. Its thick down guards it from cold.",
+    "alternate_versions": []
+  },
+  {
+    "id": "sp1-013",
+    "name": "Snivy",
+    "set_code": "sp1",
+    "set_name": "First Partners",
+    "pack": "First Partners",
+    "release_date": "2026-10-29",
+    "type": "Pokémon",
+    "subtype": "Grass",
+    "stage": "Basic",
+    "evolves_from": null,
+    "rarity": "☆",
+    "pack_points": null,
+    "ex": false,
+    "mega": false,
+    "shiny": false,
+    "special_tags": null,
+    "art_style": "Illustration Art",
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Fire",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "card_text": null,
+    "attacks": {
+      "1": {
+        "cost": "G",
+        "name": "Vine Whip",
+        "damage": 20,
+        "effect": null
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "tradable": true,
+    "sharable": false,
+    "trade_cost": 4000,
+    "deckBuilderNr": 2397,
+    "artist": "Saboteri",
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/sp1/013.webp",
+    "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/cards/sp1/013.png",
+    "flavour_text": "It is very intelligent and calm. Being exposed to lots of sunlight makes its movements swifter.",
+    "alternate_versions": []
+  },
+  {
+    "id": "sp1-014",
+    "name": "Tepig",
+    "set_code": "sp1",
+    "set_name": "First Partners",
+    "pack": "First Partners",
+    "release_date": "2026-10-29",
+    "type": "Pokémon",
+    "subtype": "Fire",
+    "stage": "Basic",
+    "evolves_from": null,
+    "rarity": "☆",
+    "pack_points": null,
+    "ex": false,
+    "mega": false,
+    "shiny": false,
+    "special_tags": null,
+    "art_style": "Illustration Art",
+    "health": 70,
+    "retreat": 2,
+    "weakness": "Water",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "card_text": null,
+    "attacks": {
+      "1": {
+        "cost": "R",
+        "name": "Ember",
+        "damage": 30,
+        "effect": "Discard a [R] Energy from this Pokémon."
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "tradable": true,
+    "sharable": false,
+    "trade_cost": 4000,
+    "deckBuilderNr": 2398,
+    "artist": "Saboteri",
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/sp1/014.webp",
+    "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/cards/sp1/014.png",
+    "flavour_text": "It blows fire through its nose. When it catches a cold, the fire becomes pitch-black smoke instead.",
+    "alternate_versions": []
+  },
+  {
+    "id": "sp1-015",
+    "name": "Oshawott",
+    "set_code": "sp1",
+    "set_name": "First Partners",
+    "pack": "First Partners",
+    "release_date": "2026-10-29",
+    "type": "Pokémon",
+    "subtype": "Water",
+    "stage": "Basic",
+    "evolves_from": null,
+    "rarity": "☆",
+    "pack_points": null,
+    "ex": false,
+    "mega": false,
+    "shiny": false,
+    "special_tags": null,
+    "art_style": "Illustration Art",
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "card_text": null,
+    "attacks": {
+      "1": {
+        "cost": "WC",
+        "name": "Razor Shell",
+        "damage": 20,
+        "effect": "Flip a coin. If heads, this attack does 30 more damage."
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "tradable": true,
+    "sharable": false,
+    "trade_cost": 4000,
+    "deckBuilderNr": 2399,
+    "artist": "Saboteri",
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/sp1/015.webp",
+    "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/cards/sp1/015.png",
+    "flavour_text": "It fights using the scalchop on its stomach. In response to an attack, it retaliates immediately by slashing.",
+    "alternate_versions": []
+  },
+  {
+    "id": "sp1-016",
+    "name": "Chespin",
+    "set_code": "sp1",
+    "set_name": "First Partners",
+    "pack": "First Partners",
+    "release_date": "2026-10-29",
+    "type": "Pokémon",
+    "subtype": "Grass",
+    "stage": "Basic",
+    "evolves_from": null,
+    "rarity": "☆",
+    "pack_points": null,
+    "ex": false,
+    "mega": false,
+    "shiny": false,
+    "special_tags": null,
+    "art_style": "Illustration Art",
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Fire",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "card_text": null,
+    "attacks": {
+      "1": {
+        "cost": "GC",
+        "name": "Pin Missile",
+        "damage": 20,
+        "effect": "Flip 4 coins. This attack does 20 damage for each heads."
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "tradable": true,
+    "sharable": false,
+    "trade_cost": 4000,
+    "deckBuilderNr": 2400,
+    "artist": "Saboteri",
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/sp1/016.webp",
+    "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/cards/sp1/016.png",
+    "flavour_text": "The quills on its head are usually soft. When it flexes them, the points become so hard and sharp that they can pierce rock.",
+    "alternate_versions": []
+  },
+  {
+    "id": "sp1-017",
+    "name": "Fennekin",
+    "set_code": "sp1",
+    "set_name": "First Partners",
+    "pack": "First Partners",
+    "release_date": "2026-10-29",
+    "type": "Pokémon",
+    "subtype": "Fire",
+    "stage": "Basic",
+    "evolves_from": null,
+    "rarity": "☆",
+    "pack_points": null,
+    "ex": false,
+    "mega": false,
+    "shiny": false,
+    "special_tags": null,
+    "art_style": "Illustration Art",
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Water",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "card_text": null,
+    "attacks": {
+      "1": {
+        "cost": "R",
+        "name": "Scratch",
+        "damage": 20,
+        "effect": null
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "tradable": true,
+    "sharable": false,
+    "trade_cost": 4000,
+    "deckBuilderNr": 2306,
+    "artist": "Saboteri",
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/sp1/017.webp",
+    "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/cards/sp1/017.png",
+    "flavour_text": "Eating a twig fills it with energy, and its roomy ears give vent to air hotter than 390 degrees Fahrenheit.",
+    "alternate_versions": []
+  },
+  {
+    "id": "sp1-018",
+    "name": "Froakie",
+    "set_code": "sp1",
+    "set_name": "First Partners",
+    "pack": "First Partners",
+    "release_date": "2026-10-29",
+    "type": "Pokémon",
+    "subtype": "Water",
+    "stage": "Basic",
+    "evolves_from": null,
+    "rarity": "☆",
+    "pack_points": null,
+    "ex": false,
+    "mega": false,
+    "shiny": false,
+    "special_tags": null,
+    "art_style": "Illustration Art",
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "card_text": null,
+    "attacks": {
+      "1": {
+        "cost": "W",
+        "name": "Pound",
+        "damage": 20,
+        "effect": null
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "tradable": true,
+    "sharable": false,
+    "trade_cost": 4000,
+    "deckBuilderNr": 2217,
+    "artist": "Saboteri",
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/sp1/018.webp",
+    "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/cards/sp1/018.png",
+    "flavour_text": "It secretes flexible bubbles from its chest and back. The bubbles reduce the damage it would otherwise take when attacked.",
+    "alternate_versions": [
+      {
+        "set_code": "c1",
+        "set_name": "Dual Fusion",
+        "id": 40,
+        "rarity": "◊"
+      }
+    ]
+  },
+  {
+    "id": "sp1-019",
+    "name": "Rowlet",
+    "set_code": "sp1",
+    "set_name": "First Partners",
+    "pack": "First Partners",
+    "release_date": "2026-10-29",
+    "type": "Pokémon",
+    "subtype": "Grass",
+    "stage": "Basic",
+    "evolves_from": null,
+    "rarity": "☆",
+    "pack_points": null,
+    "ex": false,
+    "mega": false,
+    "shiny": false,
+    "special_tags": null,
+    "art_style": "Illustration Art",
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Fire",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "card_text": null,
+    "attacks": {
+      "1": {
+        "cost": "GC",
+        "name": "Tackle",
+        "damage": 40,
+        "effect": null
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "tradable": true,
+    "sharable": false,
+    "trade_cost": 4000,
+    "deckBuilderNr": 2401,
+    "artist": "Saboteri",
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/sp1/019.webp",
+    "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/cards/sp1/019.png",
+    "flavour_text": "This wary Pokémon uses photosynthesis to store up energy during the day, while becoming active at night.",
+    "alternate_versions": []
+  },
+  {
+    "id": "sp1-020",
+    "name": "Litten",
+    "set_code": "sp1",
+    "set_name": "First Partners",
+    "pack": "First Partners",
+    "release_date": "2026-10-29",
+    "type": "Pokémon",
+    "subtype": "Fire",
+    "stage": "Basic",
+    "evolves_from": null,
+    "rarity": "☆",
+    "pack_points": null,
+    "ex": false,
+    "mega": false,
+    "shiny": false,
+    "special_tags": null,
+    "art_style": "Illustration Art",
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Water",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "card_text": null,
+    "attacks": {
+      "1": {
+        "cost": "RRC",
+        "name": "Fire Fang",
+        "damage": 40,
+        "effect": "Your opponent's Active Pokémon is now Burned."
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "tradable": true,
+    "sharable": false,
+    "trade_cost": 4000,
+    "deckBuilderNr": 2402,
+    "artist": "Saboteri",
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/sp1/020.webp",
+    "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/cards/sp1/020.png",
+    "flavour_text": "While grooming itself, it builds up fur inside its stomach. It sets the fur alight and spews fiery attacks, which change based on how it coughs.",
+    "alternate_versions": []
+  },
+  {
+    "id": "sp1-021",
+    "name": "Popplio",
+    "set_code": "sp1",
+    "set_name": "First Partners",
+    "pack": "First Partners",
+    "release_date": "2026-10-29",
+    "type": "Pokémon",
+    "subtype": "Water",
+    "stage": "Basic",
+    "evolves_from": null,
+    "rarity": "☆",
+    "pack_points": null,
+    "ex": false,
+    "mega": false,
+    "shiny": false,
+    "special_tags": null,
+    "art_style": "Illustration Art",
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "card_text": null,
+    "attacks": {
+      "1": {
+        "cost": "WC",
+        "name": "Disarming Voice",
+        "damage": 30,
+        "effect": "Your opponent's Active Pokémon is now Confused."
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "tradable": true,
+    "sharable": false,
+    "trade_cost": 4000,
+    "deckBuilderNr": 2403,
+    "artist": "Saboteri",
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/sp1/021.webp",
+    "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/cards/sp1/021.png",
+    "flavour_text": "This Pokémon snorts body fluids from its nose, blowing balloons to smash into its foes. It's famous for being a hard worker.",
+    "alternate_versions": []
+  },
+  {
+    "id": "sp1-022",
+    "name": "Grookey",
+    "set_code": "sp1",
+    "set_name": "First Partners",
+    "pack": "First Partners",
+    "release_date": "2026-10-29",
+    "type": "Pokémon",
+    "subtype": "Grass",
+    "stage": "Basic",
+    "evolves_from": null,
+    "rarity": "☆",
+    "pack_points": null,
+    "ex": false,
+    "mega": false,
+    "shiny": false,
+    "special_tags": null,
+    "art_style": "Illustration Art",
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Fire",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "card_text": null,
+    "attacks": {
+      "1": {
+        "cost": "GC",
+        "name": "Branch Poke",
+        "damage": 40,
+        "effect": null
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "tradable": true,
+    "sharable": false,
+    "trade_cost": 4000,
+    "deckBuilderNr": 2404,
+    "artist": "Saboteri",
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/sp1/022.webp",
+    "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/cards/sp1/022.png",
+    "flavour_text": "When it uses its special stick to strike up a beat, the sound waves produced carry revitalizing energy to the plants and flowers in the area.",
+    "alternate_versions": []
+  },
+  {
+    "id": "sp1-023",
+    "name": "Scorbunny",
+    "set_code": "sp1",
+    "set_name": "First Partners",
+    "pack": "First Partners",
+    "release_date": "2026-10-29",
+    "type": "Pokémon",
+    "subtype": "Fire",
+    "stage": "Basic",
+    "evolves_from": null,
+    "rarity": "☆",
+    "pack_points": null,
+    "ex": false,
+    "mega": false,
+    "shiny": false,
+    "special_tags": null,
+    "art_style": "Illustration Art",
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Water",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "card_text": null,
+    "attacks": {
+      "1": {
+        "cost": "RC",
+        "name": "Double Kick",
+        "damage": 40,
+        "effect": "Flip 2 coins. This attack does 40 damage for each heads."
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "tradable": true,
+    "sharable": false,
+    "trade_cost": 4000,
+    "deckBuilderNr": 2405,
+    "artist": "Saboteri",
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/sp1/023.webp",
+    "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/cards/sp1/023.png",
+    "flavour_text": "A warm-up of running around gets fire energy coursing through this Pokémon's body. Once that happens, it's ready to fight at full power.",
+    "alternate_versions": []
+  },
+  {
+    "id": "sp1-024",
+    "name": "Sobble",
+    "set_code": "sp1",
+    "set_name": "First Partners",
+    "pack": "First Partners",
+    "release_date": "2026-10-29",
+    "type": "Pokémon",
+    "subtype": "Water",
+    "stage": "Basic",
+    "evolves_from": null,
+    "rarity": "☆",
+    "pack_points": null,
+    "ex": false,
+    "mega": false,
+    "shiny": false,
+    "special_tags": null,
+    "art_style": "Illustration Art",
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "card_text": null,
+    "attacks": {
+      "1": {
+        "cost": "WC",
+        "name": "Water Gun",
+        "damage": 40,
+        "effect": null
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "tradable": true,
+    "sharable": false,
+    "trade_cost": 4000,
+    "deckBuilderNr": 2406,
+    "artist": "Saboteri",
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/sp1/024.webp",
+    "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/cards/sp1/024.png",
+    "flavour_text": "When scared, this Pokémon cries. Its tears pack the chemical punch of 100 onions, and attackers won't be able to resist weeping.",
+    "alternate_versions": []
+  },
+  {
+    "id": "sp1-025",
+    "name": "Sprigatito",
+    "set_code": "sp1",
+    "set_name": "First Partners",
+    "pack": "First Partners",
+    "release_date": "2026-10-29",
+    "type": "Pokémon",
+    "subtype": "Grass",
+    "stage": "Basic",
+    "evolves_from": null,
+    "rarity": "☆",
+    "pack_points": null,
+    "ex": false,
+    "mega": false,
+    "shiny": false,
+    "special_tags": null,
+    "art_style": "Illustration Art",
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Fire",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "card_text": null,
+    "attacks": {
+      "1": {
+        "cost": "GC",
+        "name": "Leafage",
+        "damage": 40,
+        "effect": null
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "tradable": true,
+    "sharable": false,
+    "trade_cost": 4000,
+    "deckBuilderNr": 2407,
+    "artist": "Saboteri",
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/sp1/025.webp",
+    "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/cards/sp1/025.png",
+    "flavour_text": "Its fluffy fur is similar in composition to plants. This Pokémon frequently washes its face to keep it from drying out.",
+    "alternate_versions": []
+  },
+  {
+    "id": "sp1-026",
+    "name": "Fuecoco",
+    "set_code": "sp1",
+    "set_name": "First Partners",
+    "pack": "First Partners",
+    "release_date": "2026-10-29",
+    "type": "Pokémon",
+    "subtype": "Fire",
+    "stage": "Basic",
+    "evolves_from": null,
+    "rarity": "☆",
+    "pack_points": null,
+    "ex": false,
+    "mega": false,
+    "shiny": false,
+    "special_tags": null,
+    "art_style": "Illustration Art",
+    "health": 70,
+    "retreat": 2,
+    "weakness": "Water",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "card_text": null,
+    "attacks": {
+      "1": {
+        "cost": "RC",
+        "name": "Flamethrower",
+        "damage": 50,
+        "effect": "Discard a [R] Energy from this Pokémon."
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "tradable": true,
+    "sharable": false,
+    "trade_cost": 4000,
+    "deckBuilderNr": 2408,
+    "artist": "Saboteri",
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/sp1/026.webp",
+    "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/cards/sp1/026.png",
+    "flavour_text": "Its flame sac is small, so energy is always leaking out. This energy is released from the dent atop Fuecoco's head and flickers to and fro.",
+    "alternate_versions": []
+  },
+  {
+    "id": "sp1-027",
+    "name": "Quaxly",
+    "set_code": "sp1",
+    "set_name": "First Partners",
+    "pack": "First Partners",
+    "release_date": "2026-10-29",
+    "type": "Pokémon",
+    "subtype": "Water",
+    "stage": "Basic",
+    "evolves_from": null,
+    "rarity": "☆",
+    "pack_points": null,
+    "ex": false,
+    "mega": false,
+    "shiny": false,
+    "special_tags": null,
+    "art_style": "Illustration Art",
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "card_text": null,
+    "attacks": {
+      "1": {
+        "cost": "WC",
+        "name": "Wing Attack",
+        "damage": 40,
+        "effect": null
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "tradable": true,
+    "sharable": false,
+    "trade_cost": 4000,
+    "deckBuilderNr": 2409,
+    "artist": "Saboteri",
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/sp1/027.webp",
+    "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/cards/sp1/027.png",
+    "flavour_text": "This Pokémon migrated to Paldea from distant lands long ago. The gel secreted by its feathers repels water and grime.",
+    "alternate_versions": []
+  },
+  {
+    "id": "sp1-028",
+    "name": "Mew",
+    "set_code": "sp1",
+    "set_name": "First Partners",
+    "pack": "First Partners",
+    "release_date": "2026-10-29",
+    "type": "Pokémon",
+    "subtype": "Psychic",
+    "stage": "Basic",
+    "evolves_from": null,
+    "rarity": "☆☆",
+    "pack_points": null,
+    "ex": false,
+    "mega": false,
+    "shiny": false,
+    "special_tags": null,
+    "art_style": "Full Art",
+    "health": 70,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "card_text": null,
+    "attacks": {
+      "1": {
+        "cost": "PC",
+        "name": "Psychic",
+        "damage": 30,
+        "effect": "This attack does 20 more damage for each Energy attached to your opponent's Active Pokémon."
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "tradable": true,
+    "sharable": false,
+    "trade_cost": 25000,
+    "deckBuilderNr": 2410,
+    "artist": "YOSHIROTTEN",
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/sp1/028.webp",
+    "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/cards/sp1/028.png",
+    "flavour_text": "So rare that it is still said to be a mirage by many experts. Only a few people have seen it worldwide.",
+    "alternate_versions": [
+      {
+        "set_code": "sp1",
+        "set_name": "First Partners",
+        "id": 29,
+        "rarity": "☆☆"
+      },
+      {
+        "set_code": "sp1",
+        "set_name": "First Partners",
+        "id": 30,
+        "rarity": "☆☆"
+      }
+    ]
+  },
+  {
+    "id": "sp1-029",
+    "name": "Mew",
+    "set_code": "sp1",
+    "set_name": "First Partners",
+    "pack": "First Partners",
+    "release_date": "2026-10-29",
+    "type": "Pokémon",
+    "subtype": "Psychic",
+    "stage": "Basic",
+    "evolves_from": null,
+    "rarity": "☆☆",
+    "pack_points": null,
+    "ex": false,
+    "mega": false,
+    "shiny": false,
+    "special_tags": null,
+    "art_style": "Full Art",
+    "health": 70,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "card_text": null,
+    "attacks": {
+      "1": {
+        "cost": "PC",
+        "name": "Psychic",
+        "damage": 30,
+        "effect": "This attack does 20 more damage for each Energy attached to your opponent's Active Pokémon."
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "tradable": true,
+    "sharable": false,
+    "trade_cost": 25000,
+    "deckBuilderNr": 2410,
+    "artist": "YOSHIROTTEN",
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/sp1/029.webp",
+    "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/cards/sp1/029.png",
+    "flavour_text": "So rare that it is still said to be a mirage by many experts. Only a few people have seen it worldwide.",
+    "alternate_versions": [
+      {
+        "set_code": "sp1",
+        "set_name": "First Partners",
+        "id": 28,
+        "rarity": "☆☆"
+      },
+      {
+        "set_code": "sp1",
+        "set_name": "First Partners",
+        "id": 30,
+        "rarity": "☆☆"
+      }
+    ]
+  },
+  {
+    "id": "sp1-030",
+    "name": "Mew",
+    "set_code": "sp1",
+    "set_name": "First Partners",
+    "pack": "First Partners",
+    "release_date": "2026-10-29",
+    "type": "Pokémon",
+    "subtype": "Psychic",
+    "stage": "Basic",
+    "evolves_from": null,
+    "rarity": "☆☆",
+    "pack_points": null,
+    "ex": false,
+    "mega": false,
+    "shiny": false,
+    "special_tags": null,
+    "art_style": "Full Art",
+    "health": 70,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "card_text": null,
+    "attacks": {
+      "1": {
+        "cost": "PC",
+        "name": "Psychic",
+        "damage": 30,
+        "effect": "This attack does 20 more damage for each Energy attached to your opponent's Active Pokémon."
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "tradable": true,
+    "sharable": false,
+    "trade_cost": 25000,
+    "deckBuilderNr": 2410,
+    "artist": "YOSHIROTTEN",
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/sp1/030.webp",
+    "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/cards/sp1/030.png",
+    "flavour_text": "So rare that it is still said to be a mirage by many experts. Only a few people have seen it worldwide.",
+    "alternate_versions": [
+      {
+        "set_code": "sp1",
+        "set_name": "First Partners",
+        "id": 28,
+        "rarity": "☆☆"
+      },
+      {
+        "set_code": "sp1",
+        "set_name": "First Partners",
+        "id": 29,
         "rarity": "☆☆"
       }
     ]

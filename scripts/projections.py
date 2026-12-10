@@ -78,15 +78,39 @@ GAMEPLAY_TRAINER_FOSSIL_FIELDS = (
 )
 
 
+def core_card_ids(cards):
+    r"""core_card_ids(cards) -> set of str
+
+    The ids the core payload keeps, and the complement gameplay uses. A card
+    is kept when its rarity is a diamond one or Promo, and also when no card
+    of those rarities shares its ``deckBuilderNr``: the special packs print
+    star-rarity cards that exist nowhere else, so dropping them as cosmetic
+    duplicates would leave deck builders without a playable card.
+
+    Args:
+        cards (list of dict): cards in v5 format
+
+    Returns:
+        set of str: ids of the cards the core payload carries
+    """
+    kept_numbers = {card.get("deckBuilderNr") for card in cards
+                    if card["rarity"] in CORE_RARITIES}
+    return {card["id"] for card in cards
+            if card["rarity"] in CORE_RARITIES
+            or card.get("deckBuilderNr") not in kept_numbers}
+
+
 def build_core_cards(cards):
     r"""build_core_cards(cards) -> list of dict
 
     Project each gameplay card onto :data:`CORE_FIELDS`, preserving the
     field order of the full payload. Star rares and the Crown Rare are
-    cosmetic duplicates of a kept card, so they are dropped. Records are
-    sparse: a field that does not apply (a null value, or ``ex`` and
-    ``mega`` on a Trainer) is omitted. Fossil items keep their playable
-    ``stage``, ``health`` and ``points``, so those survive on them.
+    cosmetic duplicates of a kept card, so they are dropped, unless the card
+    appears at that rarity only, as the special-pack cards do (see
+    :func:`core_card_ids`). Records are sparse: a field that does not apply
+    (a null value, or ``ex`` and ``mega`` on a Trainer) is omitted. Fossil
+    items keep their playable ``stage``, ``health`` and ``points``, so those
+    survive on them.
 
     Args:
         cards (list of dict): cards in v5 format
@@ -94,10 +118,11 @@ def build_core_cards(cards):
     Returns:
         list of dict: one sparse record per kept card, in input order
     """
+    keep = core_card_ids(cards)
     return [
         _sparse_record(CORE_FIELDS, card)
         for card in cards
-        if card["rarity"] in CORE_RARITIES
+        if card["id"] in keep
     ]
 
 
@@ -118,9 +143,10 @@ def _build_gameplay_records(cards, fields):
     Returns:
         list of dict: one sparse record per kept card, in input order
     """
+    core_ids = core_card_ids(cards)
     records = []
     for card in cards:
-        if card["rarity"] not in CORE_RARITIES:
+        if card["id"] not in core_ids:
             continue
         if card["type"] == "Trainer":
             base = (GAMEPLAY_TRAINER_FOSSIL_FIELDS
@@ -185,7 +211,7 @@ def build_core_no_image_cards(cards):
     return [
         _sparse_record(CORE_NO_IMAGE_FIELDS, card)
         for card in cards
-        if card["rarity"] in CORE_RARITIES
+        if card["id"] in core_card_ids(cards)
     ]
 
 

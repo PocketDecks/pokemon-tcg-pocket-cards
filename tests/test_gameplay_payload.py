@@ -26,10 +26,15 @@ def test_gameplay_covers_the_same_cards_as_core():
     full = _load(CARDS_JSON_PATH)
     core = _load(P.V5_CORE_CARDS_PATH)
     gameplay = _load(P.V5_GAMEPLAY_CARDS_PATH)
-    kept_ids = {card["id"] for card in full if card["rarity"] in CORE_RARITIES}
+    kept_ids = P.core_card_ids(full)
     assert kept_ids == {card["id"] for card in core}
     assert kept_ids == {card["id"] for card in gameplay}
-    assert {card["rarity"] for card in full if card["id"] in kept_ids} == set(CORE_RARITIES)
+    core_numbers = {card["deckBuilderNr"] for card in full
+                    if card["id"] in kept_ids and card["rarity"] in CORE_RARITIES}
+    stray = [card["id"] for card in full
+             if card["id"] in kept_ids and card["rarity"] not in CORE_RARITIES
+             and card["deckBuilderNr"] in core_numbers]
+    assert not stray, f"kept a cosmetic duplicate: {stray[:10]}"
 
 
 def test_gameplay_records_carry_image():

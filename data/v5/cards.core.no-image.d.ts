@@ -42,9 +42,9 @@ export type PokemonTCGPocketCardsV5CoreNoImageSchema = {
    */
   stage?: string;
   /**
-   * The visual rarity indicator.
+   * The visual rarity indicator. A star rarity appears here only when the card has no diamond print, as the special packs print.
    */
-  rarity: "◊" | "◊◊" | "◊◊◊" | "◊◊◊◊" | "Promo";
+  rarity: "◊" | "◊◊" | "◊◊◊" | "◊◊◊◊" | "☆" | "☆☆" | "Promo";
   /**
    * Tags like "ancient", "future", "ultra_beasts", or "dual_type". Present only when the card carries a tag.
    */

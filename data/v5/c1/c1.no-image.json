@@ -47,7 +47,14 @@
     "deckBuilderNr": 2178,
     "artist": "OKACHEKE",
     "flavour_text": "For some time after its birth, it uses the nutrients that are packed into the seed on its back in order to grow.",
-    "alternate_versions": []
+    "alternate_versions": [
+      {
+        "set_code": "sp1",
+        "set_name": "First Partners",
+        "id": 1,
+        "rarity": "☆"
+      }
+    ]
   },
   {
     "id": "c1-002",
@@ -838,7 +845,14 @@
     "deckBuilderNr": 2193,
     "artist": "DOM",
     "flavour_text": "The flame on its tail shows the strength of its life-force. If Charmander is weak, the flame also burns weakly.",
-    "alternate_versions": []
+    "alternate_versions": [
+      {
+        "set_code": "sp1",
+        "set_name": "First Partners",
+        "id": 2,
+        "rarity": "☆"
+      }
+    ]
   },
   {
     "id": "c1-017",
@@ -1528,7 +1542,14 @@
     "deckBuilderNr": 2206,
     "artist": "Gemi",
     "flavour_text": "After birth, its back swells and hardens into a shell. It sprays a potent foam from its mouth.",
-    "alternate_versions": []
+    "alternate_versions": [
+      {
+        "set_code": "sp1",
+        "set_name": "First Partners",
+        "id": 3,
+        "rarity": "☆"
+      }
+    ]
   },
   {
     "id": "c1-030",
@@ -2106,7 +2127,14 @@
     "deckBuilderNr": 2217,
     "artist": "Atsuya Uki",
     "flavour_text": "Its happy-go-lucky look is an act intended to fool its enemies. It will suddenly drop the facade and overwhelm its foes with its blinding speed.",
-    "alternate_versions": []
+    "alternate_versions": [
+      {
+        "set_code": "sp1",
+        "set_name": "First Partners",
+        "id": 18,
+        "rarity": "☆"
+      }
+    ]
   },
   {
     "id": "c1-041",

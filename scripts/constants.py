@@ -159,6 +159,10 @@ ART_STYLES = (
 )
 TRAINER_SUBTYPES = ("Supporter", "Stadium", "Tool", "Item")
 PROMO_PREFIXES = ("pa", "pb", "pc")
+# Special packs are opened with special pack stamina and are not sold for pack
+# points, so their cards cannot be crafted and pack_points stays null, the way
+# it does for promos.
+SPECIAL_PACK_PREFIXES = ("sp1",)
 
 
 def is_playable_trainer(name):

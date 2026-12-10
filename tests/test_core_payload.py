@@ -19,7 +19,7 @@ def _load(path):
 def test_core_payload_covers_every_gameplay_card():
     full = _load(CARDS_JSON_PATH)
     core = _load(P.V5_CORE_CARDS_PATH)
-    kept = {card["id"] for card in full if card["rarity"] in CORE_RARITIES}
+    kept = P.core_card_ids(full)
     assert {card["id"] for card in core} == kept
 
 
@@ -77,9 +77,15 @@ def test_core_payload_matches_its_schema():
 
 
 def test_core_payload_excludes_cosmetic_rarities():
+    """A star or Crown record in core stands for a card with no diamond print."""
+    full = _load(CARDS_JSON_PATH)
     core = _load(P.V5_CORE_CARDS_PATH)
-    rarities = {card["rarity"] for card in core}
-    assert rarities == set(CORE_RARITIES)
+    core_numbers = {card["deckBuilderNr"] for card in full
+                    if card["rarity"] in CORE_RARITIES}
+    bad = [card["id"] for card in core
+           if card["rarity"] not in CORE_RARITIES
+           and card["deckBuilderNr"] in core_numbers]
+    assert not bad, f"cosmetic duplicate in core: {bad[:10]}"
 
 
 def test_core_payload_drops_no_unique_gameplay_cards():
