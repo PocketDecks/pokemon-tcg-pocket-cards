@@ -113,7 +113,13 @@ class TestTrainer:
 
     def test_a_wrong_class_is_reported(self):
         card = {"id": "a1-100", "type": "Trainer", "subtype": "Item", "card_text": None}
-        assert audit.check_trainer(card, {"class": "Supporter", "effect": ""}) == [["subtype", "Item", "Supporter"]]
+        assert audit.check_trainer(card, {"class": "Supporter", "effect": ""}) == [[
+            "subtype", "Item", "Supporter"]]
+
+    def test_a_class_the_payload_lacks_is_reported(self):
+        card = {"id": "a1-100", "type": "Trainer", "subtype": "", "card_text": None}
+        assert audit.check_trainer(card, {"class": "Supporter", "effect": ""}) == [[
+            "subtype", "", "Supporter"]]
 
     def test_text_only_the_source_has_is_a_finding(self):
         card = {"id": "a1-100", "type": "Trainer", "subtype": "Item", "card_text": None}

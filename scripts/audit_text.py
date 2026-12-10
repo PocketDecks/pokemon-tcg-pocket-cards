@@ -288,7 +288,7 @@ def check_trainer(card, wiki):
     issues = []
     mine = (card.get("subtype") or "").strip()
     theirs = wiki["class"]
-    if theirs and mine and canonical_subtype(mine).lower() != canonical_subtype(theirs).lower():
+    if theirs and canonical_subtype(mine).lower() != canonical_subtype(theirs).lower():
         issues.append(["subtype", mine, theirs])
     effect = plain(card.get("card_text") or "")
     if wiki["effect"] and (not effect or differs(effect, wiki["effect"], 0.9)):
