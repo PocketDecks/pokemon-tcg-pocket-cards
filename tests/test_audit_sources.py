@@ -66,6 +66,17 @@ class TestDiff:
     def test_no_weakness_matches_an_empty_wiki_field(self):
         assert audit.diff(view(weakness=""), dict(WIKI, weakness=None)) == []
 
+    def test_no_damage_matches_a_blank_damage_cell(self):
+        ours = view(attacks={"1": {"name": "Lick", "damage": None, "cost": "P"}})
+        theirs = dict(WIKI, attacks=[{"name": "Lick", "damage": "", "cost": "P"}])
+        assert audit.diff(ours, theirs) == []
+
+    def test_a_damage_value_the_blank_cell_contradicts_is_ours(self):
+        ours = view(attacks={"1": {"name": "Lick", "damage": 20, "cost": "P"}})
+        theirs = dict(WIKI, attacks=[{"name": "Lick", "damage": None, "cost": "P"}])
+        serebii = dict(WIKI, attacks=[{"name": "Lick", "damage": "", "cost": "P"}])
+        assert audit.verdicts(ours, theirs, serebii, serebii) == {"attack1.damage": "ours"}
+
     def test_a_wrong_hp_is_reported(self):
         assert audit.diff(view(hp=60), WIKI) == [["hp", 60, 50]]
 
@@ -174,7 +185,7 @@ Take a <img src="/card/image/fire.png"> energy</td>
 </table>"""
         monkeypatch.setattr(audit, "get", lambda url: page)
         stats = audit.serebii_stats("Wisdom of Sea and Sky", 32)
-        assert stats["attacks"] == [{"name": "Toasty Toss", "damage": None, "cost": ""}]
+        assert stats["attacks"] == [{"name": "Toasty Toss", "damage": "", "cost": ""}]
         assert (stats["weakness"], stats["retreat"]) == ("", 0)
 
 

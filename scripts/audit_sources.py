@@ -259,9 +259,10 @@ def serebii_stats(set_name, number):
             kind = re.search(r"/card/image/(\w+)\.png", icon["src"])
             letters.append(ICON.get(kind.group(1).lower(), "?") if kind else "?")
         damage = None
-        last = cells[-1].find("b") if cells else None
-        digits = re.sub(r"[^0-9]", "", last.get_text()) if last else ""
-        damage = int(digits) if digits else None
+        if cells:
+            last = cells[-1].find("b")
+            digits = re.sub(r"[^0-9]", "", last.get_text()) if last else ""
+            damage = int(digits) if digits else ""
         stats["attacks"].append({
             "name": clean_name(link.get_text(" ", strip=True)),
             "damage": damage,
@@ -301,12 +302,17 @@ def norm_cost(cost):
     return "" if set(text) <= {"0"} else "".join(sorted(text.upper()))
 
 
+def norm_damage(damage):
+    """Treat an attack with no damage as the empty cell both sites leave."""
+    return "" if damage in (None, "") else damage
+
+
 def attack_diffs(index, mine, other):
     """The fields that differ for one attack, numbered by its payload slot."""
     out = []
     if mine["name"].lower() != other["name"].lower():
         out.append([f"attack{index}.name", mine["name"], other["name"]])
-    if mine["damage"] != other["damage"]:
+    if norm_damage(mine["damage"]) != norm_damage(other["damage"]):
         out.append([f"attack{index}.damage", mine["damage"], other["damage"]])
     if norm_cost(mine["cost"]) != norm_cost(other["cost"]):
         out.append([f"attack{index}.cost", mine["cost"], other["cost"]])
@@ -381,7 +387,8 @@ def verdicts(ours, wiki, limitless, serebii):
         if serebii_value is None:
             out[field] = "unresolved"
             continue
-        fold = norm_cost if field.endswith("cost") else norm
+        fold = (norm_cost if field.endswith("cost")
+                else norm_damage if field.endswith("damage") else norm)
         if fold(serebii_value) == fold(theirs):
             out[field] = "ours"
         elif fold(serebii_value) == fold(mine):
