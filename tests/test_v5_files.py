@@ -210,6 +210,10 @@ class TestLayout:
                 wrong.append(f"{exp['id']}: {exp['release_date']} != {expected}")
         assert not wrong, report(wrong)
 
+    def test_every_expansion_has_a_release_date(self, expansions):
+        undated = [exp["id"] for exp in expansions if not exp["release_date"]]
+        assert not undated, f"Expansions without a release date: {undated}"
+
     def test_expansion_and_pack_ids_are_unique(self, expansions):
         exp_ids = [e["id"] for e in expansions]
         pack_ids = [p["id"] for e in expansions for p in e["packs"]]
