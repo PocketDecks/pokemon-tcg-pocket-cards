@@ -40,3 +40,9 @@ myenv/
 
 # project specific
 private/
+
+# reports a local audit run writes
+audit.json
+audit.md
+audit_text.json
+audit_text.md
