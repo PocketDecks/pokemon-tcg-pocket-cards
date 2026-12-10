@@ -193,6 +193,16 @@ class TestPokemon:
             ["effect1", "Discard a [R] Energy from this Pokémon.",
              "Discard a [W] Energy from this Pokémon."]]
 
+    def test_a_moved_negation_is_a_finding(self):
+        ours = ("This Pokémon can retreat during your next turn. "
+                "Your opponent's Active Pokémon cannot retreat during their next turn.")
+        theirs = ("This Pokémon cannot retreat during your next turn. "
+                  "Your opponent's Active Pokémon can retreat during their next turn.")
+        card = dict(self.CARD, attacks={"1": {"effect": ours}, "2": {"effect": None}})
+        page = ("{{Cardtext/Attack/Pocket\n| name = Shackle\n| effect = "
+                + theirs + "\n}}")
+        assert audit.check_pokemon(card, audit.parse_pokemon(page)) == [["effect1", ours, theirs]]
+
     def test_a_changed_sign_is_a_finding(self):
         card = dict(self.CARD, attacks={
             "1": {"effect": "This attack does +20 damage for each Energy attached to this Pokémon."},

@@ -203,6 +203,7 @@ NUMBERS = re.compile(r"[+-]?\d+")
 ENERGY_TOKEN = re.compile(r"\[[A-Z]\]")
 ARTICLES = re.compile(r"\b(?:a|an|one)\b", re.I)
 NEGATION = re.compile(r"\b(?:can't|cannot|can not|don't|doesn't|isn't|aren't|won't|no|not)\b", re.I)
+SENTENCE = re.compile(r"(?<=[.!?])\s+")
 
 
 def numbers(text):
@@ -215,11 +216,19 @@ def energy_tokens(text):
     return ENERGY_TOKEN.findall(text)
 
 
+def clauses_negated(text):
+    """Whether each sentence in a text carries a negation."""
+    return [bool(NEGATION.search(sentence)) for sentence in SENTENCE.split(text)]
+
+
 def differs(mine, theirs, threshold):
     """True when two texts disagree, including a changed number, energy or negation."""
     if numbers(mine) != numbers(theirs):
         return True
     if energy_tokens(mine) != energy_tokens(theirs):
+        return True
+    mine_negated, theirs_negated = clauses_negated(mine), clauses_negated(theirs)
+    if len(mine_negated) == len(theirs_negated) and mine_negated != theirs_negated:
         return True
     if len(NEGATION.findall(mine)) != len(NEGATION.findall(theirs)):
         return True
