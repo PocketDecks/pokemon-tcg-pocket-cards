@@ -145,9 +145,10 @@ class TestExpansionsCrossFile:
         missing = []
         for exp in expansions:
             for pack in exp["packs"]:
-                if not pack.get("image"):
-                    continue
-                for directory, ext in ((WEBP_PACKS_DIR, "webp"), (PNG_PACKS_DIR, "png")):
+                for field, directory, ext in (("image", WEBP_PACKS_DIR, "webp"),
+                                              ("image_png", PNG_PACKS_DIR, "png")):
+                    if not pack.get(field):
+                        continue
                     if not os.path.exists(os.path.join(directory, f"{pack['id']}.{ext}")):
                         missing.append(f"{pack['id']}.{ext}")
         assert not missing, f"Missing pack images: {missing[:20]}"
