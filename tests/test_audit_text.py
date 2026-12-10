@@ -98,6 +98,11 @@ class TestTrainer:
         card = {"id": "a1-100", "type": "Trainer", "subtype": "Item", "card_text": None}
         assert audit.check_trainer(card, {"class": "Supporter", "effect": ""}) == [["subtype", "Item", "Supporter"]]
 
+    def test_text_only_the_source_has_is_a_finding(self):
+        card = {"id": "a1-100", "type": "Trainer", "subtype": "Item", "card_text": None}
+        assert audit.check_trainer(card, {"class": "Item", "effect": "Draw a card."}) == [
+            ["text", "", "Draw a card."]]
+
 
 class TestPokemon:
     CARD = {"id": "a1-121", "type": "Pokémon", "stage": "Basic", "artist": "Nisota Niso",
@@ -113,9 +118,33 @@ class TestPokemon:
         assert audit.check_pokemon(card, audit.parse_pokemon(page)) == [
             ["effect1", "Heal 90 damage from this Pokémon.", "Heal 30 damage from this Pokémon."]]
 
+    def test_a_number_and_an_article_are_the_same_count(self):
+        card = dict(self.CARD, attacks={"1": {"effect": "Draw 1 card."}, "2": {"effect": None}})
+        page = """{{Cardtext/Attack/Pocket
+| name = Draw
+| effect = Draw a card.
+}}"""
+        assert audit.check_pokemon(card, audit.parse_pokemon(page)) == []
+
     def test_a_matching_artist_is_not_a_finding(self):
         page = "| illustrator = Nisota Niso\n"
         assert audit.check_pokemon(self.CARD, audit.parse_pokemon(page)) == []
+
+    def test_an_effect_only_the_source_has_is_a_finding(self):
+        card = dict(self.CARD, attacks={"1": {"effect": None}, "2": {"effect": None}})
+        page = """{{Cardtext/Attack/Pocket
+| name = Giant Bloom
+| effect = Heal 30 damage from this Pokémon.
+}}"""
+        assert audit.check_pokemon(card, audit.parse_pokemon(page)) == [
+            ["effect1", "", "Heal 30 damage from this Pokémon."]]
+
+    def test_an_ability_only_the_source_has_is_a_finding(self):
+        page = """{{Cardtext/Ability/Pocket
+| name = Powder Heal
+}}"""
+        assert audit.check_pokemon(self.CARD, audit.parse_pokemon(page)) == [
+            ["ability", "", "Powder Heal"]]
 
     def test_an_artist_missing_from_every_print_tab_is_a_finding(self):
         page = "| illustrator = Asako Ito\n"

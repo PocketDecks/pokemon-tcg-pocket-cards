@@ -160,11 +160,17 @@ def parse_trainer(text):
 
 
 NUMBERS = re.compile(r"\d+")
+ARTICLES = re.compile(r"\b(?:a|an)\b", re.I)
+
+
+def numbers(text):
+    """The numbers in a text, reading ``a`` and ``an`` as one."""
+    return NUMBERS.findall(ARTICLES.sub("1", text))
 
 
 def differs(mine, theirs, threshold):
     """True when two texts disagree, including a lone changed number."""
-    if NUMBERS.findall(mine) != NUMBERS.findall(theirs):
+    if numbers(mine) != numbers(theirs):
         return True
     return SequenceMatcher(None, mine.lower(), theirs.lower()).ratio() < threshold
 
@@ -176,15 +182,17 @@ def check_pokemon(card, wiki):
         issues.append(["stage", card["stage"], wiki["stage"]])
     ability = card.get("ability") or {}
     mine = plain(ability.get("name") or "")
-    if wiki["ability"] and mine and differs(mine, wiki["ability"], 0.85):
+    if wiki["ability"] and (not mine or differs(mine, wiki["ability"], 0.85)):
         issues.append(["ability", mine, wiki["ability"]])
-    effects = [plain((card.get("attacks") or {}).get(slot, {}).get("effect") or "") for slot in ("1", "2")]
-    effects = [effect for effect in effects if effect]
-    theirs = [effect for effect in wiki["effects"] if effect]
-    if len(effects) == len(theirs):
-        for index, (mine_effect, their_effect) in enumerate(zip(effects, theirs), 1):
-            if differs(mine_effect, their_effect, 0.9):
-                issues.append([f"effect{index}", mine_effect, their_effect])
+    mine_effects = [plain((card.get("attacks") or {}).get(slot, {}).get("effect") or "")
+                    for slot in ("1", "2")]
+    for index in range(max(len(mine_effects), len(wiki["effects"]))):
+        mine_effect = mine_effects[index] if index < len(mine_effects) else ""
+        their_effect = wiki["effects"][index] if index < len(wiki["effects"]) else ""
+        if not mine_effect and not their_effect:
+            continue
+        if not mine_effect or not their_effect or differs(mine_effect, their_effect, 0.9):
+            issues.append([f"effect{index + 1}", mine_effect, their_effect])
     artist = card.get("artist")
     if artist and wiki["illustrators"]:
         if plain(artist).lower() not in {name.lower() for name in wiki["illustrators"]}:
@@ -200,7 +208,7 @@ def check_trainer(card, wiki):
     if theirs and mine and canonical_subtype(mine).lower() != canonical_subtype(theirs).lower():
         issues.append(["subtype", mine, theirs])
     effect = plain(card.get("card_text") or "")
-    if theirs is not None and wiki["effect"] and effect and differs(effect, wiki["effect"], 0.9):
+    if wiki["effect"] and (not effect or differs(effect, wiki["effect"], 0.9)):
         issues.append(["text", effect, wiki["effect"]])
     return issues
 
