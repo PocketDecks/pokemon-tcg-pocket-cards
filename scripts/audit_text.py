@@ -11,6 +11,7 @@ Usage:
                                  [--markdown audit_text.md]
 """
 import argparse
+import html
 import json
 import re
 import sys
@@ -138,6 +139,7 @@ def plain(text):
     text = re.sub(r"\[\[:?[^\]|]*\|([^\]]*)\]\]", r"\1", text)
     text = re.sub(r"\[\[:?([^\]]*)\]\]", r"\1", text)
     text = re.sub(r"</?big>", "", text)
+    text = html.unescape(text).replace("\u2060", "").replace("\u200b", "")
     text = text.replace("''", "").replace("<br>", " ").replace("<br/>", " ")
     text = text.replace("–", "-").replace("—", "-").replace("−", "-")
     text = text.replace("’", "'").replace("‘", "'")

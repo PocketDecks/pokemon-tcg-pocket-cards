@@ -69,6 +69,9 @@ class TestPlain:
         assert (audit.plain("This Pokémon takes −10 damage from attacks.")
                 == audit.plain("This Pokémon takes -10 damage from attacks."))
 
+    def test_a_no_break_entity_is_dropped(self):
+        assert audit.plain("it takes -&NoBreak;20 damage") == "it takes -20 damage"
+
     def test_a_tcg_icon_is_dropped(self):
         assert audit.plain("Lapras{{TCG Icon|ex}}") == "Lapras"
 
