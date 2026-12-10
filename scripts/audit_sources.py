@@ -409,11 +409,17 @@ def markdown(report):
         f"- no article: {len(report['missing'])}",
     ]
     rows = [row for row in report["mismatches"] if row["verdict"] == "ours"]
-    if rows:
+    listed = []
+    for row in rows:
+        backed = [entry for entry in row["fields"]
+                  if row.get("field_verdicts", {}).get(entry[0]) == "ours"]
+        if backed:
+            listed.append((row, backed))
+    if listed:
         lines.extend(["", "## Rows where a second source backs Bulbapedia", ""])
-        for row in rows:
+        for row, backed in listed:
             fields = ", ".join(f"`{field}` {mine!r} to {theirs!r}"
-                               for field, mine, theirs in row["fields"])
+                               for field, mine, theirs in backed)
             title = row["title"].replace(" ", "_")
             lines.append(f"- {row['id']}: [{row['title']}](https://bulbapedia.bulbagarden.net/wiki/{title}): {fields}")
     return "\n".join(lines) + "\n"

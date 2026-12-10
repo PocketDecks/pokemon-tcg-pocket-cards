@@ -194,9 +194,18 @@ class TestMarkdown:
         report = {"compared": 2, "missing": [], "counts": {"ours": 1, "bulbapedia": 1, "unresolved": 0},
                   "mismatches": [
                       {"id": "pa-022", "title": "Jigglypuff (Promo-A 22)", "verdict": "ours",
-                       "fields": [["hp", 60, 50]]},
+                       "fields": [["hp", 60, 50]], "field_verdicts": {"hp": "ours"}},
                       {"id": "a1-001", "title": "Bulbasaur (Genetic Apex 1)", "verdict": "bulbapedia",
-                       "fields": [["hp", 70, 60]]}]}
+                       "fields": [["hp", 70, 60]], "field_verdicts": {"hp": "bulbapedia"}}]}
         body = audit.markdown(report)
         assert "pa-022" in body and "a1-001" not in body
         assert "- our payload is wrong: 1" in body
+
+    def test_a_field_the_second_source_does_not_back_is_left_out(self):
+        report = {"compared": 1, "missing": [], "counts": {"ours": 1, "bulbapedia": 0, "unresolved": 0},
+                  "mismatches": [
+                      {"id": "pa-022", "title": "Jigglypuff (Promo-A 22)", "verdict": "ours",
+                       "fields": [["hp", 60, 50], ["retreat", 1, 2]],
+                       "field_verdicts": {"hp": "ours", "retreat": "bulbapedia"}}]}
+        body = audit.markdown(report)
+        assert "`hp`" in body and "`retreat`" not in body
