@@ -236,6 +236,8 @@ def check_pokemon(card, wiki):
     if wiki["ability_effect"] and (not mine_effect
                                    or differs(mine_effect, wiki["ability_effect"], 0.9)):
         issues.append(["ability.effect", mine_effect, wiki["ability_effect"]])
+    elif mine_effect and wiki["ability"] and not wiki["ability_effect"]:
+        issues.append(["ability.effect", mine_effect, ""])
     mine_effects = [plain((card.get("attacks") or {}).get(slot, {}).get("effect") or "")
                     for slot in ("1", "2")]
     for index in range(max(len(mine_effects), len(wiki["effects"]))):
