@@ -137958,7 +137958,7 @@
     "set_name": "First Partners",
     "pack": "First Partners",
     "release_date": "2026-10-29",
-    "rarity": "☆☆",
+    "rarity": "???",
     "art_style": "Full Art",
     "artist": "YOSHIROTTEN",
     "flavour_text": "So rare that it is still said to be a mirage by many experts. Only a few people have seen it worldwide.",
@@ -137967,21 +137967,21 @@
         "set_code": "sp1",
         "set_name": "First Partners",
         "id": 29,
-        "rarity": "☆☆"
+        "rarity": "???"
       },
       {
         "set_code": "sp1",
         "set_name": "First Partners",
         "id": 30,
-        "rarity": "☆☆"
+        "rarity": "???"
       }
     ],
     "ex": false,
     "mega": false,
     "shiny": false,
-    "tradable": true,
+    "tradable": false,
     "sharable": false,
-    "trade_cost": 25000
+    "trade_cost": null
   },
   {
     "id": "sp1-029",
@@ -137990,7 +137990,7 @@
     "set_name": "First Partners",
     "pack": "First Partners",
     "release_date": "2026-10-29",
-    "rarity": "☆☆",
+    "rarity": "???",
     "art_style": "Full Art",
     "artist": "YOSHIROTTEN",
     "flavour_text": "So rare that it is still said to be a mirage by many experts. Only a few people have seen it worldwide.",
@@ -137999,21 +137999,21 @@
         "set_code": "sp1",
         "set_name": "First Partners",
         "id": 28,
-        "rarity": "☆☆"
+        "rarity": "???"
       },
       {
         "set_code": "sp1",
         "set_name": "First Partners",
         "id": 30,
-        "rarity": "☆☆"
+        "rarity": "???"
       }
     ],
     "ex": false,
     "mega": false,
     "shiny": false,
-    "tradable": true,
+    "tradable": false,
     "sharable": false,
-    "trade_cost": 25000
+    "trade_cost": null
   },
   {
     "id": "sp1-030",
@@ -138022,7 +138022,7 @@
     "set_name": "First Partners",
     "pack": "First Partners",
     "release_date": "2026-10-29",
-    "rarity": "☆☆",
+    "rarity": "???",
     "art_style": "Full Art",
     "artist": "YOSHIROTTEN",
     "flavour_text": "So rare that it is still said to be a mirage by many experts. Only a few people have seen it worldwide.",
@@ -138031,20 +138031,20 @@
         "set_code": "sp1",
         "set_name": "First Partners",
         "id": 28,
-        "rarity": "☆☆"
+        "rarity": "???"
       },
       {
         "set_code": "sp1",
         "set_name": "First Partners",
         "id": 29,
-        "rarity": "☆☆"
+        "rarity": "???"
       }
     ],
     "ex": false,
     "mega": false,
     "shiny": false,
-    "tradable": true,
+    "tradable": false,
     "sharable": false,
-    "trade_cost": 25000
+    "trade_cost": null
   }
 ]

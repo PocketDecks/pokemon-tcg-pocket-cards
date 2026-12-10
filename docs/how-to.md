@@ -24,6 +24,38 @@ If you are building the database from scratch or need to backfill multiple sets,
 python3 scripts/add_expansion.py 'a1->b4'
 ```
 
+## Add a special pack
+
+Special packs (`sp1`, `sp2`, ...) are not listed on Limitless TCG, so
+`add_expansion.py` cannot build them. Each one gets its own directory
+(`data/v5/sp1/`) and its own images (`images/webp/cards/sp1/`), the same as a
+regular set, and is never folded into an A, B or C set or into the promos.
+
+Build the set file by hand from two sources:
+
+- the [Bulbapedia](https://bulbapedia.bulbagarden.net/wiki/) card pages, for
+  stats, attacks, artists, flavour text and the card renders
+- the [Flibustier datamine](https://github.com/flibustier/pokemon-tcg-pocket-database)
+  `cards.extra.json`, which has the in-game health, typing, weakness and retreat
+  for every card, and the deck-builder number in the image filename
+
+Cross-check health and attack damage against
+[Serebii](https://www.serebii.net/tcgpocket/) before committing: neither wiki is
+free of transcription errors, and Serebii disagreed with the printed card on
+two Promo-A cards that Limitless got right.
+
+Special packs sell no pack points, so every card keeps `pack_points` null. The
+cards are `☆` unless Bulbapedia shows no rarity symbol, in which case the
+rarity is `???`, which marks an anomaly print: the game lists it as "???" and it
+cannot be traded. Number the cards from 1 upward; an unnumbered anomaly print
+takes the next number in source order, because the payload contract has no gaps.
+
+Then regenerate the payloads:
+
+```bash
+python3 -c "import sys; sys.path.insert(0, 'scripts'); import database; database.compile_v5_database()"
+```
+
 ## Output data for legacy schemas
 
 If your application still relies on the flat v4 schema, you can force the scraper to output v4-formatted data. Add the `--mode v4` flag to format the output for the legacy schema.

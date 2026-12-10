@@ -17,8 +17,8 @@ The **[V5](../data/v5/cards.min.json)** dataset is an array of card objects. The
 | `subtype_2`          | string  | Second energy type for dual-type Pokémon (for example Mega Greninja ex is Water/Darkness). Omitted on every other card.                                         |
 | `stage`              | string  | Basic, Stage 1, or Stage 2. Null for Trainers.                                                                                                                  |
 | `evolves_from`       | string  | The name of the required pre-evolution Pokémon.                                                                                                                 |
-| `rarity`             | string  | The visual rarity indicator. One of `◊`, `◊◊`, `◊◊◊`, `◊◊◊◊`, `☆`, `☆☆`, `☆☆☆`, `Crown Rare`, `Promo`.                                                           |
-| `pack_points`        | integer | The cost to craft the card. Null for promos.                                                                                                                    |
+| `rarity`             | string  | The visual rarity indicator. One of `◊`, `◊◊`, `◊◊◊`, `◊◊◊◊`, `☆`, `☆☆`, `☆☆☆`, `Crown Rare`, `Promo`, or `???` for an anomaly print with no rarity symbol.                                                           |
+| `pack_points`        | integer | The cost to craft the card. Null for promos and for special packs, which sell no pack points.                                                                                                                    |
 | `ex`                 | boolean | True if the card is an "ex" rulebox Pokémon.                                                                                                                    |
 | `mega`               | boolean | True if the card is a Mega Evolution.                                                                                                                           |
 | `shiny`              | boolean | True if the card depicts a shiny variant.                                                                                                                       |

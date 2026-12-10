@@ -289223,7 +289223,7 @@
     "subtype": "Psychic",
     "stage": "Basic",
     "evolves_from": null,
-    "rarity": "☆☆",
+    "rarity": "???",
     "pack_points": null,
     "ex": false,
     "mega": false,
@@ -289254,9 +289254,9 @@
       }
     },
     "points": 1,
-    "tradable": true,
+    "tradable": false,
     "sharable": false,
-    "trade_cost": 25000,
+    "trade_cost": null,
     "deckBuilderNr": 2410,
     "artist": "YOSHIROTTEN",
     "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/sp1/028.webp",
@@ -289267,13 +289267,13 @@
         "set_code": "sp1",
         "set_name": "First Partners",
         "id": 29,
-        "rarity": "☆☆"
+        "rarity": "???"
       },
       {
         "set_code": "sp1",
         "set_name": "First Partners",
         "id": 30,
-        "rarity": "☆☆"
+        "rarity": "???"
       }
     ]
   },
@@ -289288,7 +289288,7 @@
     "subtype": "Psychic",
     "stage": "Basic",
     "evolves_from": null,
-    "rarity": "☆☆",
+    "rarity": "???",
     "pack_points": null,
     "ex": false,
     "mega": false,
@@ -289319,9 +289319,9 @@
       }
     },
     "points": 1,
-    "tradable": true,
+    "tradable": false,
     "sharable": false,
-    "trade_cost": 25000,
+    "trade_cost": null,
     "deckBuilderNr": 2410,
     "artist": "YOSHIROTTEN",
     "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/sp1/029.webp",
@@ -289332,13 +289332,13 @@
         "set_code": "sp1",
         "set_name": "First Partners",
         "id": 28,
-        "rarity": "☆☆"
+        "rarity": "???"
       },
       {
         "set_code": "sp1",
         "set_name": "First Partners",
         "id": 30,
-        "rarity": "☆☆"
+        "rarity": "???"
       }
     ]
   },
@@ -289353,7 +289353,7 @@
     "subtype": "Psychic",
     "stage": "Basic",
     "evolves_from": null,
-    "rarity": "☆☆",
+    "rarity": "???",
     "pack_points": null,
     "ex": false,
     "mega": false,
@@ -289384,9 +289384,9 @@
       }
     },
     "points": 1,
-    "tradable": true,
+    "tradable": false,
     "sharable": false,
-    "trade_cost": 25000,
+    "trade_cost": null,
     "deckBuilderNr": 2410,
     "artist": "YOSHIROTTEN",
     "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/sp1/030.webp",
@@ -289397,13 +289397,13 @@
         "set_code": "sp1",
         "set_name": "First Partners",
         "id": 28,
-        "rarity": "☆☆"
+        "rarity": "???"
       },
       {
         "set_code": "sp1",
         "set_name": "First Partners",
         "id": 29,
-        "rarity": "☆☆"
+        "rarity": "???"
       }
     ]
   }

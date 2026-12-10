@@ -108,7 +108,7 @@ ENERGY_TYPES = (
     "Darkness", "Metal", "Dragon", "Colorless",
 )
 STAGES = ("Basic", "Stage 1", "Stage 2")
-RARITIES = ("◊", "◊◊", "◊◊◊", "◊◊◊◊", "☆", "☆☆", "☆☆☆", "Crown Rare", "Promo")
+RARITIES = ("◊", "◊◊", "◊◊◊", "◊◊◊◊", "☆", "☆☆", "☆☆☆", "Crown Rare", "Promo", "???")
 CORE_RARITIES = ("◊", "◊◊", "◊◊◊", "◊◊◊◊", "Promo")
 GAMEPLAY_FIELDS = (
     "id", "name", "set_code", "type", "subtype", "subtype_2", "stage", "evolves_from",
@@ -150,6 +150,9 @@ TRADE_RULES = {
     ("☆", False, None): (True, False, 4000),
     ("☆☆☆", False, "Immersive Art"): (False, False, None),
     ("Crown Rare", False, None): (False, False, None),
+    # Anomaly prints carry no rarity symbol and the game shows them as "???".
+    # They cannot be traded at all, so they get no trade price.
+    ("???", False, "Full Art"): (False, False, None),
     ("Promo", False, None): (False, False, None),
 }
 PARALLEL_FOIL_RARITIES = ("◊", "◊◊", "◊◊◊")

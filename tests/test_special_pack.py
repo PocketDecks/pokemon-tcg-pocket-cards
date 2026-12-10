@@ -44,12 +44,15 @@ def test_the_numbered_cards_are_illustration_arts(by_set):
         assert (card["rarity"], card["art_style"]) == ("☆", "Illustration Art")
 
 
-def test_the_three_secret_mew_are_full_arts(by_set):
+def test_the_three_secret_mew_are_anomaly_prints(by_set):
     secret = [card for card in by_set["sp1"]
               if int(card["id"].rsplit("-", 1)[1]) > 27]
     assert [card["name"] for card in secret] == ["Mew", "Mew", "Mew"]
     for card in secret:
-        assert (card["rarity"], card["art_style"]) == ("☆☆", "Full Art")
+        assert card["rarity"] == "???"
+        assert card["art_style"] == "Full Art"
+        assert card["tradable"] is False
+        assert card["trade_cost"] is None
 
 
 def test_the_secret_mew_are_prints_of_one_card(by_set):

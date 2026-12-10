@@ -425,7 +425,7 @@ class TestArtStyle:
 
     def test_full_art_is_two_star(self, cards):
         fails = collect(cards, lambda c: None if c["art_style"] not in ("Full Art", "Special Illustration Art")
-                        or c["rarity"] in ("☆☆", "Promo") else f"{c['art_style']} with rarity {c['rarity']!r}")
+                        or c["rarity"] in ("☆☆", "Promo", "???") else f"{c['art_style']} with rarity {c['rarity']!r}")
         assert not fails, report(fails)
 
     def test_sia_is_ex_or_mega(self, cards):

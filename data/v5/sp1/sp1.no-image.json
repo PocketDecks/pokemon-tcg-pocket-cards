@@ -1388,7 +1388,7 @@
     "subtype": "Psychic",
     "stage": "Basic",
     "evolves_from": null,
-    "rarity": "☆☆",
+    "rarity": "???",
     "pack_points": null,
     "ex": false,
     "mega": false,
@@ -1419,9 +1419,9 @@
       }
     },
     "points": 1,
-    "tradable": true,
+    "tradable": false,
     "sharable": false,
-    "trade_cost": 25000,
+    "trade_cost": null,
     "deckBuilderNr": 2410,
     "artist": "YOSHIROTTEN",
     "flavour_text": "So rare that it is still said to be a mirage by many experts. Only a few people have seen it worldwide.",
@@ -1430,13 +1430,13 @@
         "set_code": "sp1",
         "set_name": "First Partners",
         "id": 29,
-        "rarity": "☆☆"
+        "rarity": "???"
       },
       {
         "set_code": "sp1",
         "set_name": "First Partners",
         "id": 30,
-        "rarity": "☆☆"
+        "rarity": "???"
       }
     ]
   },
@@ -1451,7 +1451,7 @@
     "subtype": "Psychic",
     "stage": "Basic",
     "evolves_from": null,
-    "rarity": "☆☆",
+    "rarity": "???",
     "pack_points": null,
     "ex": false,
     "mega": false,
@@ -1482,9 +1482,9 @@
       }
     },
     "points": 1,
-    "tradable": true,
+    "tradable": false,
     "sharable": false,
-    "trade_cost": 25000,
+    "trade_cost": null,
     "deckBuilderNr": 2410,
     "artist": "YOSHIROTTEN",
     "flavour_text": "So rare that it is still said to be a mirage by many experts. Only a few people have seen it worldwide.",
@@ -1493,13 +1493,13 @@
         "set_code": "sp1",
         "set_name": "First Partners",
         "id": 28,
-        "rarity": "☆☆"
+        "rarity": "???"
       },
       {
         "set_code": "sp1",
         "set_name": "First Partners",
         "id": 30,
-        "rarity": "☆☆"
+        "rarity": "???"
       }
     ]
   },
@@ -1514,7 +1514,7 @@
     "subtype": "Psychic",
     "stage": "Basic",
     "evolves_from": null,
-    "rarity": "☆☆",
+    "rarity": "???",
     "pack_points": null,
     "ex": false,
     "mega": false,
@@ -1545,9 +1545,9 @@
       }
     },
     "points": 1,
-    "tradable": true,
+    "tradable": false,
     "sharable": false,
-    "trade_cost": 25000,
+    "trade_cost": null,
     "deckBuilderNr": 2410,
     "artist": "YOSHIROTTEN",
     "flavour_text": "So rare that it is still said to be a mirage by many experts. Only a few people have seen it worldwide.",
@@ -1556,13 +1556,13 @@
         "set_code": "sp1",
         "set_name": "First Partners",
         "id": 28,
-        "rarity": "☆☆"
+        "rarity": "???"
       },
       {
         "set_code": "sp1",
         "set_name": "First Partners",
         "id": 29,
-        "rarity": "☆☆"
+        "rarity": "???"
       }
     ]
   }

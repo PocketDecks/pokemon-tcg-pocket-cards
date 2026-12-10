@@ -48,9 +48,10 @@
           "◊◊◊◊",
           "☆",
           "☆☆",
-          "Promo"
+          "Promo",
+          "???"
         ],
-        "description": "The visual rarity indicator. A star rarity appears here only when the card has no diamond print, as the special packs print."
+        "description": "The visual rarity indicator. A star or ??? rarity appears here only when the card has no diamond print, as the special packs print; ??? marks an anomaly print with no rarity symbol."
       },
       "special_tags": {
         "type": "array",

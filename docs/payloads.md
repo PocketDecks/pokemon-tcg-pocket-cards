@@ -86,7 +86,7 @@ Trading fields (derived from rarity):
 | ☆ shiny | true | false | 10000 |
 | ☆☆ full art (not shiny) | true | false | 25000 |
 | ☆☆ shiny full art | true | false | 30000 |
-| ☆☆☆, Crown Rare, Promo | false | false | null |
+| ☆☆☆, Crown Rare, Promo, ??? | false | false | null |
 
 ### full no-image: the full dataset minus `image` and `image_png` (32 fields)
 
