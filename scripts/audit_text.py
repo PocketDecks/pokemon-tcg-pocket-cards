@@ -161,13 +161,15 @@ def parse_pokemon(text):
     info_box = blocks(text, "TCG Card Infobox/Pokémon/Pocket")
     info = params(info_box[0]) if info_box else {}
     out = {"stage": info.get("evo stage") or None, "ability": None, "ability_effect": None,
-           "effects": [], "illustrators": illustrators(text), "recognised": bool(info_box)}
+           "attacks": [], "illustrators": illustrators(text), "recognised": bool(info_box)}
     for block in blocks(text, "Cardtext/Ability"):
         fields = params(block)
         out["ability"] = plain(fields.get("name", "")) or None
         out["ability_effect"] = plain(fields.get("effect", "")) or None
     for block in blocks(text, "Cardtext/Attack"):
-        out["effects"].append(plain(params(block).get("effect", "")))
+        fields = params(block)
+        out["attacks"].append({"name": plain(fields.get("name", "")),
+                               "effect": plain(fields.get("effect", ""))})
     return out
 
 
@@ -220,6 +222,33 @@ def differs(mine, theirs, threshold):
     return SequenceMatcher(None, mine.lower(), theirs.lower()).ratio() < threshold
 
 
+BLANK_ATTACK = {"name": "", "effect": ""}
+
+
+def paired_effects(mine, theirs):
+    """Pair each payload attack with the page's attack of the same name.
+
+    An attack the page does not carry is left unpaired rather than compared
+    with whatever sits in that position, and names that are missing or
+    repeated fall back to the printed order.
+    """
+    names = [attack["name"].lower() for attack in theirs]
+    if not all(attack["name"] for attack in mine) or len(set(names)) != len(names):
+        return [(index, attack, theirs[index - 1] if index <= len(theirs) else BLANK_ATTACK)
+                for index, attack in enumerate(mine, 1)]
+    by_name = {attack["name"].lower(): attack for attack in theirs}
+    pairs = []
+    for index, attack in enumerate(mine, 1):
+        match = by_name.get(attack["name"].lower())
+        if match is None:
+            unnamed = theirs[index - 1] if index <= len(theirs) else None
+            if unnamed is None or unnamed["name"]:
+                continue
+            match = unnamed
+        pairs.append((index, attack, match))
+    return pairs
+
+
 def check_pokemon(card, wiki):
     """Compare one Pokémon card with its parsed page and list the review rows."""
     issues = []
@@ -238,15 +267,16 @@ def check_pokemon(card, wiki):
         issues.append(["ability.effect", mine_effect, wiki["ability_effect"]])
     elif mine_effect and wiki["ability"] and not wiki["ability_effect"]:
         issues.append(["ability.effect", mine_effect, ""])
-    mine_effects = [plain((card.get("attacks") or {}).get(slot, {}).get("effect") or "")
+    mine_effects = [{"slot": slot,
+                     "name": plain(((card.get("attacks") or {}).get(slot) or {}).get("name") or ""),
+                     "effect": plain(((card.get("attacks") or {}).get(slot) or {}).get("effect") or "")}
                     for slot in ("1", "2")]
-    for index in range(max(len(mine_effects), len(wiki["effects"]))):
-        mine_effect = mine_effects[index] if index < len(mine_effects) else ""
-        their_effect = wiki["effects"][index] if index < len(wiki["effects"]) else ""
+    for index, mine_attack, their_attack in paired_effects(mine_effects, wiki["attacks"]):
+        mine_effect, their_effect = mine_attack["effect"], their_attack["effect"]
         if not mine_effect and not their_effect:
             continue
         if not mine_effect or not their_effect or differs(mine_effect, their_effect, 0.9):
-            issues.append([f"effect{index + 1}", mine_effect, their_effect])
+            issues.append([f"effect{index}", mine_effect, their_effect])
     artist = artist_issue(card, wiki)
     if artist:
         issues.append(artist)
