@@ -130,6 +130,12 @@ SOURCE_FIXES = {
     "a1-121": {"artist": "Nisota Niso"},
     "b4-019": {"name": "Teal Mask Ogerpon"},
 }
+# Attack fields the scrape gets wrong, keyed by card id then attack slot. The
+# scrape keeps the element name beside its own energy symbol.
+ATTACK_FIXES = {
+    "b4-022": {"1": {"effect": "Discard a [R] Energy from this Pokémon. "
+                               "Your opponent's Active Pokémon is now Burned."}},
+}
 TRADE_RULES = {
     ("◊", False, None): (True, True, 0),
     ("◊", False, "Parallel Foil"): (True, True, 0),

@@ -10,7 +10,7 @@ the committed payloads agree with it.
 import pytest
 
 import transformer
-from constants import SOURCE_FIXES
+from constants import ATTACK_FIXES, SOURCE_FIXES
 from set_profile import SetProfile
 from tests.contract import CARD_KEYS
 from tests.test_transformer import raw
@@ -53,6 +53,45 @@ class TestTransform:
     def test_the_same_number_in_another_set_is_untouched(self):
         card = transform_cards([raw(22, hp=60)], SetProfile.of("A1"), "Genetic Apex")[0]
         assert card["health"] == 60
+
+
+class TestAttackTransform:
+    def test_the_scraped_attack_text_is_replaced(self):
+        attacks = {"1": {"cost": "RR", "name": "Bursting Tail", "damage": 70,
+                         "effect": "Discard Fire[R] Energy from this Pokémon."},
+                   "2": {"cost": None, "name": None, "damage": None, "effect": None}}
+        card = transform_cards([raw(22, "Flareon", attacks=attacks)],
+                               SetProfile.of("B4"), "Ruler of the Skies")[0]
+        assert card["id"] == "b4-022"
+        assert card["attacks"]["1"]["effect"] == (
+            "Discard a [R] Energy from this Pokémon. Your opponent's Active Pokémon is now Burned.")
+
+    def test_another_card_keeps_its_scraped_attack_text(self):
+        attacks = {"1": {"cost": "RR", "name": "Bursting Tail", "damage": 70,
+                         "effect": "Discard Fire[R] Energy from this Pokémon."},
+                   "2": {"cost": None, "name": None, "damage": None, "effect": None}}
+        card = transform_cards([raw(23, "Flareon", attacks=attacks)],
+                               SetProfile.of("B4"), "Ruler of the Skies")[0]
+        assert card["attacks"]["1"]["effect"] == "Discard Fire[R] Energy from this Pokémon."
+
+
+class TestAttackTable:
+    def test_every_corrected_slot_is_published(self, payload):
+        missing = [(card_id, slot) for card_id, slots in ATTACK_FIXES.items()
+                   for slot in slots
+                   if slot not in (payload.get(card_id, {}).get("attacks") or {})]
+        assert not missing, f"ATTACK_FIXES names attacks that are not published: {missing}"
+
+    def test_the_payloads_carry_the_attack_correction(self, payload):
+        stale = {}
+        for card_id, slots in ATTACK_FIXES.items():
+            for slot, fields in slots.items():
+                published = (payload[card_id].get("attacks") or {}).get(slot) or {}
+                wrong = {name: (published.get(name), value) for name, value in fields.items()
+                         if published.get(name) != value}
+                if wrong:
+                    stale[f"{card_id}.{slot}"] = wrong
+        assert not stale, f"payload and ATTACK_FIXES disagree: {stale}"
 
 
 class TestTable:
