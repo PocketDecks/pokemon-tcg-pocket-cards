@@ -78,6 +78,9 @@ class TestDiff:
     def test_a_weakness_the_page_does_not_supply_is_not_a_clash(self):
         assert audit.diff(view(weakness="Grass"), dict(WIKI, weakness=None)) == []
 
+    def test_a_confirmed_empty_weakness_matches(self):
+        assert audit.diff(view(weakness="none"), dict(WIKI, weakness="")) == []
+
     def test_an_empty_weakness_field_is_a_confirmed_none(self):
         page = """{{TCG Card Infobox/Pokémon/Pocket
 | hp = 50
