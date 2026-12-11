@@ -308,6 +308,21 @@ class TestSelect:
             audit.select(self.CARDS, {"a1", "typo"})
 
 
+class TestDeadline:
+    def test_a_request_is_not_made_once_the_budget_is_gone(self, monkeypatch):
+        monkeypatch.setattr(audit, "DEADLINE", time.monotonic() - 1)
+        with pytest.raises(TimeoutError, match="budget"):
+            audit.get("http://example.invalid/")
+
+    def test_a_retry_is_not_waited_out_past_the_budget(self, monkeypatch):
+        def boom(*args, **kwargs):
+            raise OSError("refused")
+        monkeypatch.setattr(audit.urllib.request, "urlopen", boom)
+        monkeypatch.setattr(audit, "DEADLINE", time.monotonic() + 1)
+        with pytest.raises(TimeoutError, match="budget"):
+            audit.get("http://example.invalid/")
+
+
 class TestLookup:
     def test_a_lookup_inside_the_budget_is_returned(self):
         assert audit.lookup(time.monotonic() + 60, lambda: {"hp": 50}) == {"hp": 50}

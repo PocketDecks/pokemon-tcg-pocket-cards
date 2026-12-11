@@ -40,17 +40,32 @@ BATCH = 50
 ATTACK_FIELDS = ("name", "damage", "cost")
 
 
+DEADLINE = None
+
+
+def remaining():
+    """Seconds left in the run's diagnostic budget, or None when unbounded."""
+    return None if DEADLINE is None else DEADLINE - time.monotonic()
+
+
 def get(url, retries=3):
     """Fetch a URL as text, retrying a few times before giving up."""
     for attempt in range(retries):
+        left = remaining()
+        if left is not None and left <= 0:
+            raise TimeoutError("diagnostic budget spent")
         try:
             request = urllib.request.Request(url, headers={"User-Agent": UA})
-            with urllib.request.urlopen(request, timeout=60) as response:
+            with urllib.request.urlopen(request, timeout=60 if left is None else min(60, left)) as response:
                 return response.read().decode("utf-8", "replace")
         except Exception:
             if attempt == retries - 1:
                 raise
-            time.sleep(2 * (attempt + 1))
+            left = remaining()
+            wait = 2 * (attempt + 1)
+            if left is not None and left <= wait:
+                raise TimeoutError("diagnostic budget spent")
+            time.sleep(wait)
     raise RuntimeError(f"no response from {url}")
 
 
@@ -575,6 +590,8 @@ def main():
             })
 
     deadline = time.monotonic() + args.budget
+    global DEADLINE
+    DEADLINE = deadline
     for row in report["mismatches"]:
         card = next(c for c in cards if c["id"] == row["id"])
         number = int(card["id"].split("-")[1])
