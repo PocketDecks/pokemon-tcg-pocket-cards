@@ -361,3 +361,8 @@ class TestPokemon:
         card = dict(self.CARD, stage="")
         page = "{{TCG Card Infobox/Pokémon/Pocket\n| evo stage = Stage 1\n}}"
         assert audit.check_pokemon(card, audit.parse_pokemon(page))[0] == ["stage", "", "Stage 1"]
+
+    def test_a_stage_the_page_leaves_blank_is_reported(self):
+        card = dict(self.CARD, stage="Stage 1")
+        page = "{{TCG Card Infobox/Pokémon/Pocket\n| evo stage =\n}}"
+        assert audit.check_pokemon(card, audit.parse_pokemon(page))[0] == ["stage", "Stage 1", ""]

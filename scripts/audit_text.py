@@ -165,7 +165,8 @@ def parse_pokemon(text):
     """Read stage, ability name and effect, attack effects and illustrators."""
     info_box = blocks(text, "TCG Card Infobox/Pokémon/Pocket")
     info = params(info_box[0]) if info_box else {}
-    out = {"stage": info.get("evo stage") or None, "ability": None, "ability_effect": None,
+    out = {"stage": info.get("evo stage") or None, "stage_known": "evo stage" in info,
+           "ability": None, "ability_effect": None,
            "attacks": [], "illustrators": illustrators(text), "recognised": bool(info_box)}
     for block in blocks(text, "Cardtext/Ability"):
         fields = params(block)
@@ -271,8 +272,9 @@ def check_pokemon(card, wiki):
     """Compare one Pokémon card with its parsed page and list the review rows."""
     issues = []
     mine_stage = (card.get("stage") or "").strip()
-    if wiki["stage"] and mine_stage.lower() != plain(wiki["stage"]).lower():
-        issues.append(["stage", mine_stage, wiki["stage"]])
+    their_stage = plain(wiki["stage"] or "")
+    if wiki.get("stage_known") and their_stage.lower() != mine_stage.lower():
+        issues.append(["stage", mine_stage, their_stage])
     ability = card.get("ability") or {}
     mine = plain(ability.get("name") or "")
     if wiki["ability"] and (not mine or differs(mine, wiki["ability"], 0.85)):
