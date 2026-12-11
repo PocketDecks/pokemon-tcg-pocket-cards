@@ -513,15 +513,24 @@ def fetch_pages(titles):
 def markdown(report):
     """Render the report as the body of a scheduled audit issue."""
     counts = report["counts"]
-    lines = [
-        f"Compared {report['compared']} cards against Bulbapedia.",
-        "Every clash was then put to Limitless and Serebii.",
+    states = report.get("checks") or {}
+    off = [name for name in ("limitless", "serebii") if states.get(name) == "off"]
+    short = [name for name in ("limitless", "serebii") if states.get(name) == "budget"]
+    lines = [f"Compared {report['compared']} cards against Bulbapedia."]
+    if not off and not short:
+        lines.append("Every clash was then put to Limitless and Serebii.")
+    else:
+        if off:
+            lines.append(f"Switched off for this run: {', '.join(off)}.")
+        if short:
+            lines.append(f"The budget ran out before every {', '.join(short)} lookup.")
+    lines.extend([
         "",
         f"- our payload is wrong: {counts['ours']}",
         f"- Bulbapedia is wrong: {counts['bulbapedia']}",
         f"- unresolved: {counts['unresolved']}",
         f"- no article: {len(report['missing'])}",
-    ]
+    ])
     rows = [row for row in report["mismatches"] if row["verdict"] == "ours"]
     listed = []
     for row in rows:
@@ -605,6 +614,13 @@ def main():
                                          row["limitless"], row["serebii"])
         row["verdict"] = row_verdict(row["field_verdicts"])
 
+    report["checks"] = {
+        name: ("off" if flag else
+               "budget" if any(isinstance(row.get(name), dict)
+                               and row[name].get("error") == "diagnostic budget spent"
+                               for row in report["mismatches"]) else "ran")
+        for name, flag in (("limitless", args.no_limitless), ("serebii", args.no_serebii))
+    }
     report["counts"] = {
         name: sum(1 for row in report["mismatches"] if row["verdict"] == name)
         for name in ("ours", "bulbapedia", "unresolved")

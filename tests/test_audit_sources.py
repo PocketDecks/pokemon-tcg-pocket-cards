@@ -340,6 +340,18 @@ class TestLookup:
 
 
 class TestMarkdown:
+    def test_a_switched_off_source_is_not_claimed(self):
+        report = {"compared": 2, "missing": [], "counts": {"ours": 0, "bulbapedia": 0, "unresolved": 0},
+                  "checks": {"limitless": "ran", "serebii": "off"}, "mismatches": []}
+        body = audit.markdown(report)
+        assert "Switched off for this run: serebii." in body
+        assert "Every clash was then put to Limitless and Serebii." not in body
+
+    def test_a_spent_budget_is_named(self):
+        report = {"compared": 2, "missing": [], "counts": {"ours": 0, "bulbapedia": 0, "unresolved": 0},
+                  "checks": {"limitless": "budget", "serebii": "ran"}, "mismatches": []}
+        assert "The budget ran out before every limitless lookup." in audit.markdown(report)
+
     def test_the_header_names_which_sources_the_count_covers(self):
         report = {"compared": 2, "missing": [], "counts": {"ours": 0, "bulbapedia": 0, "unresolved": 0},
                   "mismatches": []}
