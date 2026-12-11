@@ -142,6 +142,12 @@ class TestTrainer:
         assert audit.check_trainer(card, {"class": "Supporter", "effect": ""}) == [[
             "subtype", "", "Supporter"]]
 
+    def test_a_blank_credit_on_a_trainer_page_is_reported(self):
+        card = {"id": "a1-100", "type": "Trainer", "subtype": "Item", "artist": "Ken Sugimori",
+                "card_text": None}
+        page = "{{TCGTrainerText\n| class = Item\n| effect =\n| illustrator =\n}}"
+        assert audit.check_trainer(card, audit.parse_trainer(page)) == [["artist", "Ken Sugimori", ""]]
+
     def test_a_class_the_page_leaves_blank_is_reported(self):
         card = {"id": "a1-100", "type": "Trainer", "subtype": "Item", "card_text": None}
         page = """{{TCGTrainerText
@@ -320,6 +326,16 @@ class TestPokemon:
     def test_a_matching_artist_is_not_a_finding(self):
         page = "| illustrator = Nisota Niso\n"
         assert audit.check_pokemon(self.CARD, audit.parse_pokemon(page)) == []
+
+    def test_a_credit_the_page_leaves_blank_is_reported(self):
+        card = dict(self.CARD, artist="Nisota Niso")
+        page = "{{TCG Card Infobox/Pokémon/Pocket\n| illustrator =\n}}"
+        assert audit.check_pokemon(card, audit.parse_pokemon(page)) == [["artist", "Nisota Niso", ""]]
+
+    def test_an_unavailable_credit_is_not_reported(self):
+        card = dict(self.CARD, artist="Nisota Niso")
+        page = "{{TCG Card Infobox/Pokémon/Pocket\n}}"
+        assert audit.check_pokemon(card, audit.parse_pokemon(page)) == []
 
     def test_a_missing_credit_is_a_finding_when_the_page_has_one(self):
         card = dict(self.CARD, artist="")

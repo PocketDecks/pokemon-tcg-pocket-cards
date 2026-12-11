@@ -153,6 +153,18 @@ def plain(text):
     return " ".join(text.split()).strip()
 
 
+ILLUSTRATOR_FIELD = re.compile(r"\|\s*illustrator\s*=")
+
+
+def credit_blank(text):
+    """True when a template states an illustrator field but leaves it empty."""
+    for match in ILLUSTRATOR_FIELD.finditer(text):
+        line = text[match.end():].split("\n", 1)[0].strip()
+        if not line or line.startswith("}}") or line.startswith("|"):
+            return True
+    return False
+
+
 def illustrators(text):
     """Every illustrator named on the page, including one per print tab.
 
@@ -172,7 +184,8 @@ def parse_pokemon(text):
     info = params(info_box[0]) if info_box else {}
     out = {"stage": info.get("evo stage") or None, "stage_known": "evo stage" in info,
            "ability": None, "ability_effect": None,
-           "attacks": [], "illustrators": illustrators(text), "recognised": bool(info_box)}
+           "attacks": [], "illustrators": illustrators(text), "credit_blank": credit_blank(text),
+           "recognised": bool(info_box)}
     for block in blocks(text, "Cardtext/Ability"):
         fields = params(block)
         out["ability"] = plain(fields.get("name", "")) or None
@@ -192,7 +205,7 @@ def parse_trainer(text):
             "class_known": "class" in fields,
             "effect": plain(fields.get("effect", "")),
             "recognised": bool(found),
-            "illustrators": illustrators(text)}
+            "illustrators": illustrators(text), "credit_blank": credit_blank(text)}
 
 
 def artist_issue(card, wiki):
@@ -200,6 +213,8 @@ def artist_issue(card, wiki):
     artist = plain(card.get("artist") or "")
     listed = wiki.get("illustrators") or set()
     if not listed:
+        if wiki.get("credit_blank") and artist:
+            return ["artist", artist, ""]
         return None
     if not artist:
         return ["artist", "", sorted(listed)]
