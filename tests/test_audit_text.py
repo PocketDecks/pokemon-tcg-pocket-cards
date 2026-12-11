@@ -309,6 +309,17 @@ class TestPokemon:
 }}"""
         assert audit.check_pokemon(card, audit.parse_pokemon(page)) == []
 
+    def test_a_changed_effect_on_a_named_attack_is_reported(self):
+        card = dict(self.CARD, attacks={"1": {"name": "Razor Leaf", "effect": None},
+                                        "2": {"name": "Giant Bloom",
+                                              "effect": "Heal 30 damage from this Pokémon."}})
+        page = """{{Cardtext/Attack/Pocket
+| name = Giant Bloom
+| effect = Heal 90 damage from this Pokémon.
+}}"""
+        assert audit.check_pokemon(card, audit.parse_pokemon(page)) == [
+            ["effect2", "Heal 30 damage from this Pokémon.", "Heal 90 damage from this Pokémon."]]
+
     def test_an_effect_is_compared_on_the_attack_of_the_same_name(self):
         card = dict(self.CARD, attacks={"1": {"name": "Razor Leaf", "effect": None},
                                         "2": {"name": "Giant Bloom",
