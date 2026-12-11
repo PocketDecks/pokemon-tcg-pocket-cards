@@ -36,6 +36,9 @@ class TestIllustrators:
     def test_a_spaced_field_is_read(self):
         assert audit.illustrators("| illustrator = Akira Komayama\n") == {"Akira Komayama"}
 
+    def test_a_blank_field_does_not_capture_the_template_close(self):
+        assert audit.illustrators("|illustrator =\n}}") == set()
+
     def test_every_print_tab_contributes_a_name(self):
         page = """|illustrator = PLANETA Yamashita
 | tab caption = Ultra Rare

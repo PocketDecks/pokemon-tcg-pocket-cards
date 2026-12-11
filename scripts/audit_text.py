@@ -154,7 +154,7 @@ def illustrators(text):
     Bulbapedia writes the field as ``|illustrator=Name`` or ``| illustrator = Name``.
     """
     found = set()
-    for value in re.findall(r"\|\s*illustrator\s*=\s*([^\n|]+)", text):
+    for value in re.findall(r"\|\s*illustrator\s*=[ \t]*([^\n|]+)", text):
         name = plain(value)
         if name:
             found.add(name)
