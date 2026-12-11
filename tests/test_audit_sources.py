@@ -134,6 +134,20 @@ class TestBraces:
         assert audit.template_blocks(text, "Cardtext/Attack")[0].endswith("}}}}")
 
 
+class TestThrottle:
+    def test_a_live_budget_still_waits(self, monkeypatch):
+        slept = []
+        monkeypatch.setattr(audit.time, "sleep", slept.append)
+        audit.throttle(time.monotonic() + 60)
+        assert slept == [0.4]
+
+    def test_a_spent_budget_does_not_wait(self, monkeypatch):
+        slept = []
+        monkeypatch.setattr(audit.time, "sleep", slept.append)
+        audit.throttle(time.monotonic() - 1)
+        assert slept == []
+
+
 class TestUnreadPage:
     def test_a_limitless_page_without_a_card_raises(self, monkeypatch):
         monkeypatch.setattr(audit, "get", lambda *args, **kwargs: "<html><p>Maintenance</p></html>")

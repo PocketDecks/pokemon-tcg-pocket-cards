@@ -69,6 +69,12 @@ def get(url, retries=3):
     raise RuntimeError(f"no response from {url}")
 
 
+def throttle(deadline, seconds=0.4):
+    """Wait between live requests, but not once the budget is spent."""
+    if time.monotonic() < deadline:
+        time.sleep(seconds)
+
+
 def api(params):
     """Call the Bulbapedia API with the shared JSON and maxlag parameters."""
     query = dict(params, format="json", formatversion="2", maxlag="5")
@@ -617,10 +623,10 @@ def main():
         number = int(card["id"].split("-")[1])
         if not args.no_limitless:
             row["limitless"] = lookup(deadline, lambda: limitless_stats(card["set_code"], number))
-            time.sleep(0.4)
+            throttle(deadline)
         if not args.no_serebii:
             row["serebii"] = lookup(deadline, lambda: serebii_stats(card["set_name"], number))
-            time.sleep(0.4)
+            throttle(deadline)
         row["field_verdicts"] = verdicts(row["ours"], row["bulbapedia"],
                                          row["limitless"], row["serebii"])
         row["verdict"] = row_verdict(row["field_verdicts"])
