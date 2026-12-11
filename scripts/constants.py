@@ -128,6 +128,13 @@ SOURCE_FIXES = {
     "pa-022": {"health": 50},
     "pa-108": {"artist": "Kagemaru Himeno"},
     "a1-121": {"artist": "Nisota Niso"},
+    "b4-019": {"name": "Teal Mask Ogerpon"},
+}
+# Attack fields the scrape gets wrong, keyed by card id then attack slot. The
+# scrape keeps the element name beside its own energy symbol.
+ATTACK_FIXES = {
+    "b4-022": {"1": {"effect": "Discard a [R] Energy from this Pokémon. "
+                               "Your opponent's Active Pokémon is now Burned."}},
 }
 TRADE_RULES = {
     ("◊", False, None): (True, True, 0),
@@ -161,6 +168,12 @@ ART_STYLES = (
 )
 TRAINER_SUBTYPES = ("Supporter", "Stadium", "Tool", "Item")
 PROMO_PREFIXES = ("pa", "pb", "pc")
+# Promo cards carry no release date of their own; Bulbapedia dates the series.
+PROMO_SET_RELEASES = {
+    "pa": "2024-10-30",
+    "pb": "2025-10-30",
+    "pc": "2026-11-01",
+}
 # Special packs sell no pack points, so their cards stay uncraftable like promos.
 SPECIAL_PACK_PREFIXES = ("sp1",)
 

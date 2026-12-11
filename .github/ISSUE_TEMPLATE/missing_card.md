@@ -1,6 +1,6 @@
 ---
-name: Missing or wrong card data
-about: A card is absent, or a field is wrong
+name: Missing card or set
+about: A card or a whole set is absent from the dataset
 title: ''
 labels: data
 assignees: ''

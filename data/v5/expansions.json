@@ -644,7 +644,7 @@
   {
     "id": "pa",
     "name": "Promo-A",
-    "release_date": null,
+    "release_date": "2024-10-30",
     "total_cards": 117,
     "cards_url": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/data/v5/pa/pa.json",
     "cards_url_min": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/data/v5/pa/pa.min.json",
@@ -670,32 +670,32 @@
       {
         "id": "pa-promov1",
         "name": "Promo V1",
-        "image": null,
-        "image_png": null
+        "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/packs/pa-promov1.webp",
+        "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/packs/pa-promov1.png"
       },
       {
         "id": "pa-promov10",
         "name": "Promo V10",
-        "image": null,
-        "image_png": null
+        "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/packs/pa-promov10.webp",
+        "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/packs/pa-promov10.png"
       },
       {
         "id": "pa-promov11",
         "name": "Promo V11",
-        "image": null,
-        "image_png": null
+        "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/packs/pa-promov11.webp",
+        "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/packs/pa-promov11.png"
       },
       {
         "id": "pa-promov12",
         "name": "Promo V12",
-        "image": null,
-        "image_png": null
+        "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/packs/pa-promov12.webp",
+        "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/packs/pa-promov12.png"
       },
       {
         "id": "pa-promov13",
         "name": "Promo V13",
-        "image": null,
-        "image_png": null
+        "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/packs/pa-promov13.webp",
+        "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/packs/pa-promov13.png"
       },
       {
         "id": "pa-promov14",
@@ -706,50 +706,50 @@
       {
         "id": "pa-promov2",
         "name": "Promo V2",
-        "image": null,
-        "image_png": null
+        "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/packs/pa-promov2.webp",
+        "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/packs/pa-promov2.png"
       },
       {
         "id": "pa-promov3",
         "name": "Promo V3",
-        "image": null,
-        "image_png": null
+        "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/packs/pa-promov3.webp",
+        "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/packs/pa-promov3.png"
       },
       {
         "id": "pa-promov4",
         "name": "Promo V4",
-        "image": null,
-        "image_png": null
+        "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/packs/pa-promov4.webp",
+        "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/packs/pa-promov4.png"
       },
       {
         "id": "pa-promov5",
         "name": "Promo V5",
-        "image": null,
-        "image_png": null
+        "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/packs/pa-promov5.webp",
+        "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/packs/pa-promov5.png"
       },
       {
         "id": "pa-promov6",
         "name": "Promo V6",
-        "image": null,
-        "image_png": null
+        "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/packs/pa-promov6.webp",
+        "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/packs/pa-promov6.png"
       },
       {
         "id": "pa-promov7",
         "name": "Promo V7",
-        "image": null,
-        "image_png": null
+        "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/packs/pa-promov7.webp",
+        "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/packs/pa-promov7.png"
       },
       {
         "id": "pa-promov8",
         "name": "Promo V8",
-        "image": null,
-        "image_png": null
+        "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/packs/pa-promov8.webp",
+        "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/packs/pa-promov8.png"
       },
       {
         "id": "pa-promov9",
         "name": "Promo V9",
-        "image": null,
-        "image_png": null
+        "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/packs/pa-promov9.webp",
+        "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/packs/pa-promov9.png"
       },
       {
         "id": "pa-shop",
@@ -782,7 +782,7 @@
   {
     "id": "pb",
     "name": "Promo-B",
-    "release_date": null,
+    "release_date": "2025-10-30",
     "total_cards": 103,
     "cards_url": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/data/v5/pb/pb.json",
     "cards_url_min": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/data/v5/pb/pb.min.json",
@@ -908,7 +908,7 @@
   {
     "id": "pc",
     "name": "Promo-C",
-    "release_date": null,
+    "release_date": "2026-11-01",
     "total_cards": 13,
     "cards_url": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/data/v5/pc/pc.json",
     "cards_url_min": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/data/v5/pc/pc.min.json",

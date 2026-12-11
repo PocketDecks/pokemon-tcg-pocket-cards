@@ -9,7 +9,9 @@ import pytest
 
 import database
 import projections
+import set_writer
 import utils
+from constants import PROMO_SET_RELEASES
 from utils import minified_path, write_json_pair
 from database import (_card_number, _set_sort_key, append_to_v4, build_expansion_entry,
                       compile_v5_database, read_all_v5_cards,
@@ -195,6 +197,43 @@ class TestBuildExpansionEntry:
         assert (v5_dir / "expansions.json").exists() is before
 
 
+class TestPackArtwork:
+    def test_a_missing_folder_is_an_error(self, monkeypatch):
+        monkeypatch.setattr(database, "WEBP_PACKS_DIR", "/nonexistent-packs")
+        with pytest.raises(FileNotFoundError, match="nonexistent-packs"):
+            database.pack_artwork()
+
+    def test_folders_with_no_matching_file_are_an_error(self, monkeypatch, tmp_path):
+        webp = tmp_path / "webp"
+        png = tmp_path / "png"
+        webp.mkdir()
+        png.mkdir()
+        (webp / "a1-booster.webp").write_bytes(b"")
+        (png / "pa-campaign.png").write_bytes(b"")
+        monkeypatch.setattr(database, "WEBP_PACKS_DIR", str(webp))
+        monkeypatch.setattr(database, "PNG_PACKS_DIR", str(png))
+        with pytest.raises(RuntimeError, match="no pack artwork matches"):
+            database.pack_artwork()
+
+    def test_a_missing_folder_is_reported_before_any_payload_write(self, v5_dir, monkeypatch):
+        monkeypatch.setattr(database, "WEBP_PACKS_DIR", "/nonexistent-packs")
+        with pytest.raises(FileNotFoundError):
+            database.compile_v5_database()
+        assert not any(v5_dir.iterdir())
+
+    def test_a_pack_needs_a_file_in_both_folders(self, monkeypatch, tmp_path):
+        webp = tmp_path / "webp"
+        png = tmp_path / "png"
+        webp.mkdir()
+        png.mkdir()
+        for name in ("a1-booster.webp", "pa-campaign.webp"):
+            (webp / name).write_bytes(b"")
+        (png / "a1-booster.png").write_bytes(b"")
+        monkeypatch.setattr(database, "WEBP_PACKS_DIR", str(webp))
+        monkeypatch.setattr(database, "PNG_PACKS_DIR", str(png))
+        assert database.pack_artwork() == {"a1-booster"}
+
+
 class TestUpdateExpansions:
     def test_named_packs_become_pack_entries(self, v5_dir):
         packs = update_expansions("A1", "Genetic Apex", [
@@ -213,8 +252,23 @@ class TestUpdateExpansions:
         assert packs[0]["image"].endswith("/webp/packs/a1-mewtwo.webp")
         assert packs[0]["image_png"].endswith("/png/packs/a1-mewtwo.png")
 
-    def test_promo_packs_have_no_images(self, v5_dir):
+    def test_the_single_set_writer_checks_artwork_before_writing(self, v5_dir, monkeypatch):
+        monkeypatch.setattr(set_writer, "pack_artwork",
+                            lambda: (_ for _ in ()).throw(RuntimeError("no pack artwork")))
+        monkeypatch.setattr(set_writer, "validate_schema", lambda *args, **kwargs: None)
+        with pytest.raises(RuntimeError, match="no pack artwork"):
+            set_writer.V5Writer("A1", "Genetic Apex").write([card("a1-001")])
+        assert not (v5_dir / "a1").exists()
+
+    def test_a_promo_pack_shows_artwork_when_the_file_exists(self, v5_dir, monkeypatch):
+        monkeypatch.setattr(database, "pack_artwork", lambda: {"pa-promov1"})
         packs = update_expansions("P-A", "Promo-A", [card("pa-001", pack="Promo V1")])
+        assert packs[0]["image"].endswith("/webp/packs/pa-promov1.webp")
+        assert packs[0]["image_png"].endswith("/png/packs/pa-promov1.png")
+
+    def test_a_promo_pack_without_artwork_keeps_none(self, v5_dir, monkeypatch):
+        monkeypatch.setattr(database, "pack_artwork", lambda: {"pa-promov1"})
+        packs = update_expansions("P-A", "Promo-A", [card("pa-001", pack="Promo V99")])
         assert packs[0]["image"] is None and packs[0]["image_png"] is None
 
     def test_release_date_is_the_earliest_non_null(self, v5_dir):
@@ -224,8 +278,13 @@ class TestUpdateExpansions:
             card("a1-003", release_date="2025-01-01")])
         assert read(v5_dir / "expansions.json")[0]["release_date"] == "2024-10-30"
 
-    def test_release_date_is_null_when_no_card_has_one(self, v5_dir):
+    def test_a_promo_set_takes_its_bulbapedia_date(self, v5_dir):
         update_expansions("P-A", "Promo-A", [card("pa-001", release_date=None)])
+        stored = read(v5_dir / "expansions.json")[0]
+        assert stored["release_date"] == PROMO_SET_RELEASES["pa"]
+
+    def test_a_set_with_no_dates_and_no_table_entry_stays_null(self, v5_dir):
+        update_expansions("B3b", "Everyday Wonders", [card("b3b-001", release_date=None)])
         assert read(v5_dir / "expansions.json")[0]["release_date"] is None
 
     def test_entry_is_updated_in_place_not_duplicated(self, v5_dir):

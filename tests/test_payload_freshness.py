@@ -12,7 +12,7 @@ import pytest
 import projections as P
 import database
 from utils import minified_path
-from constants import V5_DIR
+from constants import EXPANSIONS_JSON_PATH, V5_DIR
 
 
 @pytest.fixture(scope="module")
@@ -62,6 +62,28 @@ def test_root_payloads_match_a_fresh_build(cards):
     assert not stale, (
         "committed payloads differ from a fresh build; re-run "
         "compile_projections: " + ", ".join(stale))
+
+
+def test_expansion_index_matches_a_fresh_build():
+    """The index carries the same provenance rule as the card payloads."""
+    with open(EXPANSIONS_JSON_PATH, encoding="utf-8") as f:
+        committed = json.load(f)
+    by_id = {entry["id"]: entry for entry in committed}
+    groups = {}
+    for card in database.read_all_v5_cards():
+        groups.setdefault(card["set_code"], []).append(card)
+    for prefix, cards in groups.items():
+        cards.sort(key=database._card_number)
+        by_id[prefix].update(
+            database.build_expansion_entry(prefix, cards[0]["set_name"], cards))
+    stale = []
+    for path, dumped in ((EXPANSIONS_JSON_PATH, _pretty(committed)),
+                         (minified_path(EXPANSIONS_JSON_PATH), _minified(committed))):
+        with open(path, "r", encoding="utf-8") as f:
+            if f.read() != dumped:
+                stale.append(os.path.basename(path))
+    assert not stale, ("committed expansion index differs from a fresh build: "
+                       + ", ".join(stale))
 
 
 def test_shards_match_a_fresh_build(cards):

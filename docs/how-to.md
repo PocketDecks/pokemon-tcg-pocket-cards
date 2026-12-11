@@ -16,6 +16,21 @@ Promo sets add cards over time. Running the command for a promo set re-scrapes t
 python3 scripts/add_expansion.py pb
 ```
 
+Promo cards carry no release date and the game gives the series no booster, so the expansions entry fills both gaps. The series date comes from `PROMO_SET_RELEASES` in `scripts/constants.py`, which mirrors Bulbapedia. A promo pack shows artwork only when both `images/webp/packs/<id>.webp` and `images/png/packs/<id>.png` exist before the index is rebuilt: the downloader skips any pack whose entry has no artwork, so it cannot fill in the first copy.
+
+## Cross-check the sources
+
+Two scripts compare the shipped payload with Bulbapedia. `audit_text.py` reads Bulbapedia alone, and `audit_sources.py` puts every clash to Limitless and Serebii as well. Only the values audit can attribute a row to a second source, and only its rows open or update the weekly issue. That workflow runs both scripts.
+
+```bash
+python3 scripts/audit_sources.py --out audit.json --markdown audit.md
+python3 scripts/audit_text.py --out audit_text.json --markdown audit_text.md
+```
+
+`audit_sources.py` covers HP, retreat, weakness and attack name, damage and cost. Every clash carries a verdict: `ours` when Serebii backs Bulbapedia against the payload, `bulbapedia` when it backs the payload, `unresolved` when it matches neither or could not be read. `--fail-on-ours` exits non-zero only on `ours`, so a wiki typo that no other source repeats cannot fail a run; a wrong value both Bulbapedia and Serebii carry reads as `ours` and does. The Bulbapedia API raises before a report exists, which fails the run on its own. A Limitless error is recorded beside the row and changes no verdict, since Limitless takes no part in attribution; a Serebii error leaves the field `unresolved`. A successful run therefore does not prove every source answered. The Limitless value is stored beside the other two for inspection and takes no part in the verdict: it can differ from the payload, because `SOURCE_FIXES` overrides a scraped value and keeps the override through the next refresh. `--sets a1,pa` narrows a run while iterating. `--budget` caps the seconds spent on the secondary lookups; when it runs out, the rows still to be checked are recorded with an error and stay `unresolved`, a request already in flight is bounded by the time left, and the throttle between requests stops, so the report is written promptly.
+
+`audit_text.py` covers stage, ability, effect text, illustrator and trainer class. It reads Bulbapedia alone, so its rows carry no second opinion and stay review items rather than findings: Bulbapedia's tabbed illustrator list spans every print on a combined page, and its effect text keeps wiki markup the normaliser flattens differently. Settle an illustrator row by reading the credit band off the shipped PNG.
+
 ## Scrape a chronological range of sets
 
 If you are building the database from scratch or need to backfill multiple sets, use the arrow syntax (`->`). The script resolves the timeline and scrapes every set in chronological order.

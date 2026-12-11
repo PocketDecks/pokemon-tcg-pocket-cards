@@ -30,7 +30,7 @@ supports two output formats: ``v5`` (the full enriched schema) and
 import re
 import requests
 from functools import lru_cache
-from constants import (SESSION, FLIBUSTIER_PTCGP_DB_URL, GITHUB_BASE_URL, PACK_POINTS, SHINY_PACK_POINTS, SOURCE_FIXES, TAG_DEFINITIONS, DEFAULT_TIMEOUT, TRADE_RULES)
+from constants import (SESSION, FLIBUSTIER_PTCGP_DB_URL, GITHUB_BASE_URL, ATTACK_FIXES, PACK_POINTS, SHINY_PACK_POINTS, SOURCE_FIXES, TAG_DEFINITIONS, DEFAULT_TIMEOUT, TRADE_RULES)
 from utils import set_code_to_prefix, compile_tag_matchers
 from deck_code import get_deck_builder_nr
 from art_style import ArtStyleClassifier
@@ -329,6 +329,8 @@ def transform_cards(raw_cards, set_profile, expansion_name, release_date=None):
         }
         # Values the scrape gets wrong; see SOURCE_FIXES.
         record_dict.update(SOURCE_FIXES.get(record_dict["id"], {}))
+        for slot, fields in ATTACK_FIXES.get(record_dict["id"], {}).items():
+            record_dict["attacks"].setdefault(slot, {}).update(fields)
         # Optional second energy type (dual-type Pokemon only); the key is
         # omitted on every other card rather than written as null, and sits
         # in the published position straight after ``subtype``.

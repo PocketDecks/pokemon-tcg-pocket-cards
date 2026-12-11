@@ -27,7 +27,8 @@ in both directions, and maintains the expansions index.
 import os
 import re
 from constants import (CARDS_JSON_PATH, EXPANSIONS_JSON_PATH, GITHUB_BASE_URL,
-                       PROMO_PREFIXES, V4_JSON_PATH, V5_CARDS_URL_BASE, V5_DIR)
+                       PNG_PACKS_DIR, PROMO_PREFIXES, PROMO_SET_RELEASES,
+                       V4_JSON_PATH, V5_CARDS_URL_BASE, V5_DIR, WEBP_PACKS_DIR)
 from utils import (set_code_to_prefix, slugify, _load_existing_json,
                    minified_path, write_json_pair)
 
@@ -255,6 +256,7 @@ def compile_v5_database():
        to ``V5_DIR/cards.json``.
     """
     os.makedirs(V5_DIR, exist_ok=True)
+    artwork = pack_artwork()
     all_cards = read_all_v5_cards()
     sync_alternate_versions(all_cards)
 
@@ -269,7 +271,7 @@ def compile_v5_database():
         cards.sort(key=_card_number)
         write_json_pair(cards, os.path.join(V5_DIR, prefix, f"{prefix}.json"))
         if cards:
-            entry = build_expansion_entry(prefix, cards[0]["set_name"], cards)
+            entry = build_expansion_entry(prefix, cards[0]["set_name"], cards, artwork)
             if prefix in by_id:
                 by_id[prefix].update(entry)
             else:
@@ -284,35 +286,57 @@ def compile_v5_database():
     projections.compile_projections(all_cards, V5_DIR)
 
 
-def build_expansion_entry(prefix, expansion_name, cards):
-    r"""build_expansion_entry(prefix, expansion_name, cards) -> dict
+def pack_names(directory, suffix):
+    """The pack ids a pack folder holds, or an error naming the folder it lacks."""
+    try:
+        return {name[:-len(suffix)] for name in os.listdir(directory) if name.endswith(suffix)}
+    except FileNotFoundError:
+        raise FileNotFoundError(f"pack artwork folder is missing: {directory}") from None
 
-    Build one expansion index entry. Pure: reads nothing and writes
-    nothing, so the caller controls when the index hits disk.
+
+def pack_artwork():
+    """Pack ids that have artwork in both the webp and the png pack folders."""
+    shared = pack_names(WEBP_PACKS_DIR, ".webp") & pack_names(PNG_PACKS_DIR, ".png")
+    if not shared:
+        raise RuntimeError("no pack artwork matches both folders: "
+                           f"{WEBP_PACKS_DIR} and {PNG_PACKS_DIR}")
+    return shared
+
+
+def build_expansion_entry(prefix, expansion_name, cards, artwork=None):
+    r"""build_expansion_entry(prefix, expansion_name, cards, artwork=None) -> dict
+
+    Build one expansion index entry. It writes nothing, so the caller
+    decides when the index hits disk; the only read is the pack-artwork
+    lookup when the caller does not supply one.
 
     Packs come from the distinct ``pack`` values, excluding the
     ``"Shared(...)"`` marker and the expansion name itself, neither of
     which names a real pack. A set with no named packs gets a single
-    generic ``"Booster"``. Promo packs have no artwork in the game, so
-    their image URLs are None.
+    generic ``"Booster"``. Promo sets date themselves from
+    ``PROMO_SET_RELEASES`` and show pack artwork only where a file exists,
+    since the game gives promo cards neither.
 
     Args:
         prefix (str): lowercase set prefix (e.g. ``"a1"``, ``"pa"``)
         expansion_name (str): human-readable name
         cards (list of dict): every card in the set
+        artwork (set of str): pack ids with a webp and a png on disk
 
     Returns:
         dict: ``id``, ``name``, ``release_date``, ``total_cards``,
         ``cards_url``, ``cards_url_min``, ``packs``
     """
     is_promo = prefix in PROMO_PREFIXES
+    artwork = pack_artwork() if artwork is None else artwork
 
     def pack_entry(pack_id, name):
+        painted = not is_promo or pack_id in artwork
         return {
             "id": pack_id,
             "name": name,
-            "image": None if is_promo else f"{GITHUB_BASE_URL}/webp/packs/{pack_id}.webp",
-            "image_png": None if is_promo else f"{GITHUB_BASE_URL}/png/packs/{pack_id}.png",
+            "image": f"{GITHUB_BASE_URL}/webp/packs/{pack_id}.webp" if painted else None,
+            "image_png": f"{GITHUB_BASE_URL}/png/packs/{pack_id}.png" if painted else None,
         }
 
     unique_packs = sorted({c["pack"] for c in cards
@@ -324,7 +348,7 @@ def build_expansion_entry(prefix, expansion_name, cards):
     entry = {
         "id": prefix,
         "name": expansion_name,
-        "release_date": min(dates) if dates else None,
+        "release_date": min(dates) if dates else PROMO_SET_RELEASES.get(prefix),
         "total_cards": len(cards),
         "cards_url": f"{V5_CARDS_URL_BASE}/{prefix}/{prefix}.json",
         "cards_url_min": f"{V5_CARDS_URL_BASE}/{prefix}/{prefix}.min.json",
@@ -337,8 +361,8 @@ def build_expansion_entry(prefix, expansion_name, cards):
     return entry
 
 
-def update_expansions(set_code, expansion_name, cards):
-    r"""update_expansions(set_code, expansion_name, cards) -> list of dict
+def update_expansions(set_code, expansion_name, cards, artwork=None):
+    r"""update_expansions(set_code, expansion_name, cards, artwork=None) -> list of dict
 
     Build or update the entry for a set in the expansions index file
     at ``EXPANSIONS_JSON_PATH``. Creates the entry if it does not
@@ -357,6 +381,8 @@ def update_expansions(set_code, expansion_name, cards):
             (e.g. ``"Genetic Apex"``)
         cards (list of dict): all cards in the set. Each card must
             have ``pack``, ``release_date``, and ``set_code`` keys.
+        artwork (set of str, optional): pack ids with a webp and a png on
+            disk. Looked up when the caller does not supply one.
 
     Returns:
         list of dict: the pack objects for this expansion. Each dict
@@ -365,7 +391,7 @@ def update_expansions(set_code, expansion_name, cards):
     """
     prefix = set_code_to_prefix(set_code)
     expansions = _load_existing_json(EXPANSIONS_JSON_PATH)
-    entry = build_expansion_entry(prefix, expansion_name, cards)
+    entry = build_expansion_entry(prefix, expansion_name, cards, artwork)
 
     existing = next((e for e in expansions if e["id"] == prefix), None)
     if existing:

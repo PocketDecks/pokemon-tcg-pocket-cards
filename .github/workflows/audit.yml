@@ -1,0 +1,88 @@
+name: Source audit
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: source-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Audit core values
+        id: sources
+        continue-on-error: true
+        run: python scripts/audit_sources.py --out audit.json --markdown audit.md
+
+      - name: Audit text, illustrators and trainer classes
+        id: text
+        continue-on-error: true
+        run: python scripts/audit_text.py --out audit_text.json --markdown audit_text.md
+
+      - name: Read the core counts
+        id: counts
+        run: |
+          if [ -f audit.json ]; then
+            echo "ours=$(python -c 'import json; print(json.load(open("audit.json"))["counts"]["ours"])')" >> "$GITHUB_OUTPUT"
+          else
+            echo "ours=" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Upload the reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
+        with:
+          name: audit-reports
+          path: |
+            audit.json
+            audit.md
+            audit_text.json
+            audit_text.md
+          retention-days: 30
+
+      - name: Open or update the audit issue
+        if: ${{ !cancelled() && steps.counts.outputs.ours != '' && steps.counts.outputs.ours != '0' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          existing=$(gh issue list --state open \
+            --search '"Source audit: our payload disagrees with two sources" in:title' \
+            --json number --jq '.[0].number // empty')
+          {
+            cat audit.md
+            printf '\nRun: %s/%s/actions/runs/%s\n' \
+              "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID"
+          } > "$RUNNER_TEMP/issue.md"
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body-file "$RUNNER_TEMP/issue.md"
+          else
+            gh issue create --title "Source audit: our payload disagrees with two sources" \
+              --body-file "$RUNNER_TEMP/issue.md"
+          fi
+
+      - name: Fail when an audit did not finish
+        if: ${{ !cancelled() && (steps.sources.outcome == 'failure' || steps.text.outcome == 'failure') }}
+        run: exit 1

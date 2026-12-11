@@ -26,31 +26,31 @@ import cards from "pokemon-tcg-pocket-cards" with { type: "json" };
 import expansions from "pokemon-tcg-pocket-cards/expansions" with { type: "json" };
 ```
 
-For a lighter download, import the core payload instead. It keeps the gameplay-essential fields (identity, set, combat stats, deck builder number, image) and drops the rest, which cuts the transfer from about 5.70 MB to about 1.14 MB:
+For a lighter download, import the core payload instead. It keeps the gameplay-essential fields (identity, set, combat stats, deck builder number, image) and drops the rest, which cuts the transfer from about 5.73 MB to about 1.15 MB:
 
 ```javascript
 import core from "pokemon-tcg-pocket-cards/v5/core" with { type: "json" };
 ```
 
-If you run a battle simulator, import the gameplay payload for attacks, abilities, and combat stats including the card image (about 1.92 MB):
+If you run a battle simulator, import the gameplay payload for attacks, abilities, and combat stats including the card image (about 1.93 MB):
 
 ```javascript
 import gameplay from "pokemon-tcg-pocket-cards/v5/gameplay" with { type: "json" };
 ```
 
-If you serve card data over a narrow connection, import the gameplay payload without the image URL (about 1.49 MB):
+If you serve card data over a narrow connection, import the gameplay payload without the image URL (about 1.50 MB):
 
 ```javascript
 import gameplayNoImage from "pokemon-tcg-pocket-cards/v5/gameplay/no-image" with { type: "json" };
 ```
 
-If you build a collection tracker or set browser, import the collection payload for one record per printed card with trading fields (about 3.60 MB):
+If you build a collection tracker or set browser, import the [collection payload](../data/v5/cards.collection.min.json) for one record per printed card with trading fields (about 3.62 MB):
 
 ```javascript
 import collection from "pokemon-tcg-pocket-cards/v5/collection" with { type: "json" };
 ```
 
-If you serve card data over a narrow connection, import the core payload without the image URL (about 0.71 MB):
+If you serve card data over a narrow connection, import the core payload without the image URL (about 0.72 MB):
 
 ```javascript
 import coreNoImage from "pokemon-tcg-pocket-cards/v5/core/no-image" with { type: "json" };

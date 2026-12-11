@@ -1,6 +1,7 @@
 """Cross-card, cross-set and cross-file invariants for cards.json."""
 import base64
 import os
+import re
 
 from tests.utils import report
 from constants import PNG_PACKS_DIR, PROMO_PREFIXES, WEBP_PACKS_DIR
@@ -144,12 +145,17 @@ class TestExpansionsCrossFile:
         missing = []
         for exp in expansions:
             for pack in exp["packs"]:
-                if pack["id"].startswith(("pa-", "pb-", "pc-")):
-                    continue
-                for directory, ext in ((WEBP_PACKS_DIR, "webp"), (PNG_PACKS_DIR, "png")):
+                for field, directory, ext in (("image", WEBP_PACKS_DIR, "webp"),
+                                              ("image_png", PNG_PACKS_DIR, "png")):
+                    if not pack.get(field):
+                        continue
                     if not os.path.exists(os.path.join(directory, f"{pack['id']}.{ext}")):
                         missing.append(f"{pack['id']}.{ext}")
         assert not missing, f"Missing pack images: {missing[:20]}"
+
+    def test_card_names_do_not_glue_words_together(self, cards):
+        bad = [f"{card['id']} {card['name']}" for card in cards if re.search(r"[a-z][A-Z]", card["name"])]
+        assert not bad, f"Card names missing a space: {bad[:20]}"
 
 
 class TestDatabaseSanity:

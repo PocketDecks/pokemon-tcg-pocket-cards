@@ -52,16 +52,42 @@ def size_for_link(target):
 
 
 def linked_claims(text):
-    """Yield (label, claimed_mb) for each size stated after a payload link."""
+    """Yield (payload file, the first size stated after the link to it).
+
+    The figure a paragraph opens with is the size of the payload it links;
+    a later "against 5.73 MB" names a different payload and is not compared.
+    """
     for match in LINKED_PAYLOAD.finditer(text):
-        tail = match.group(1)
-        claimed = MB.search(tail)
-        if not claimed:
+        tail = match.group(1).split("\n", 1)[0]
+        figures = [float(size) for size in MB.findall(tail)]
+        if not figures:
             continue
-        target = re.search(r"\]\(([^)]+)\)", match.group(0)).group(1)
-        name = size_for_link(target)
+        target = re.search(r"\]\(([^)]+)\)", match.group(0))
+        name = size_for_link(target.group(1)) if target else None
         if name:
-            yield name, float(claimed.group(1))
+            yield name, figures[0]
+
+
+RECORD_CLAIM = re.compile(r"([0-9][0-9,]*) records", re.I)
+
+
+def record_claims(text):
+    """Yield (payload file, claimed count) for a count stated after a link."""
+    for match in LINKED_PAYLOAD.finditer(text):
+        tail = match.group(1).split("\n", 1)[0]
+        found = RECORD_CLAIM.search(tail)
+        if not found:
+            continue
+        target = re.search(r"\]\(([^)]+)\)", match.group(0))
+        name = size_for_link(target.group(1)) if target else None
+        if name:
+            yield name, int(found.group(1).replace(",", ""))
+
+
+def records_in(name):
+    """How many records the payload file holds."""
+    with (V5 / name).open(encoding="utf-8") as f:
+        return len(json.load(f))
 
 
 def table_claims(text):
@@ -97,6 +123,24 @@ def test_documented_payload_sizes_match_the_files(doc):
         assert claimed == pytest.approx(real_size(name), abs=0.005), (
             f"{doc.name} states {claimed} MB for {name}, "
             f"but the file is {real_size(name)} MB")
+
+
+@pytest.mark.parametrize("doc", DOCS, ids=lambda p: p.name)
+def test_a_linked_payload_states_its_real_size(doc):
+    """The size stated beside a payload link is that payload's own size."""
+    text = doc.read_text(encoding="utf-8")
+    wrong = [(name, claimed, real_size(name)) for name, claimed in linked_claims(text)
+             if abs(claimed - real_size(name)) > 0.005]
+    assert not wrong, f"{doc.name} misstates a linked payload: {wrong}"
+
+
+@pytest.mark.parametrize("doc", DOCS, ids=lambda p: p.name)
+def test_a_linked_payload_states_its_real_count(doc):
+    """A count beside a payload link must be that payload's record count."""
+    text = doc.read_text(encoding="utf-8")
+    wrong = [(name, claimed, records_in(name)) for name, claimed in record_claims(text)
+             if claimed != records_in(name)]
+    assert not wrong, f"{doc.name} states a stale count: {wrong}"
 
 
 def test_no_doc_states_a_size_for_an_unresolvable_payload():

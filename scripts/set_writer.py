@@ -31,7 +31,7 @@ import os
 import jsonschema
 
 from constants import CARDS_SCHEMA_PATH, EXPANSIONS_JSON_PATH, EXPANSIONS_SCHEMA_PATH, V4_CARDS_SCHEMA_PATH
-from database import append_to_v4, update_expansions, write_set_file
+from database import append_to_v4, pack_artwork, update_expansions, write_set_file
 from transformer import downgrade_to_v4
 from utils import _load_existing_json
 
@@ -83,8 +83,9 @@ class V5Writer:
 
     def write(self, cards):
         validate_schema(cards)
+        artwork = pack_artwork()
         added = write_set_file(cards)
-        expansion_packs = update_expansions(self._set_code, self._expansion_name, cards)
+        expansion_packs = update_expansions(self._set_code, self._expansion_name, cards, artwork)
         validate_schema(_load_existing_json(EXPANSIONS_JSON_PATH),
                         EXPANSIONS_SCHEMA_PATH, "expansions")
         return added, expansion_packs
