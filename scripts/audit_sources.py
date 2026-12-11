@@ -79,16 +79,17 @@ def template_blocks(text, name):
     """Return every complete ``{{name ...}}`` block, nested braces included."""
     blocks = []
     for match in re.finditer(r"\{\{" + re.escape(name), text):
-        depth = 0
-        for index in range(match.start(), len(text) - 1):
+        depth, index = 0, match.start()
+        while index < len(text) - 1:
             pair = text[index:index + 2]
-            if pair == "{{":
-                depth += 1
-            elif pair == "}}":
-                depth -= 1
+            if pair in ("{{", "}}"):
+                depth += 1 if pair == "{{" else -1
                 if depth == 0:
                     blocks.append(text[match.start():index + 2])
                     break
+                index += 2
+            else:
+                index += 1
     return blocks
 
 
@@ -103,14 +104,18 @@ def simple_params(block):
     index = 0
     while index < len(body):
         pair = body[index:index + 2]
-        if pair == "{{":
-            brace += 1
-        elif pair == "}}":
-            brace -= 1
-        elif pair == "[[":
-            link += 1
-        elif pair == "]]":
-            link -= 1
+        if pair in ("{{", "}}", "[[", "]]"):
+            if pair == "{{":
+                brace += 1
+            elif pair == "}}":
+                brace -= 1
+            elif pair == "[[":
+                link += 1
+            else:
+                link -= 1
+            chunk.append(pair)
+            index += 2
+            continue
         char = body[index]
         if char == "|" and brace == 0 and link == 0:
             part = "".join(chunk)

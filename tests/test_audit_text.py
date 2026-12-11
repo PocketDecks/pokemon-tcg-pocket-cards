@@ -171,6 +171,16 @@ class TestTrainer:
             ["artist", "Ken Sugimori", ["Toyste Beach"]]]
 
 
+class TestBraces:
+    def test_a_run_of_closing_braces_does_not_overlap(self):
+        block = "{{Cardtext/Attack/Pocket|name=Lick|cost={{repeat|{{e|Colorless}}|4}}}}"
+        assert audit.params(block)["cost"] == "{{repeat|{{e|Colorless}}|4}}"
+
+    def test_a_nested_block_is_found_by_its_full_extent(self):
+        text = "{{Cardtext/Attack/Pocket|name=Lick|effect={{cat|Volkner|Volkner}}}}\nfooter"
+        assert audit.blocks(text, "Cardtext/Attack")[0].endswith("}}}}")
+
+
 class TestPokemon:
     CARD = {"id": "a1-121", "type": "Pokémon", "stage": "Basic", "artist": "Nisota Niso",
             "ability": {"name": None}, "attacks": {"1": {"effect": None}, "2": {"effect": None}}}

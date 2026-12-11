@@ -124,6 +124,16 @@ class TestDiff:
         assert audit.diff(ours, WIKI) == [["attack1.cost", "D", "P"]]
 
 
+class TestBraces:
+    def test_a_run_of_closing_braces_does_not_overlap(self):
+        block = "{{Cardtext/Attack/Pocket|name=Lick|cost={{repeat|{{e|Colorless}}|4}}}}"
+        assert audit.simple_params(block)["cost"] == "{{repeat|{{e|Colorless}}|4}}"
+
+    def test_a_nested_block_is_found_by_its_full_extent(self):
+        text = "{{Cardtext/Attack/Pocket|name=Lick|effect={{cat|Volkner|Volkner}}}}\nfooter"
+        assert audit.template_blocks(text, "Cardtext/Attack")[0].endswith("}}}}")
+
+
 class TestVerdicts:
     def test_a_second_source_backing_bulbapedia_makes_it_ours(self):
         fields = audit.verdicts(view(hp=60), WIKI, view(hp=60), view(hp=50))
