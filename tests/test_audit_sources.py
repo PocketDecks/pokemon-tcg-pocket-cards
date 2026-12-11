@@ -191,6 +191,15 @@ class TestVerdicts:
         assert audit.verdicts(ours, theirs, ours, theirs) == {
             "attack1.name": "unresolved", "attack2.name": "unresolved"}
 
+    def test_one_source_listing_a_single_attack_cannot_vote_on_two_disputes(self):
+        ours = view(attacks={"1": {"name": "Lick", "damage": 20, "cost": "P"},
+                             "2": {"name": "Growl", "damage": None, "cost": "C"}})
+        theirs = dict(WIKI, attacks=[{"name": "Bite", "damage": 20, "cost": "P"},
+                                     {"name": "Howl", "damage": None, "cost": "C"}])
+        serebii = dict(WIKI, attacks=[{"name": "Bite", "damage": 20, "cost": "P"}])
+        assert audit.verdicts(ours, theirs, ours, serebii) == {
+            "attack1.name": "unresolved", "attack2.name": "unresolved"}
+
     def test_a_different_attack_never_corroborates_a_value(self):
         ours = view(attacks={"1": {"name": "Razor Leaf", "damage": 60, "cost": "GC"}})
         theirs = dict(WIKI, attacks=[{"name": "Razor Leaf", "damage": 100, "cost": "GC"}])

@@ -390,8 +390,12 @@ def diff(ours, theirs):
     return out
 
 
-def votes(field, ours, wiki, limitless, serebii):
-    """Collect the source values for one disputed field, skipping absent ones."""
+def votes(field, ours, wiki, limitless, serebii, singleton=False):
+    """Collect the source values for one disputed field, skipping absent ones.
+
+    ``singleton`` says every source lists exactly one attack, which is the one
+    case where a name dispute can be voted on: the name itself is the value.
+    """
     parts = field.split(".")
     sources = {"ours": ours, "bulbapedia": wiki, "limitless": limitless, "serebii": serebii}
     slot, attribute, name = None, None, None
@@ -412,7 +416,7 @@ def votes(field, ours, wiki, limitless, serebii):
                 out[source] = value
             continue
         attacks = view.get("attacks") or []
-        if attribute == "name" and len(attacks) == 1:
+        if attribute == "name" and singleton and len(attacks) == 1:
             out[source] = attacks[0]["name"]
             continue
         match = next((a for a in attacks if name and a["name"].lower() == name.lower()), None)
@@ -423,8 +427,11 @@ def votes(field, ours, wiki, limitless, serebii):
 def verdicts(ours, wiki, limitless, serebii):
     """Attribute each clash to whichever source the third-party value backs."""
     out = {}
+    listed = [len(view.get("attacks") or []) for view in (ours, wiki, serebii)
+              if view and "error" not in view]
+    singleton = len(listed) == 3 and all(count == 1 for count in listed)
     for field, mine, theirs in diff(ours, wiki):
-        seen = votes(field, ours, wiki, limitless, serebii)
+        seen = votes(field, ours, wiki, limitless, serebii, singleton)
         serebii_value = seen.get("serebii")
         if serebii_value is None:
             out[field] = "unresolved"
