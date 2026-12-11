@@ -1,4 +1,5 @@
 """Unit tests for the catalogue extraction tooling."""
+import hashlib
 import json
 import zipfile
 
@@ -50,7 +51,26 @@ def write_tool(path, body):
 SUCCESSFUL_EXTRACTOR = """#!/bin/sh
 mkdir -p "$1/output"
 printf 'payload' > "$1/output/asset.bin"
-echo "Extraction complete"
+echo "Total index entries: 1"
+echo "[1/1] done."
+echo "Extraction complete: './output'"
+"""
+
+SKIPPING_EXTRACTOR = """#!/bin/sh
+mkdir -p "$1/output"
+printf 'one' > "$1/output/a.bin"
+echo "Total index entries: 2"
+echo "process_index_buf: skipping (not found) './blob/00/b.aladin'"
+echo "[2/2] done."
+echo "Extraction complete: './output'"
+"""
+
+SHORT_EXTRACTOR = """#!/bin/sh
+mkdir -p "$1/output"
+printf 'one' > "$1/output/a.bin"
+echo "Total index entries: 2"
+echo "[2/2] done."
+echo "Extraction complete: './output'"
 """
 
 FAILING_EXTRACTOR = """#!/bin/sh
@@ -74,6 +94,18 @@ PY
 FAILING_CONVERTER = """#!/bin/sh
 echo "bad payload" >&2
 exit 4
+"""
+
+PATH_RECORDING_CONVERTER = """#!/bin/sh
+python3 - "$1" <<'PY'
+import json
+import sys
+from pathlib import Path
+
+source = Path(sys.argv[1])
+target = source.with_suffix(".json")
+target.write_text(json.dumps([{"path": str(source)}]))
+PY
 """
 
 
@@ -151,12 +183,48 @@ class TestAssemble:
         assert manifest["blob_files"] == 2
         assert not (out / "stale").exists()
 
+    def test_an_invalid_assetpack_preserves_the_previous_result(self, tmp_path):
+        data_dir, _, src_cph = self.fixture_inputs(tmp_path)
+        pack = tmp_path / "pack.apk"
+        pack.write_text("not a zip")
+        out = tmp_path / "view"
+        out.mkdir()
+        sentinel = out / "previous.txt"
+        sentinel.write_text("keep")
+        with pytest.raises(CatalogueError, match="not a zip container"):
+            assemble(data_dir, pack, src_cph, out, force=True)
+        assert sentinel.read_text() == "keep"
+        assert data_dir.is_dir()
+        assert src_cph.is_file()
+
+    def test_refuses_an_output_that_contains_the_inputs(self, tmp_path):
+        base = tmp_path / "base"
+        data = base / "data"
+        data.mkdir(parents=True)
+        (data / "source.bin").write_bytes(b"source")
+        pack = base / "pack.apk"
+        write_assetpack(pack)
+        key = base / "key"
+        key.write_bytes(b"key")
+        with pytest.raises(CatalogueError, match="output directory contains the"):
+            assemble(data, pack, key, base, force=True)
+        assert data.is_dir()
+        assert pack.is_file()
+        assert key.is_file()
+
+    def test_refuses_an_output_inside_the_data_directory(self, tmp_path):
+        data_dir, assetpack, src_cph = self.fixture_inputs(tmp_path)
+        with pytest.raises(CatalogueError, match="inside the data directory"):
+            assemble(data_dir, assetpack, src_cph, data_dir / "view")
+
 
 class TestRunAladump:
     def fixture_input(self, tmp_path):
         view = tmp_path / "view"
         view.mkdir()
         (view / "src_cph_1001").write_bytes(b"key-container")
+        (view / "blob" / "00").mkdir(parents=True)
+        (view / "blob" / "00" / "a.aladin").write_bytes(b"blob")
         return view
 
     def test_records_a_successful_run(self, tmp_path):
@@ -188,6 +256,34 @@ class TestRunAladump:
         view = self.fixture_input(tmp_path)
         with pytest.raises(CatalogueError, match="extractor not found"):
             run_aladump(view, tmp_path / "absent", tmp_path / "extract.json")
+
+    def test_refuses_a_pre_existing_output_without_running(self, tmp_path):
+        view = self.fixture_input(tmp_path)
+        output = view / "output"
+        output.mkdir()
+        (output / "stale.bin").write_text("old")
+        marker = tmp_path / "ran"
+        binary = write_tool(tmp_path / "aladump", f"#!/bin/sh\ntouch '{marker}'\n")
+        with pytest.raises(CatalogueError, match="already has content"):
+            run_aladump(view, binary, tmp_path / "extract.json")
+        assert not marker.exists()
+
+    def test_fails_when_the_extractor_skips_a_missing_blob(self, tmp_path):
+        view = self.fixture_input(tmp_path)
+        (view / "blob" / "00" / "b.aladin").write_bytes(b"blob")
+        binary = write_tool(tmp_path / "aladump", SKIPPING_EXTRACTOR)
+        with pytest.raises(CatalogueError, match="skipped 1 missing blobs"):
+            run_aladump(view, binary, tmp_path / "extract.json")
+        manifest = json.loads((tmp_path / "extract.json").read_text())
+        assert manifest["skipped_blobs"] == 1
+        assert manifest["output_files"] == 1
+
+    def test_fails_when_the_file_count_misses_the_index_total(self, tmp_path):
+        view = self.fixture_input(tmp_path)
+        (view / "blob" / "00" / "b.aladin").write_bytes(b"blob")
+        binary = write_tool(tmp_path / "aladump", SHORT_EXTRACTOR)
+        with pytest.raises(CatalogueError, match="extracted 1 files for 2 index entries"):
+            run_aladump(view, binary, tmp_path / "extract.json")
 
 
 class TestConvertLocales:
@@ -233,6 +329,34 @@ class TestConvertLocales:
         binary = write_tool(tmp_path / "kvrom2json", SUCCESSFUL_CONVERTER)
         ledger = convert_locales(source, binary, tmp_path / "json")
         assert [row["input"] for row in ledger] == ["Master", "UI"]
+
+    def test_refuses_colliding_output_names(self, tmp_path):
+        source = tmp_path / "locale"
+        source.mkdir()
+        (source / "Master").write_bytes(b"first")
+        (source / "Master.bytes").write_bytes(b"second")
+        binary = write_tool(tmp_path / "kvrom2json", SUCCESSFUL_CONVERTER)
+        out = tmp_path / "json"
+        with pytest.raises(CatalogueError, match="locale names collide: Master and Master.bytes"):
+            convert_locales(source, binary, out)
+        assert not (out / "Master.json").exists()
+
+    def test_ledger_hashes_match_the_written_files(self, tmp_path):
+        source = self.fixture_inputs(tmp_path)
+        binary = write_tool(tmp_path / "kvrom2json", SUCCESSFUL_CONVERTER)
+        out = tmp_path / "json"
+        ledger = convert_locales(source, binary, out)
+        for row in ledger:
+            digest = hashlib.sha256((out / row["output"]).read_bytes()).hexdigest()
+            assert row["output_sha256"] == digest
+
+    def test_stages_inputs_with_a_dot_bytes_suffix(self, tmp_path):
+        source = self.fixture_inputs(tmp_path)
+        binary = write_tool(tmp_path / "kvrom2json", PATH_RECORDING_CONVERTER)
+        out = tmp_path / "json"
+        convert_locales(source, binary, out)
+        payload = json.loads((out / "Master.json").read_text())
+        assert payload[0]["path"].endswith("Master.bytes")
 
     def test_accepts_a_relative_converter_path(self, tmp_path, monkeypatch):
         source = self.fixture_inputs(tmp_path)

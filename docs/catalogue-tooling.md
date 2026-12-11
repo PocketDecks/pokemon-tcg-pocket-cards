@@ -54,13 +54,21 @@ Six payloads: `Master` 11,896 entries, `Master_Attribute` 129, `UI` 3,685, `UI_A
 
 `assemble` records the Data file count, blob and index counts and sizes, and the key container hash. Hashes identify the key container; no key bytes are written to a manifest or log.
 
-`run-aladump` records the extractor hash, exit code, output counts and the log path. A non-zero exit or an empty output raises, and the manifest is still written.
+`run-aladump` records the extractor hash, exit code, expected blob count, the index total from the extractor log, skipped-blob count, output counts and the log path. It refuses a pre-existing output directory and fails when the log reports a skipped blob, when the index total differs from the input blob count, when the output count differs from the index total, or when completion is not reported. A failed run still writes its manifest.
 
-`convert-locales` writes `ledger.json` beside the converted files, with one row per payload: input hash, exit code, entry count and output hash. Inputs with a `.json` suffix are skipped. Each payload is staged with a `.bytes` suffix because the converter resolves its output path from the final dot in the full path, so an extensionless file under a dotted parent directory writes elsewhere.
+`convert-locales` writes `ledger.json` beside the converted files, with one row per payload: input hash, exit code, entry count and output hash. Inputs with a `.json` suffix are skipped, and colliding output names are refused before anything is written. Each payload is staged with a `.bytes` suffix because the converter resolves its output path from the final dot in the full path, so an extensionless file under a dotted parent directory writes elsewhere.
+
+## Safety checks
+
+`assemble` validates the asset pack, its required entries and the path relationships before it removes anything. It refuses an output directory that contains an input or sits inside the Data directory, and a failed replacement leaves the previous result and every input untouched.
+
+`run-aladump` refuses to run into an existing output directory, so stale files cannot be counted as fresh output. It cross-checks the extractor's own index total against the assembled blob count and the extracted file count.
+
+`convert-locales` refuses two payloads that would write the same output name, so a ledger cannot record a hash that another conversion later overwrites.
 
 ## Tests
 
-`tests/test_catalogue_tools.py` covers the manifest fields, refusal of non-zip containers, assembly preconditions, extractor success and failure, converter success and failure, the dotted-directory output regression, JSON input skipping and the command-line exit codes. All fixtures are synthetic and built in `tmp_path`.
+`tests/test_catalogue_tools.py` covers the manifest fields, refusal of non-zip containers, assembly validation and overlap refusal with prior results preserved, extractor success and failure plus skipped-blob and count mismatches, converter success and failure, colliding names, ledger hash consistency, `.bytes` staging, the dotted-directory output regression, JSON input skipping and the command-line exit codes. All fixtures are synthetic and built in `tmp_path`.
 
 ## Tool pins
 
@@ -70,4 +78,4 @@ Six payloads: `Master` 11,896 entries, `Master_Attribute` 129, `UI` 3,685, `UI_A
 
 ## G4 status
 
-The localisation side is reproducible, but no card row or identity join has been decoded. The client carries 207 `Lettuce.Dto.MasterData.Tables` classes and no table instances in the package snapshot, so the post-install resource export is still the next input. This tooling does not change published card exports and does not close G4.
+The localisation side is reproducible, but no card row or identity join has been decoded. No card rows or printed-card/native-ID join have been demonstrated through the inspected paths. Post-install resources remain a candidate input. This tooling does not change published card exports and does not close G4.

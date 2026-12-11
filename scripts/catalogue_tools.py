@@ -24,6 +24,7 @@ for an output path inside it.
 import argparse
 import hashlib
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -99,28 +100,36 @@ def inventory(container, manifest_path):
 
 def assemble(data_dir, assetpack, src_cph, out_dir, force=False):
     """Assemble the extractor input view from a package split and key asset."""
-    data_dir = Path(data_dir)
-    assetpack = Path(assetpack)
-    src_cph = Path(src_cph)
-    out_dir = Path(out_dir)
+    data_dir = Path(data_dir).resolve()
+    assetpack = Path(assetpack).resolve()
+    src_cph = Path(src_cph).resolve()
+    out_dir = Path(out_dir).resolve()
     if not data_dir.is_dir():
         raise CatalogueError(f"data directory not found: {data_dir}")
     if not assetpack.is_file():
         raise CatalogueError(f"asset pack not found: {assetpack}")
     if not src_cph.is_file():
         raise CatalogueError(f"key container not found: {src_cph}")
-    if out_dir.exists() and any(out_dir.iterdir()):
-        if not force:
-            raise CatalogueError(f"output directory is not empty: {out_dir}")
-        shutil.rmtree(out_dir)
-    out_dir.mkdir(parents=True, exist_ok=True)
+    for label, path in (("data directory", data_dir), ("asset pack", assetpack), ("key container", src_cph)):
+        if path.is_relative_to(out_dir):
+            raise CatalogueError(f"output directory contains the {label}: {out_dir}")
+    if out_dir.is_relative_to(data_dir):
+        raise CatalogueError(f"output directory is inside the data directory: {out_dir}")
+    if not zipfile.is_zipfile(assetpack):
+        raise CatalogueError(f"asset pack is not a zip container: {assetpack}")
     with zipfile.ZipFile(assetpack) as archive:
         names = archive.namelist()
         for part in ASSETPACK_PARTS:
             prefix = f"assets/assetpack/{part}/"
             if not any(name.startswith(prefix) for name in names):
                 raise CatalogueError(f"asset pack has no {prefix}")
-        for name in names:
+    if out_dir.exists() and any(out_dir.iterdir()):
+        if not force:
+            raise CatalogueError(f"output directory is not empty: {out_dir}")
+        shutil.rmtree(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(assetpack) as archive:
+        for name in archive.namelist():
             if name.startswith("assets/assetpack/"):
                 archive.extract(name, out_dir)
     pack_root = out_dir / "assets" / "assetpack"
@@ -154,14 +163,23 @@ def assemble(data_dir, assetpack, src_cph, out_dir, force=False):
 
 def run_aladump(input_dir, binary, manifest_path):
     """Run the pinned extractor against an assembled input view."""
-    input_dir = Path(input_dir)
-    binary = Path(binary)
+    input_dir = Path(input_dir).resolve()
+    binary = Path(binary).resolve()
     if not input_dir.is_dir():
         raise CatalogueError(f"input directory not found: {input_dir}")
     if not (input_dir / "src_cph_1001").is_file():
         raise CatalogueError(f"input view has no src_cph_1001: {input_dir}")
+    blob_dir = input_dir / "blob"
+    if not blob_dir.is_dir():
+        raise CatalogueError(f"input view has no blob directory: {input_dir}")
+    expected_blobs = sum(1 for item in blob_dir.rglob("*") if item.is_file())
+    if expected_blobs == 0:
+        raise CatalogueError(f"input view has no blobs: {blob_dir}")
     if not binary.is_file():
         raise CatalogueError(f"extractor not found: {binary}")
+    output = input_dir / "output"
+    if output.exists() and any(output.iterdir()):
+        raise CatalogueError(f"output directory already has content: {output}")
     manifest_path = Path(manifest_path)
     log_path = manifest_path.with_suffix(".log")
     log_path.parent.mkdir(parents=True, exist_ok=True)
@@ -171,9 +189,13 @@ def run_aladump(input_dir, binary, manifest_path):
         text=True,
         check=False,
     )
-    log_path.write_text((completed.stdout or "") + (completed.stderr or ""), encoding="utf-8")
-    output = input_dir / "output"
+    log = (completed.stdout or "") + (completed.stderr or "")
+    log_path.write_text(log, encoding="utf-8")
     files, total_bytes = _count_files(output) if output.is_dir() else (0, 0)
+    total_match = re.search(r"Total index entries: (\d+)", log)
+    reported_total = int(total_match.group(1)) if total_match else None
+    skipped = log.count("skipping (not found)")
+    complete = "Extraction complete" in log
     manifest = {
         "schema": SCHEMA_VERSION,
         "step": "extract",
@@ -181,6 +203,10 @@ def run_aladump(input_dir, binary, manifest_path):
         "binary": str(binary),
         "binary_sha256": sha256_file(binary),
         "exit_code": completed.returncode,
+        "expected_blobs": expected_blobs,
+        "reported_total": reported_total,
+        "skipped_blobs": skipped,
+        "complete": complete,
         "output": str(output),
         "output_files": files,
         "output_bytes": total_bytes,
@@ -189,8 +215,18 @@ def run_aladump(input_dir, binary, manifest_path):
     _write_json(manifest_path, manifest)
     if completed.returncode != 0:
         raise CatalogueError(f"extractor exited {completed.returncode}; see {log_path}")
-    if files == 0:
-        raise CatalogueError(f"extractor produced no output; see {log_path}")
+    if skipped:
+        raise CatalogueError(f"extractor skipped {skipped} missing blobs; see {log_path}")
+    if reported_total is None:
+        raise CatalogueError(f"extractor did not report an index total; see {log_path}")
+    if reported_total != expected_blobs:
+        raise CatalogueError(
+            f"index total {reported_total} does not match {expected_blobs} blobs; see {log_path}")
+    if files != reported_total:
+        raise CatalogueError(
+            f"extracted {files} files for {reported_total} index entries; see {log_path}")
+    if not complete:
+        raise CatalogueError(f"extractor did not report completion; see {log_path}")
     return manifest
 
 
@@ -206,15 +242,25 @@ def convert_locales(input_dir, binary, out_dir):
     binary = binary.resolve()
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
+    sources = sorted(
+        item
+        for item in input_dir.iterdir()
+        if item.is_file() and item.suffix.lower() != ".json"
+    )
+    targets = {}
+    collisions = []
+    for source in sources:
+        target = f"{source.stem}.json"
+        if target in targets:
+            collisions.append(f"{targets[target]} and {source.name}")
+        targets[target] = source.name
+    if collisions:
+        raise CatalogueError("locale names collide: " + "; ".join(sorted(set(collisions))))
     ledger = []
     failures = []
     with tempfile.TemporaryDirectory(prefix="kvrom-") as staging:
         staging = Path(staging)
-        for source in sorted(
-            item
-            for item in input_dir.iterdir()
-            if item.is_file() and item.suffix.lower() != ".json"
-        ):
+        for source in sources:
             staged = staging / f"{source.name}.bytes"
             shutil.copyfile(source, staged)
             completed = subprocess.run(
