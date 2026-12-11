@@ -207,7 +207,7 @@ NUMBERS = re.compile(r"[+-]?\d+")
 ENERGY_TOKEN = re.compile(r"\[[A-Z]\]")
 ARTICLES = re.compile(r"\b(?:a|an|one)\b", re.I)
 NEGATION = re.compile(r"\b(?:can't|cannot|can not|don't|doesn't|isn't|aren't|won't|no|not)\b", re.I)
-SENTENCE = re.compile(r"(?<=[.!?])\s+")
+SENTENCE = re.compile(r"(?<=[.!?;])\s+|,\s+but\s+")
 
 
 def numbers(text):

@@ -217,6 +217,16 @@ class TestPokemon:
                 + theirs + "\n}}")
         assert audit.check_pokemon(card, audit.parse_pokemon(page)) == [["effect1", ours, theirs]]
 
+    def test_a_negation_that_moves_between_but_clauses_is_a_finding(self):
+        ours = ("This Pokémon can retreat, but your opponent's Active Pokémon cannot "
+                "retreat during their next turn.")
+        theirs = ("This Pokémon cannot retreat, but your opponent's Active Pokémon can "
+                  "retreat during their next turn.")
+        card = dict(self.CARD, attacks={"1": {"effect": ours}, "2": {"effect": None}})
+        page = ("{{Cardtext/Attack/Pocket\n| name = Shackle\n| effect = "
+                + theirs + "\n}}")
+        assert audit.check_pokemon(card, audit.parse_pokemon(page)) == [["effect1", ours, theirs]]
+
     def test_a_changed_sign_is_a_finding(self):
         card = dict(self.CARD, attacks={
             "1": {"effect": "This attack does +20 damage for each Energy attached to this Pokémon."},
