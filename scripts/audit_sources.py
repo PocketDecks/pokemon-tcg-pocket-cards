@@ -122,6 +122,7 @@ COST_TOKEN = re.compile(r"\{\{repeat\|(.*?)\|(\d+)\}\}|\{\{e\|([^}|]+)")
 
 
 FREE_COSTS = {"none", "free", "no cost"}
+UNREADABLE = "?"
 
 
 def letter_for(name):
@@ -133,7 +134,7 @@ def letter_for(name):
     name = name.strip()
     if name.lower() in FREE_COSTS:
         return ""
-    return LETTER.get(name) or ICON.get(name.lower(), "?")
+    return LETTER.get(name) or ICON.get(name.lower(), UNREADABLE)
 
 
 def energy_cost(cost_text):
@@ -272,7 +273,7 @@ def serebii_stats(set_name, number):
             if "empty.png" in icon["src"]:
                 continue
             kind = re.search(r"/card/image/(\w+)\.png", icon["src"])
-            letters.append(ICON.get(kind.group(1).lower(), "?") if kind else "?")
+            letters.append(ICON.get(kind.group(1).lower(), UNREADABLE) if kind else UNREADABLE)
         damage = None
         if cells:
             last = cells[-1].find("b")
@@ -434,6 +435,9 @@ def verdicts(ours, wiki, limitless, serebii):
         seen = votes(field, ours, wiki, limitless, serebii, singleton)
         serebii_value = seen.get("serebii")
         if serebii_value is None:
+            out[field] = "unresolved"
+            continue
+        if UNREADABLE in (mine, theirs, serebii_value):
             out[field] = "unresolved"
             continue
         fold = (norm_cost if field.endswith("cost")

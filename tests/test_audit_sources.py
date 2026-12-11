@@ -200,6 +200,12 @@ class TestVerdicts:
         assert audit.verdicts(ours, theirs, ours, serebii) == {
             "attack1.name": "unresolved", "attack2.name": "unresolved"}
 
+    def test_an_unreadable_cost_never_corroborates(self):
+        ours = view(attacks={"1": {"name": "Lick", "damage": 20, "cost": "P"}})
+        theirs = dict(WIKI, attacks=[{"name": "Lick", "damage": 20, "cost": "?"}])
+        serebii = dict(WIKI, attacks=[{"name": "Lick", "damage": 20, "cost": "?"}])
+        assert audit.verdicts(ours, theirs, ours, serebii) == {"attack1.cost": "unresolved"}
+
     def test_a_different_attack_never_corroborates_a_value(self):
         ours = view(attacks={"1": {"name": "Razor Leaf", "damage": 60, "cost": "GC"}})
         theirs = dict(WIKI, attacks=[{"name": "Razor Leaf", "damage": 100, "cost": "GC"}])
