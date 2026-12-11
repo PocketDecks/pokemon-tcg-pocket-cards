@@ -81,6 +81,15 @@ class TestDiff:
     def test_a_confirmed_empty_weakness_matches(self):
         assert audit.diff(view(weakness="none"), dict(WIKI, weakness="")) == []
 
+    def test_an_unread_hp_is_not_a_clash(self):
+        assert audit.diff(view(hp=70), dict(WIKI, hp=None)) == []
+
+    def test_an_unread_retreat_is_not_a_clash(self):
+        assert audit.diff(view(retreat=1), dict(WIKI, retreat=None)) == []
+
+    def test_a_zero_retreat_is_still_compared(self):
+        assert audit.diff(view(retreat=0), dict(WIKI, retreat=2)) == [["retreat", 0, 2]]
+
     def test_an_empty_weakness_field_is_a_confirmed_none(self):
         page = """{{TCG Card Infobox/Pokémon/Pocket
 | hp = 50

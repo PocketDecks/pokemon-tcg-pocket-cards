@@ -373,9 +373,9 @@ def paired_attacks(ours, theirs):
 def diff(ours, theirs):
     """List the fields where our payload and a source disagree."""
     out = []
-    if ours["hp"] != theirs["hp"]:
+    if theirs["hp"] is not None and ours["hp"] != theirs["hp"]:
         out.append(["hp", ours["hp"], theirs["hp"]])
-    if ours["retreat"] != theirs["retreat"]:
+    if theirs["retreat"] is not None and ours["retreat"] != theirs["retreat"]:
         out.append(["retreat", ours["retreat"], theirs["retreat"]])
     if theirs["weakness"] is not None and norm(ours["weakness"]) != norm(theirs["weakness"]):
         out.append(["weakness", ours["weakness"], theirs["weakness"]])
