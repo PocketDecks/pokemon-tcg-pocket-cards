@@ -209,6 +209,8 @@ def limitless_stats(set_code, number):
     soup = BeautifulSoup(get(LIMITLESS.format(set=limitless_code(set_code), num=number)), "html.parser")
     stats = {"hp": None, "weakness": None, "retreat": None, "attacks": []}
     title = soup.find("p", class_="card-text-title")
+    if title is None:
+        raise LookupError(f"Limitless has no card page for {set_code} {number}")
     if title:
         hp = re.search(r"-\s*(\d+)\s*HP", " ".join(title.get_text(" ").split()))
         stats["hp"] = int(hp.group(1)) if hp else None
@@ -235,6 +237,8 @@ def limitless_stats(set_code, number):
             "damage": int(damage.group(1)) if damage else None,
             "cost": cost,
         })
+    if not stats["attacks"]:
+        raise LookupError(f"Limitless listed no attack for {set_code} {number}")
     return stats
 
 
@@ -304,6 +308,8 @@ def serebii_stats(set_name, number):
             "damage": damage,
             "cost": "".join(letters),
         })
+    if stats["hp"] is None or not stats["attacks"]:
+        raise LookupError(f"Serebii has no card page for {set_name} {number}")
     return stats
 
 

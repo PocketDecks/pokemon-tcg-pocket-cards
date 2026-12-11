@@ -134,6 +134,22 @@ class TestBraces:
         assert audit.template_blocks(text, "Cardtext/Attack")[0].endswith("}}}}")
 
 
+class TestUnreadPage:
+    def test_a_limitless_page_without_a_card_raises(self, monkeypatch):
+        monkeypatch.setattr(audit, "get", lambda *args, **kwargs: "<html><p>Maintenance</p></html>")
+        with pytest.raises(LookupError, match="pa 1"):
+            audit.limitless_stats("pa", 1)
+
+    def test_a_serebii_page_without_a_card_raises(self, monkeypatch):
+        monkeypatch.setattr(audit, "get", lambda *args, **kwargs: "<html><body>Maintenance</body></html>")
+        with pytest.raises(LookupError, match="Promo-A 1"):
+            audit.serebii_stats("Promo-A", 1)
+
+    def test_an_unread_page_is_not_read_as_zero_attacks(self):
+        assert audit.verdicts(view(hp=70), WIKI, {"error": "no page"}, {"error": "no page"}) == {
+            "hp": "unresolved"}
+
+
 class TestVerdicts:
     def test_a_second_source_backing_bulbapedia_makes_it_ours(self):
         fields = audit.verdicts(view(hp=60), WIKI, view(hp=60), view(hp=50))
