@@ -44,7 +44,7 @@ If you serve card data over a narrow connection, import the gameplay payload wit
 import gameplayNoImage from "pokemon-tcg-pocket-cards/v5/gameplay/no-image" with { type: "json" };
 ```
 
-If you build a collection tracker or set browser, import the collection payload for one record per printed card with trading fields (about 3.60 MB):
+If you build a collection tracker or set browser, import the [collection payload](../data/v5/cards.collection.min.json) for one record per printed card with trading fields (about 3.62 MB):
 
 ```javascript
 import collection from "pokemon-tcg-pocket-cards/v5/collection" with { type: "json" };
