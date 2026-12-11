@@ -142,6 +142,14 @@ class TestTrainer:
         assert audit.check_trainer(card, {"class": "Supporter", "effect": ""}) == [[
             "subtype", "", "Supporter"]]
 
+    def test_a_class_the_page_leaves_blank_is_reported(self):
+        card = {"id": "a1-100", "type": "Trainer", "subtype": "Item", "card_text": None}
+        page = """{{TCGTrainerText
+| class =
+| effect =
+}}"""
+        assert audit.check_trainer(card, audit.parse_trainer(page)) == [["subtype", "Item", ""]]
+
     def test_text_only_the_source_has_is_a_finding(self):
         card = {"id": "a1-100", "type": "Trainer", "subtype": "Item", "card_text": None}
         assert audit.check_trainer(card, {"class": "Item", "effect": "Draw a card."}) == [

@@ -184,6 +184,7 @@ def parse_trainer(text):
     found = blocks(text, "TCGTrainerText")
     fields = params(found[0]) if found else {}
     return {"class": (fields.get("class") or "").strip() or None,
+            "class_known": "class" in fields,
             "effect": plain(fields.get("effect", "")),
             "recognised": bool(found),
             "illustrators": illustrators(text)}
@@ -307,8 +308,8 @@ def check_trainer(card, wiki):
     """Compare one trainer card with its parsed page and list the review rows."""
     issues = []
     mine = (card.get("subtype") or "").strip()
-    theirs = wiki["class"]
-    if theirs and canonical_subtype(mine).lower() != canonical_subtype(theirs).lower():
+    theirs = wiki["class"] or ""
+    if wiki.get("class_known", True) and canonical_subtype(mine).lower() != canonical_subtype(theirs).lower():
         issues.append(["subtype", mine, theirs])
     effect = plain(card.get("card_text") or "")
     if wiki["effect"] and (not effect or differs(effect, wiki["effect"], 0.9)):
