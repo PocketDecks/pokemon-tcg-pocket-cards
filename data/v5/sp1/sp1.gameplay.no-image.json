@@ -442,40 +442,6 @@
     "deckBuilderNr": 2400
   },
   {
-    "id": "sp1-017",
-    "name": "Fennekin",
-    "set_code": "sp1",
-    "type": "Pokémon",
-    "subtype": "Fire",
-    "stage": "Basic",
-    "health": 60,
-    "retreat": 1,
-    "weakness": "Water",
-    "ability": {
-      "exists": false,
-      "name": null,
-      "effect": null
-    },
-    "attacks": {
-      "1": {
-        "cost": "R",
-        "name": "Scratch",
-        "damage": 20,
-        "effect": null
-      },
-      "2": {
-        "cost": null,
-        "name": null,
-        "damage": null,
-        "effect": null
-      }
-    },
-    "points": 1,
-    "ex": false,
-    "mega": false,
-    "deckBuilderNr": 2306
-  },
-  {
     "id": "sp1-019",
     "name": "Rowlet",
     "set_code": "sp1",

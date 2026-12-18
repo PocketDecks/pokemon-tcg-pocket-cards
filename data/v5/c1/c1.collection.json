@@ -126,6 +126,12 @@
         "set_name": "Dual Fusion",
         "id": 171,
         "rarity": "☆☆"
+      },
+      {
+        "set_code": "c2",
+        "set_name": "Legend of the Silver Ocean",
+        "id": 127,
+        "rarity": "☆☆"
       }
     ],
     "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c1/005.webp",
@@ -3925,6 +3931,12 @@
         "set_name": "Dual Fusion",
         "id": 171,
         "rarity": "☆☆"
+      },
+      {
+        "set_code": "c2",
+        "set_name": "Legend of the Silver Ocean",
+        "id": 127,
+        "rarity": "☆☆"
       }
     ],
     "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c1/153.webp",
@@ -4554,6 +4566,12 @@
         "set_code": "c1",
         "set_name": "Dual Fusion",
         "id": 153,
+        "rarity": "☆☆"
+      },
+      {
+        "set_code": "c2",
+        "set_name": "Legend of the Silver Ocean",
+        "id": 127,
         "rarity": "☆☆"
       }
     ],

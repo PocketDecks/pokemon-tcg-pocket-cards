@@ -989,6 +989,12 @@
         "set_name": "Deluxe Pack: Mega",
         "id": 68,
         "rarity": "◊◊◊◊"
+      },
+      {
+        "set_code": "c2",
+        "set_name": "Legend of the Silver Ocean",
+        "id": 128,
+        "rarity": "☆☆"
       }
     ],
     "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/b4/037.webp",
@@ -1456,6 +1462,12 @@
         "set_name": "Deluxe Pack: Mega",
         "id": 93,
         "rarity": "◊◊◊◊"
+      },
+      {
+        "set_code": "c2",
+        "set_name": "Legend of the Silver Ocean",
+        "id": 129,
+        "rarity": "☆☆"
       }
     ],
     "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/b4/055.webp",
@@ -5073,6 +5085,12 @@
         "set_name": "Deluxe Pack: Mega",
         "id": 68,
         "rarity": "◊◊◊◊"
+      },
+      {
+        "set_code": "c2",
+        "set_name": "Legend of the Silver Ocean",
+        "id": 128,
+        "rarity": "☆☆"
       }
     ],
     "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/b4/183.webp",
@@ -5113,6 +5131,12 @@
         "set_name": "Deluxe Pack: Mega",
         "id": 93,
         "rarity": "◊◊◊◊"
+      },
+      {
+        "set_code": "c2",
+        "set_name": "Legend of the Silver Ocean",
+        "id": 129,
+        "rarity": "☆☆"
       }
     ],
     "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/b4/184.webp",
@@ -5627,6 +5651,12 @@
         "set_name": "Deluxe Pack: Mega",
         "id": 68,
         "rarity": "◊◊◊◊"
+      },
+      {
+        "set_code": "c2",
+        "set_name": "Legend of the Silver Ocean",
+        "id": 128,
+        "rarity": "☆☆"
       }
     ],
     "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/b4/197.webp",
@@ -5833,6 +5863,12 @@
         "set_name": "Deluxe Pack: Mega",
         "id": 93,
         "rarity": "◊◊◊◊"
+      },
+      {
+        "set_code": "c2",
+        "set_name": "Legend of the Silver Ocean",
+        "id": 129,
+        "rarity": "☆☆"
       }
     ],
     "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/b4/202.webp",
