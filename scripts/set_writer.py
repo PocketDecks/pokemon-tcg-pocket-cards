@@ -18,11 +18,10 @@
 # You should have received a copy of the GNU Affero General Public License
 # along with this program. If not, see <https://www.gnu.org/licenses/>.
 
-"""Adapters that own the v4 and v5 write sequences for a single set.
+"""Adapter that owns the v5 write sequence for a single set.
 
-``process_single_set`` picks one adapter via :func:`writer_for` and
-calls :meth:`write` once. Each mode knows its own validate -> write ->
-validate shape; the orchestrator does not.
+``process_single_set`` calls :meth:`V5Writer.write` once. The writer
+knows its own validate -> write -> validate shape; the orchestrator does not.
 """
 
 import json
@@ -30,9 +29,8 @@ import os
 
 import jsonschema
 
-from constants import CARDS_SCHEMA_PATH, EXPANSIONS_JSON_PATH, EXPANSIONS_SCHEMA_PATH, V4_CARDS_SCHEMA_PATH
-from database import append_to_v4, pack_artwork, update_expansions, write_set_file
-from transformer import downgrade_to_v4
+from constants import CARDS_SCHEMA_PATH, EXPANSIONS_JSON_PATH, EXPANSIONS_SCHEMA_PATH
+from database import pack_artwork, update_expansions, write_set_file
 from utils import _load_existing_json
 
 
@@ -91,19 +89,6 @@ class V5Writer:
         return added, expansion_packs
 
 
-class V4Writer:
-    """Downgrade to the v4 schema, validate, and append to the v4 file."""
-
-    def write(self, cards):
-        v4_cards = downgrade_to_v4(cards)
-        validate_schema(v4_cards, V4_CARDS_SCHEMA_PATH, "v4 cards")
-        return append_to_v4(v4_cards), None
-
-
-def writer_for(mode, set_code, expansion_name):
-    """Return the writer for ``mode``; raise ``ValueError`` on anything else."""
-    if mode == "v4":
-        return V4Writer()
-    if mode == "v5":
-        return V5Writer(set_code, expansion_name)
-    raise ValueError(f"unknown mode: {mode}")
+def writer_for(set_code, expansion_name):
+    """Return the v5 writer for a set."""
+    return V5Writer(set_code, expansion_name)

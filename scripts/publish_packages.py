@@ -94,12 +94,13 @@ def plan_from_manifest(manifest):
 class PublishPlan:
     """A ready-to-execute publish sequence over verified artifacts."""
 
-    def __init__(self, entries, manifest=None, runner=run):
+    def __init__(self, entries, manifest=None, runner=run, tag=None):
         if isinstance(entries, PublishPlan):
             entries = entries.entries
         self.entries = list(entries)
         self.manifest = manifest
         self._runner = runner
+        self.tag = tag
 
     def _tarball_path(self, entry):
         path = Path(entry["tarball"])
@@ -186,6 +187,8 @@ class PublishPlan:
             cmd = ["npm", "publish", str(self._tarball_path(entry)), "--access", "public"]
             if provenance:
                 cmd.append("--provenance")
+            if self.tag:
+                cmd.extend(["--tag", self.tag])
             print(f"publishing {spec}")
             self._runner(cmd)
 
@@ -201,11 +204,12 @@ def main(argv=None):
                         help="skip versions already published with matching integrity")
     parser.add_argument("--no-provenance", action="store_true",
                         help="omit --provenance (local diagnostics only)")
+    parser.add_argument("--tag", help="npm dist-tag for the published version; omit for latest")
     args = parser.parse_args(argv)
     manifest_path = Path(args.manifest)
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     manifest["_path"] = str(manifest_path.resolve())
-    PublishPlan(plan_from_manifest(manifest).entries, manifest).run(
+    PublishPlan(plan_from_manifest(manifest).entries, manifest, tag=args.tag).run(
         execute=args.execute, recovery=args.recovery,
         provenance=not args.no_provenance)
 

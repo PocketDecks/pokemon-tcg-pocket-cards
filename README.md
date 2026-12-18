@@ -8,7 +8,7 @@
 
 This open-source repository holds data on Pokémon TCG Pocket cards. You can use it to build websites, collection trackers, and fan tools.
 
-**Status:** v5 is actively maintained and tracks new set releases. v4 is frozen and receives no further set updates. v3 and earlier are deprecated.
+**Status:** v5 is actively maintained and tracks new set releases.
 
 **Requires Node 20.18.3 or newer** for stable JSON-module imports through the package
 exports. Tested on Node 22.14 and newer.
@@ -34,7 +34,6 @@ pinned `/v5/...` import, a bare alias that follows the latest version, and a
 | A simulator, damage calculator or deck tool | gameplay | `pokemon-tcg-pocket-cards/v5/gameplay` |
 | A collection tracker or set browser | collection | `pokemon-tcg-pocket-cards/v5/collection` |
 | Something that needs every field and print | full | `pokemon-tcg-pocket-cards` |
-| Anything that must not break while you catch up | v4 (frozen) | `pokemon-tcg-pocket-cards/v4` |
 
 Field lists, measured sizes and the full comparison are in
 [docs/payloads.md](docs/payloads.md).
@@ -56,14 +55,6 @@ latest version. Both carry the same data.
 | collection | `pokemon-tcg-pocket-cards/v5/collection` | `pokemon-tcg-pocket-cards/collection` |
 | collection no-image | `pokemon-tcg-pocket-cards/v5/collection/no-image` | `pokemon-tcg-pocket-cards/collection/no-image` |
 | expansions | `pokemon-tcg-pocket-cards/v5/expansions` | `pokemon-tcg-pocket-cards/expansions` |
-
-Legacy datasets stay importable, untyped where marked:
-
-| Dataset | Import | Notes |
-| --- | --- | --- |
-| v4 | `pokemon-tcg-pocket-cards/v4` | Frozen, typed |
-| v4 expansions | `pokemon-tcg-pocket-cards/v4/expansions` | Frozen, typed |
-| v1, v2, v3 | `pokemon-tcg-pocket-cards/v1`, `/v2`, `/v3` | Deprecated, JSON only |
 
 ## 🚀 Usage
 
@@ -100,7 +91,7 @@ sizes are measured from the shipped files there rather than repeated here.
 
 ## 🛠️ Maintaining the data
 
-Scraping a new set, updating promo sets and the legacy v4 output are documented
+Scraping a new set and updating promo sets are documented
 in [docs/how-to.md](docs/how-to.md).
 
 ## 🤝 Contributing
@@ -131,7 +122,7 @@ Deck builder numbers are derived using game asset mappings from the community **
 
 - **💚 Version 5** (**[cards.json](data/v5/cards.json)**), **[expansions.json](data/v5/expansions.json)**, and code additions created for **version 5 or later** are licensed under the [GNU Affero General Public License v3.0](https://www.gnu.org/licenses/agpl-3.0.en.html#license-text) (`AGPL-3.0-or-later`).
 See **[LICENSE](LICENSE)** for the full license text.
-- Legacy card datasets (**[v1.json](data/v1/cards.json), [v2.json](data/v2/cards.json), [v3.json](data/v3/cards.json), [v4.json](data/v4/cards.min.json)**) remain available under the original [MIT License](https://spdx.org/licenses/MIT.html).
+- Original code written before version 5 remains under the [MIT License](https://spdx.org/licenses/MIT.html).
 See **[LICENSE-MIT](LICENSE-MIT)** for details.
 - Third-party components and their notices: **[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)**.
 
@@ -139,6 +130,5 @@ See **[LICENSE-MIT](LICENSE-MIT)** for details.
 
 - [docs/payloads.md](docs/payloads.md) - payload choice, field comparison, trading rules, measured sizes, per-set shards.
 - [docs/reference.md](docs/reference.md) - every field in every schema.
-- [docs/how-to.md](docs/how-to.md) - scraping a set, including promo updates and legacy v4 output.
-- [Moved files](docs/moved-files.md) - old root-level dataset paths and where they went.
+- [docs/how-to.md](docs/how-to.md) - scraping a set, including promo updates.
 

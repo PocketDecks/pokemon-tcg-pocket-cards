@@ -23,8 +23,7 @@ r"""Transform raw scraped card data into the output JSON format.
 This module takes the card dicts produced by the scraper and enriches
 them with art-style classification, pack points, promo volume grouping,
 deck-builder numbers, special tags, and canonical image URLs. It
-supports two output formats: ``v5`` (the full enriched schema) and
-``v4`` (a reduced schema for backward compatibility).
+writes the v5 schema.
 """
 
 import re
@@ -89,61 +88,6 @@ def fetch_datamine_lookup():
             "Refusing to continue, as every card would be written with deckBuilderNr 0."
         )
     return lookup
-
-def _to_v4(card):
-    r"""_to_v4(card) -> dict
-
-    Convert a single v5 card dict into the v4 JSON format. Maps v5
-    field names to their v4 equivalents and flattens some fields:
-    ``art_style`` is reduced to a ``"Yes"``/``"No"`` ``fullart`` flag,
-    and ``hp`` is stringified.
-
-    Args:
-        card (dict): a card dict in v5 format, as produced by
-            :func:`transform_cards`
-
-    Returns:
-        dict: the card in v4 format, with keys ``id``, ``name``,
-        ``rarity``, ``pack``, ``health``, ``image``, ``fullart``,
-        ``ex``, ``artist``, and ``type``
-    """
-    # v4 has no second-type field, so dual-type Pokemon carry the full
-    # "Water/Darkness" string they print on Limitless.
-    card_type = card["subtype"] if card["type"] == "Pokémon" else "Trainer"
-    if card["type"] == "Pokémon" and card.get("subtype_2"):
-        card_type = f"{card['subtype']}/{card['subtype_2']}"
-    return {
-        "id": card["id"],
-        "name": card["name"],
-        "rarity": card["rarity"],
-        "pack": card["pack"],
-        "health": str(card["health"]) if card["health"] else "",
-        "image": card["image_png"],
-        "fullart": "Yes" if card["rarity"] in {"☆", "☆☆", "☆☆☆", "♕", "Crown Rare"} else "No",
-        "ex": "Yes" if card["ex"] else "No",
-        "artist": card["artist"],
-        "type": card_type
-    }
-
-
-def downgrade_to_v4(cards):
-    r"""downgrade_to_v4(cards) -> list of dict
-
-    Convert a list of v5 card dicts to the legacy v4 format.
-
-    Call this *after* the pipeline stages that need v5-only fields.
-    In particular :func:`downloader.download_images` reads
-    ``source_url``, which :func:`_to_v4` does not carry over, so
-    downgrading too early leaves the downloader with nothing to fetch.
-
-    Args:
-        cards (list of dict): cards in v5 format
-
-    Returns:
-        list of dict: the same cards in v4 format
-    """
-    return [_to_v4(c) for c in cards]
-
 
 def strip_source_urls(cards):
     r"""strip_source_urls(cards)

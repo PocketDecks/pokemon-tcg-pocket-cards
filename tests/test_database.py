@@ -13,7 +13,7 @@ import set_writer
 import utils
 from constants import PROMO_SET_RELEASES
 from utils import minified_path, write_json_pair
-from database import (_card_number, _set_sort_key, append_to_v4, build_expansion_entry,
+from database import (_card_number, _set_sort_key, build_expansion_entry,
                       compile_v5_database, read_all_v5_cards,
                       sync_alternate_versions, update_expansions, write_set_file)
 
@@ -50,7 +50,6 @@ def v5_dir(tmp_path, monkeypatch):
     monkeypatch.setattr(database, "V5_DIR", str(root))
     monkeypatch.setattr(database, "CARDS_JSON_PATH", str(root / "cards.json"))
     monkeypatch.setattr(database, "EXPANSIONS_JSON_PATH", str(root / "expansions.json"))
-    monkeypatch.setattr(database, "V4_JSON_PATH", str(tmp_path / "v4" / "cards.json"))
     return root
 
 
@@ -123,13 +122,6 @@ class TestWriteSetFile:
     def test_minified_sibling_is_written_too(self, v5_dir):
         write_set_file([card("a1-001")])
         assert (v5_dir / "a1" / "a1.min.json").exists()
-
-
-class TestAppendToV4:
-    def test_v4_goes_to_the_single_legacy_file(self, v5_dir, tmp_path):
-        append_to_v4([{"id": "a1-001", "type": "Trainer"}])
-        added = append_to_v4([{"id": "a1-001", "type": "Item"}, {"id": "a1-002"}])
-        assert added == 1
 
 
 class TestSyncAlternateVersions:
