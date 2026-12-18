@@ -8,7 +8,7 @@ import pytest
 
 import transformer
 from tests.contract import CARD_KEYS
-from transformer import downgrade_to_v4, transform_cards
+from transformer import transform_cards
 from set_profile import SetProfile
 
 
@@ -137,14 +137,6 @@ class TestDualType:
     def test_single_type_cards_omit_the_key_entirely(self):
         card = transform_cards([raw(1)], SetProfile.of("A1"), "Genetic Apex")[0]
         assert "subtype_2" not in card
-
-    def test_v4_type_joins_both_types(self):
-        card = downgrade_to_v4([self.dual()])[0]
-        assert card["type"] == "Water/Darkness"
-
-    def test_v4_type_stays_single_for_other_cards(self):
-        card = downgrade_to_v4([transform_cards([raw(1)], SetProfile.of("A1"), "Genetic Apex")[0]])[0]
-        assert card["type"] == "Lightning"
 
 
 # ---------------------------------------------------------------------------
@@ -373,36 +365,3 @@ class TestAlternateVersions:
         ])], SetProfile.of("A1"), "Genetic Apex")[0]
         assert [a["set_code"] for a in card["alternate_versions"]] == ["a2"]
 
-
-# ---------------------------------------------------------------------------
-# v4 downgrade
-# ---------------------------------------------------------------------------
-
-class TestDowngradeToV4:
-    def test_key_set(self):
-        v4 = downgrade_to_v4(transform_cards([raw(1)], SetProfile.of("A1"), "Genetic Apex"))[0]
-        assert set(v4) == {"id", "name", "rarity", "pack", "health", "image",
-                           "fullart", "ex", "artist", "type"}
-
-    def test_pokemon_type_is_the_energy_type(self):
-        v4 = downgrade_to_v4(transform_cards([raw(1)], SetProfile.of("A1"), "Genetic Apex"))[0]
-        assert v4["type"] == "Lightning"
-
-    def test_every_trainer_collapses_to_the_trainer_type(self):
-        cards = transform_cards([trainer(1, subtype="Item"), trainer(2, subtype="Supporter")],
-                                SetProfile.of("A1"), "Genetic Apex")
-        assert {c["type"] for c in downgrade_to_v4(cards)} == {"Trainer"}
-
-    def test_missing_values_become_empty_strings_not_null(self):
-        v4 = downgrade_to_v4(transform_cards([trainer(1)], SetProfile.of("A1"), "Genetic Apex"))[0]
-        assert v4["health"] == ""
-
-    def test_flags_are_yes_no_strings(self):
-        cards = transform_cards([raw(1, name="Pikachu ex", ex=True, rarity="☆☆")],
-                                SetProfile.of("A1"), "Genetic Apex")
-        v4 = downgrade_to_v4(cards)[0]
-        assert v4["ex"] == "Yes" and v4["fullart"] == "Yes"
-
-    def test_image_is_the_png_url(self):
-        cards = transform_cards([raw(1)], SetProfile.of("A1"), "Genetic Apex")
-        assert downgrade_to_v4(cards)[0]["image"] == cards[0]["image_png"]

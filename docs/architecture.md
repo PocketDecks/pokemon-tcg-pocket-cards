@@ -10,8 +10,6 @@ The [utils.py](../scripts/utils.py) module handles routine text operations. It n
 ## Data transformation
 The [transformer.py](../scripts/transformer.py) script shapes the raw scraped dictionaries into the final JSON schema. It determines the correct `art_style` based on rarity and card type, and builds the `alternate_versions` array by reading the other prints listed on the [Limitless card page](https://pocket.limitlesstcg.com/).
 
-The transformer also handles backwards compatibility. If the user specifies `v4` mode, the script passes the compiled `V5` object through a downgrade function. This strips out arrays and objects, reintroduces string-based "Yes" and "No" flags, and outputs the legacy flat dictionary.
-
 ## Special tags
 The game uses mechanical tags like Ancient or Ultra Beast. [Limitless](https://pocket.limitlesstcg.com/) does not print these directly on the page. The [transformer](../scripts/transformer.py) uses the hardcoded lists of Pokémon species from [constants.py](../scripts/constants.py) to catch these. It evaluates card names against boundary-aware regular expressions to prevent false matches on substrings. It saves any matches to the JSON.
 

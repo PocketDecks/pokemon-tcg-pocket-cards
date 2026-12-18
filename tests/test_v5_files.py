@@ -16,7 +16,7 @@ from constants import (CARDS_SCHEMA_PATH, DATA_DIR, EXPANSIONS_SCHEMA_PATH,
 from database import _set_sort_key
 from projections import SHARD_VARIANTS
 from utils import minified_path
-from tests.contract import CARD_KEYS, V4_CARD_KEYS
+from tests.contract import CARD_KEYS
 from tests.utils import _load, report
 
 CARDS_DTS_PATH = os.path.join(V5_DIR, "cards.d.ts")
@@ -83,11 +83,6 @@ class TestSchemaValidation:
         assert all(set(c) <= set(CARD_KEYS) for c in cards)
         dual = [c for c in cards if "subtype_2" in c]
         assert dual and all("dual_type" in c["special_tags"] for c in dual)
-
-    def test_the_v4_contract_matches_the_published_v4_data(self, v4_cards):
-        """V4_CARD_KEYS is derived from the v4 schema, so this pins it to reality."""
-        from tests.contract import V4_CARD_KEYS
-        assert all(set(c) == set(V4_CARD_KEYS) for c in v4_cards)
 
     def test_every_field_is_required(self, cards_schema):
         """Consumers can index any key without a guard, with one documented

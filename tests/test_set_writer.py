@@ -1,39 +1,12 @@
-"""The writer adapters own the mode split; the orchestrator picks one."""
+"""The writer adapter owns the v5 write sequence."""
 from unittest.mock import patch
 
-import pytest
-
-import set_writer
 from constants import EXPANSIONS_JSON_PATH
-from set_writer import V4Writer, V5Writer, writer_for
+from set_writer import V5Writer, writer_for
 
 
-def test_writer_for_rejects_unknown_modes():
-    with pytest.raises(ValueError, match="mode"):
-        writer_for("v6", "a1", "Genetic Apex")
-
-
-def test_writer_for_rejects_empty_string():
-    with pytest.raises(ValueError, match="mode"):
-        writer_for("", "a1", "Genetic Apex")
-
-
-@pytest.mark.parametrize("mode, cls", [("v4", V4Writer), ("v5", V5Writer)])
-def test_writer_for_returns_the_right_adapter(mode, cls):
-    assert isinstance(writer_for(mode, "a1", "Genetic Apex"), cls)
-
-
-class TestV4Writer:
-    def test_downgrades_validates_and_appends(self):
-        w = V4Writer()
-        with patch("set_writer.downgrade_to_v4", return_value=[{"id": "a1-001"}]) as dg, \
-             patch("set_writer.validate_schema") as vs, \
-             patch("set_writer.append_to_v4", return_value=3) as ap:
-            added, packs = w.write([{"id": "a1-001", "source_url": "x"}])
-        dg.assert_called_once_with([{"id": "a1-001", "source_url": "x"}])
-        vs.assert_called_once_with([{"id": "a1-001"}], set_writer.V4_CARDS_SCHEMA_PATH, "v4 cards")
-        ap.assert_called_once_with([{"id": "a1-001"}])
-        assert (added, packs) == (3, None)
+def test_writer_for_returns_the_v5_adapter():
+    assert isinstance(writer_for("a1", "Genetic Apex"), V5Writer)
 
 
 class TestV5Writer:

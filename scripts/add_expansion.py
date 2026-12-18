@@ -114,23 +114,17 @@ def process_single_set(set_profile, args):
        provided name overrides the auto-detected one.
     2. Scrape: download every card page for the set from
        Limitless TCG and parse the raw card data.
-    3. Transform: convert raw card dicts to the v5 schema. The
-       v4 downgrade is deferred to step 5 because it drops
-       ``source_url``, which step 4 needs.
+    3. Transform: convert raw card dicts to the v5 schema.
     4. Download images: fetch card artwork from Limitless TCG
        and save in WebP and PNG format. Skipped if
        ``args.skip_images`` is set. Either way, ``source_url`` is
        stripped from every card afterwards.
-    5. Update database: hand the cards to a writer adapter
-       picked by ``args.mode``. The adapter runs the right
-       validate -> write -> validate shape for its mode and
-       returns the number of cards added plus, for v5, the
-       expansion packs that step 6 will download artwork for.
-       The v4 adapter downgrades the cards first because v4
-       strips ``source_url``, which step 4 needs.
+    5. Update database: validate and write the v5 set file and
+       expansions entry. Returns the number of cards added plus
+       the expansion packs that step 6 will download artwork for.
     6. Download pack images: fetch pack artwork from Serebii.
        Skipped if ``args.skip_images`` is set or if no packs were
-       produced (v4 mode).
+       produced.
 
     Progress messages are printed to stdout at each step. The
     function does not return a value; side effects are the downloaded
@@ -140,8 +134,8 @@ def process_single_set(set_profile, args):
         set_profile (SetProfile): the set to process, resolved from
             the raw set code (e.g. ``"A1"``, ``"P-A"``, ``"B2b"``)
         args (argparse.Namespace): parsed CLI arguments. Must have
-            ``name`` (str or None), ``mode`` (``"v4"`` or ``"v5"``),
-            and ``skip_images`` (bool) attributes.
+            ``name`` (str or None) and ``skip_images`` (bool)
+            attributes.
     """
     prefix = set_profile.prefix
     set_code = set_profile.code
@@ -182,7 +176,7 @@ def process_single_set(set_profile, args):
 
     # Step 5 ----------------------------------------------------------------
     print(f"\n[5/6] Updating database files...")
-    writer = writer_for(args.mode, set_code, expansion_name)
+    writer = writer_for(set_code, expansion_name)
     added, expansion_packs = writer.write(cards)
 
     # Step 6 ----------------------------------------------------------------
@@ -219,8 +213,6 @@ def main():
       first, which is the order the art-style state machine expects.
     - ``--name``: override the auto-detected expansion name. Cannot
       be used with ``--all``.
-    - ``--mode``: output schema, ``"v4"`` or ``"v5"``. Default:
-      ``"v5"``.
     - ``--skip-images``: skip downloading card and pack images.
 
     Raises:
@@ -231,7 +223,6 @@ def main():
     parser.add_argument("set_code", nargs="?", help="Set code or range (e.g. B3b, 'a1->b4', PA)")
     parser.add_argument("--all", action="store_true", help="Scrape all discoverable sets from Limitless")
     parser.add_argument("--name", help="Override expansion name (auto-detected if omitted)")
-    parser.add_argument("--mode", choices=["v4", "v5"], default="v5", help="Target output schema format")
     parser.add_argument("--skip-images", action="store_true", help="Skip downloading card images")
     args = parser.parse_args()
     set_codes = []
@@ -249,10 +240,9 @@ def main():
     for code in set_codes:
         process_single_set(SetProfile.of(code), args)
 
-    if args.mode == "v5":
-        print("\nCompiling v5 database and syncing alternate versions...")
-        compile_v5_database()
-        print("Compilation complete. Main v5 files generated.")
+    print("\nCompiling v5 database and syncing alternate versions...")
+    compile_v5_database()
+    print("Compilation complete. Main v5 files generated.")
 
 
 

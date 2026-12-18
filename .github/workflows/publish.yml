@@ -108,5 +108,20 @@ jobs:
           name: release-artifacts
           path: build/artifacts
 
+      - name: Resolve npm dist-tag
+        run: |
+          case "$GITHUB_REF_NAME" in
+            v1.0.0) echo "NPM_TAG=legacy-v1" >> "$GITHUB_ENV" ;;
+            v2.0.0) echo "NPM_TAG=legacy-v2" >> "$GITHUB_ENV" ;;
+            v3.0.0) echo "NPM_TAG=legacy-v3" >> "$GITHUB_ENV" ;;
+            v4.0.0) echo "NPM_TAG=legacy-v4" >> "$GITHUB_ENV" ;;
+            *) echo "NPM_TAG=" >> "$GITHUB_ENV" ;;
+          esac
+
       - name: Publish retained artifacts
-        run: python scripts/publish_packages.py --manifest build/artifacts/manifest.json --execute --recovery
+        run: |
+          if [ -n "$NPM_TAG" ]; then
+            python scripts/publish_packages.py --manifest build/artifacts/manifest.json --execute --recovery --tag "$NPM_TAG"
+          else
+            python scripts/publish_packages.py --manifest build/artifacts/manifest.json --execute --recovery
+          fi

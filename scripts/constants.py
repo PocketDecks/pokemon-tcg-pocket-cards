@@ -70,8 +70,6 @@ ROOT_DIR = os.path.dirname(SCRIPT_DIR)
 
 # Versioned data
 DATA_DIR = os.path.join(ROOT_DIR, "data")
-V4_JSON_PATH = os.path.join(DATA_DIR, "v4", "cards.json")
-V4_EXPANSIONS_JSON_PATH = os.path.join(DATA_DIR, "v4", "expansions.json")  # frozen v4-era index
 V5_DIR = os.path.join(DATA_DIR, "v5")
 EXPANSIONS_JSON_PATH = os.path.join(V5_DIR, "expansions.json")
 CARDS_JSON_PATH = os.path.join(V5_DIR, "cards.json")
@@ -89,8 +87,6 @@ V5_COLLECTION_CARDS_PATH = os.path.join(V5_DIR, "cards.collection.json")
 V5_COLLECTION_CARDS_SCHEMA_PATH = os.path.join(V5_DIR, "cards.collection.schema.json")
 V5_COLLECTION_NO_IMAGE_CARDS_PATH = os.path.join(V5_DIR, "cards.collection.no-image.json")
 V5_COLLECTION_NO_IMAGE_CARDS_SCHEMA_PATH = os.path.join(V5_DIR, "cards.collection.no-image.schema.json")
-V4_CARDS_SCHEMA_PATH = os.path.join(DATA_DIR, "v4", "cards.schema.json")
-V4_EXPANSIONS_SCHEMA_PATH = os.path.join(DATA_DIR, "v4", "expansions.schema.json")
 
 # Images
 IMAGES_DIR = os.path.join(ROOT_DIR, "images")

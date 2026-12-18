@@ -17,7 +17,6 @@ how much bandwidth the download costs. Every file exists as a readable
 | The same, with images served from your own CDN | **collection no-image** | `pokemon-tcg-pocket-cards/v5/collection/no-image` | ~2.44 MB |
 | The full dataset, images served from your own CDN | **full no-image** | `pokemon-tcg-pocket-cards/v5/no-image` | ~4.56 MB |
 | Anything that must not break while you catch up | **full** | `pokemon-tcg-pocket-cards` | ~5.73 MB |
-| A legacy consumer that must not break | **v4** (frozen) | `pokemon-tcg-pocket-cards/v4` | ~1.21 MB |
 
 Raw JSON (no npm) works too: swap the import for the matching file under
 `data/v5/` on GitHub or a CDN, for example
@@ -164,8 +163,6 @@ and a generated `.d.ts` behind a wrapper that also provides a default export.
 | `pokemon-tcg-pocket-cards/collection` | alias of `/v5/collection` |
 | `pokemon-tcg-pocket-cards/expansions` | expansions index (latest) |
 | `pokemon-tcg-pocket-cards/v5/expansions` | expansions index, pinned |
-| `pokemon-tcg-pocket-cards/v4`, `/v4/expansions` | legacy v4 cards and index |
-| `pokemon-tcg-pocket-cards/v1`, `/v2`, `/v3` | legacy JSON, no types |
 
 Pinned `./v5/...` entries keep their resolution when the root import moves to a
 future major; the unpinned aliases exist for consumers already importing them.

@@ -323,6 +323,23 @@ def test_publisher_plans_parent_first_and_needs_execute(tmp_path):
     assert not any("publish" in c for c in runner.calls)
 
 
+def test_publisher_passes_an_explicit_dist_tag(tmp_path):
+    manifest, parent, child = two_package_manifest(tmp_path)
+    runner = FakeRunner()
+    PublishPlan(plan_from_manifest(manifest), runner=runner, tag="legacy-v1").run(execute=True)
+    published = [c for c in runner.calls if c[:2] == ["npm", "publish"]]
+    assert len(published) == 2
+    assert all(c[c.index("--tag") + 1] == "legacy-v1" for c in published)
+
+
+def test_publisher_defaults_to_the_latest_dist_tag(tmp_path):
+    manifest, parent, child = two_package_manifest(tmp_path)
+    runner = FakeRunner()
+    PublishPlan(plan_from_manifest(manifest), runner=runner).run(execute=True)
+    published = [c for c in runner.calls if c[:2] == ["npm", "publish"]]
+    assert published and all("--tag" not in c for c in published)
+
+
 def test_publisher_publishes_missing_and_skips_matching_existing(tmp_path):
     manifest, parent, child = two_package_manifest(tmp_path)
     runner = FakeRunner(view_results={"pokemon-tcg-pocket-cards-core@5.5.0+c1": integrity_of(child)})
