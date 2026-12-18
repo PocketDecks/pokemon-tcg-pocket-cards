@@ -1,0 +1,32 @@
+{
+  "name": "pokemon-tcg-pocket-cards",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Pokémon TCG Pocket card dataset v1 (frozen)",
+  "author": "Leonid Dalin & Chase Manning",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PocketDecks/pokemon-tcg-pocket-cards.git"
+  },
+  "exports": {
+    ".": "./data/v1/cards.min.json",
+    "./data/*": "./data/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "data/v1"
+  ],
+  "scripts": {
+    "build:types": "node -e \"\""
+  },
+  "keywords": [
+    "pokemon",
+    "tcg",
+    "pocket",
+    "ptcgp",
+    "database",
+    "json",
+    "api"
+  ]
+}
