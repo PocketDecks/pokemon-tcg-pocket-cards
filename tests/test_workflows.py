@@ -21,6 +21,15 @@ def test_every_job_has_a_timeout():
         assert jobs.count("runs-on:") == jobs.count("timeout-minutes:"), path.name
 
 
+def test_publish_workflow_can_dispatch_a_legacy_tag():
+    """Legacy tags predate the workflow file, so dispatch checks them out by input."""
+    text = (WORKFLOWS / "publish.yml").read_text(encoding="utf-8")
+    assert "workflow_dispatch:" in text
+    assert "ref: ${{ github.event.inputs.tag || github.ref }}" in text
+    assert "RELEASE_TAG: ${{ github.event.inputs.tag || github.ref_name }}" in text
+    assert 'case "$RELEASE_TAG" in' in text
+
+
 def test_the_audit_issue_lookup_uses_the_exact_title():
     """A substring search adopts an unrelated issue and comments into it."""
     text = (WORKFLOWS / "audit.yml").read_text(encoding="utf-8")

@@ -4,6 +4,11 @@ on:
   release:
     types: [published]
   workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to publish, for example v1.0.0
+        required: true
+        type: string
 
 jobs:
   package-artifacts:
@@ -11,6 +16,8 @@ jobs:
     timeout-minutes: 30
     permissions:
       contents: read
+    env:
+      RELEASE_TAG: ${{ github.event.inputs.tag || github.ref_name }}
     concurrency:
       group: npm-publish-artifacts-${{ github.ref }}
       cancel-in-progress: false
@@ -19,6 +26,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
         with:
           lfs: true
+          ref: ${{ github.event.inputs.tag || github.ref }}
 
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7
@@ -42,7 +50,7 @@ jobs:
 
       - name: Sync version to release tag
         run: |
-          VERSION="${GITHUB_REF_NAME#v}"
+          VERSION="${RELEASE_TAG#v}"
           VERSION="$VERSION" node -e "const fs=require('fs');const p=JSON.parse(fs.readFileSync('package.json'));p.version=process.env.VERSION;fs.writeFileSync('package.json',JSON.stringify(p,null,2)+'\n')"
           VERSION="$VERSION" python -c "import os, sys; sys.path.insert(0, 'scripts'); from build_packages import validate_release_version; validate_release_version(os.environ['VERSION'])"
 
@@ -62,15 +70,15 @@ jobs:
       - name: Stage child packages
         if: env.SHAPES != ''
         run: |
-          VERSION="${GITHUB_REF_NAME#v}"
+          VERSION="${RELEASE_TAG#v}"
           for shape in $SHAPES; do
             python scripts/build_packages.py --version "$VERSION" --out build/pkg --only "$shape"
           done
 
       - name: Pack and verify release artifacts
         run: |
-          VERSION="${GITHUB_REF_NAME#v}"
-          python scripts/verify_package_artifacts.py build --version "$VERSION" --staging build/pkg --out build/artifacts --commit "$GITHUB_SHA" --parent build/parent
+          VERSION="${RELEASE_TAG#v}"
+          python scripts/verify_package_artifacts.py build --version "$VERSION" --staging build/pkg --out build/artifacts --commit "$(git rev-parse HEAD)" --parent build/parent
 
       - name: Retain release artifacts
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7
@@ -88,11 +96,14 @@ jobs:
     concurrency:
       group: npm-publish-${{ github.ref }}
       cancel-in-progress: false
+    env:
+      RELEASE_TAG: ${{ github.event.inputs.tag || github.ref_name }}
     steps:
       - name: Checkout publisher
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
         with:
           lfs: true
+          ref: ${{ github.event.inputs.tag || github.ref }}
 
       - name: Set up Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7
@@ -111,7 +122,7 @@ jobs:
 
       - name: Resolve npm dist-tag
         run: |
-          case "$GITHUB_REF_NAME" in
+          case "$RELEASE_TAG" in
             v1.0.0) echo "NPM_TAG=legacy-v1" >> "$GITHUB_ENV" ;;
             v2.0.0) echo "NPM_TAG=legacy-v2" >> "$GITHUB_ENV" ;;
             v3.0.0) echo "NPM_TAG=legacy-v3" >> "$GITHUB_ENV" ;;
