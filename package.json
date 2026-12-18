@@ -1,8 +1,8 @@
 {
   "name": "pokemon-tcg-pocket-cards",
-  "version": "3.0.0",
+  "version": "4.0.0",
   "type": "module",
-  "description": "Pokémon TCG Pocket card dataset v3 (frozen)",
+  "description": "Pokémon TCG Pocket card dataset v4 (frozen)",
   "author": "Leonid Dalin & Chase Manning",
   "license": "MIT",
   "repository": {
@@ -10,12 +10,19 @@
     "url": "git+https://github.com/PocketDecks/pokemon-tcg-pocket-cards.git"
   },
   "exports": {
-    ".": "./data/v3/cards.min.json",
+    ".": {
+      "types": "./data/v4/cards-wrapper.d.ts",
+      "default": "./data/v4/cards.min.json"
+    },
+    "./expansions": {
+      "types": "./data/v4/expansions-wrapper.d.ts",
+      "default": "./data/v4/expansions.min.json"
+    },
     "./data/*": "./data/*",
     "./package.json": "./package.json"
   },
   "files": [
-    "data/v3"
+    "data/v4"
   ],
   "scripts": {
     "build:types": "node -e \"\""
@@ -28,5 +35,7 @@
     "database",
     "json",
     "api"
-  ]
+  ],
+  "types": "./data/v4/cards-wrapper.d.ts",
+  "main": "./data/v4/cards.min.json"
 }
