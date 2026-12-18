@@ -92,9 +92,9 @@ with URLs listed in each entry of the
 
 ## 📊 What it contains
 
-All v5 projections share one card range (3,403 playable cards: every diamond and
+All v5 projections share one card range (3,490 playable cards: every diamond and
 promo print, plus the star-only cards from the special packs). The full and
-collection payloads additionally keep every printed card (4,577). Each
+collection payloads additionally keep every printed card (4,709). Each
 payload's fields are listed in [docs/payloads.md](docs/payloads.md#field-comparison-across-payloads);
 sizes are measured from the shipped files there rather than repeated here.
 

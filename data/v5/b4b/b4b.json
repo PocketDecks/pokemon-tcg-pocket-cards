@@ -4946,6 +4946,12 @@
         "set_name": "Ruler of the Skies",
         "id": 197,
         "rarity": "☆☆"
+      },
+      {
+        "set_code": "c2",
+        "set_name": "Legend of the Silver Ocean",
+        "id": 128,
+        "rarity": "☆☆"
       }
     ]
   },
@@ -6717,6 +6723,12 @@
         "set_name": "Ruler of the Skies",
         "id": 202,
         "rarity": "☆☆☆"
+      },
+      {
+        "set_code": "c2",
+        "set_name": "Legend of the Silver Ocean",
+        "id": 129,
+        "rarity": "☆☆"
       }
     ]
   },

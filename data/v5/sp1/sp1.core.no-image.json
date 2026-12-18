@@ -195,21 +195,6 @@
     "deckBuilderNr": 2400
   },
   {
-    "id": "sp1-017",
-    "name": "Fennekin",
-    "set_code": "sp1",
-    "pack": "First Partners",
-    "type": "Pokémon",
-    "subtype": "Fire",
-    "stage": "Basic",
-    "rarity": "☆",
-    "ex": false,
-    "mega": false,
-    "health": 60,
-    "points": 1,
-    "deckBuilderNr": 2306
-  },
-  {
     "id": "sp1-019",
     "name": "Rowlet",
     "set_code": "sp1",

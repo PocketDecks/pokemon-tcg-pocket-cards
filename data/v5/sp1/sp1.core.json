@@ -208,22 +208,6 @@
     "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/sp1/016.webp"
   },
   {
-    "id": "sp1-017",
-    "name": "Fennekin",
-    "set_code": "sp1",
-    "pack": "First Partners",
-    "type": "Pokémon",
-    "subtype": "Fire",
-    "stage": "Basic",
-    "rarity": "☆",
-    "ex": false,
-    "mega": false,
-    "health": 60,
-    "points": 1,
-    "deckBuilderNr": 2306,
-    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/sp1/017.webp"
-  },
-  {
     "id": "sp1-019",
     "name": "Rowlet",
     "set_code": "sp1",

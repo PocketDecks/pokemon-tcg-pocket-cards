@@ -367,7 +367,20 @@
     "art_style": "Illustration Art",
     "artist": "Saboteri",
     "flavour_text": "Eating a twig fills it with energy, and its roomy ears give vent to air hotter than 390 degrees Fahrenheit.",
-    "alternate_versions": [],
+    "alternate_versions": [
+      {
+        "set_code": "c2",
+        "set_name": "Legend of the Silver Ocean",
+        "id": 12,
+        "rarity": "◊"
+      },
+      {
+        "set_code": "c2",
+        "set_name": "Legend of the Silver Ocean",
+        "id": 90,
+        "rarity": "☆"
+      }
+    ],
     "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/sp1/017.webp",
     "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/cards/sp1/017.png",
     "ex": false,

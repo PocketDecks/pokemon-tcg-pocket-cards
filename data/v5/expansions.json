@@ -964,5 +964,35 @@
         "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/packs/sp1-booster.png"
       }
     ]
+  },
+  {
+    "id": "c2",
+    "name": "Legend of the Silver Ocean",
+    "release_date": "2026-12-16",
+    "total_cards": 132,
+    "cards_url": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/data/v5/c2/c2.json",
+    "cards_url_min": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/data/v5/c2/c2.min.json",
+    "cards_core_url": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/data/v5/c2/c2.core.json",
+    "cards_core_url_min": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/data/v5/c2/c2.core.min.json",
+    "cards_core_no_image_url": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/data/v5/c2/c2.core.no-image.json",
+    "cards_core_no_image_url_min": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/data/v5/c2/c2.core.no-image.min.json",
+    "cards_gameplay_url": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/data/v5/c2/c2.gameplay.json",
+    "cards_gameplay_url_min": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/data/v5/c2/c2.gameplay.min.json",
+    "cards_gameplay_no_image_url": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/data/v5/c2/c2.gameplay.no-image.json",
+    "cards_gameplay_no_image_url_min": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/data/v5/c2/c2.gameplay.no-image.min.json",
+    "cards_collection_url": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/data/v5/c2/c2.collection.json",
+    "cards_collection_url_min": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/data/v5/c2/c2.collection.min.json",
+    "cards_collection_no_image_url": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/data/v5/c2/c2.collection.no-image.json",
+    "cards_collection_no_image_url_min": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/data/v5/c2/c2.collection.no-image.min.json",
+    "cards_no_image_url": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/data/v5/c2/c2.no-image.json",
+    "cards_no_image_url_min": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/data/v5/c2/c2.no-image.min.json",
+    "packs": [
+      {
+        "id": "c2-booster",
+        "name": "Booster",
+        "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/packs/c2-booster.webp",
+        "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/packs/c2-booster.png"
+      }
+    ]
   }
 ]

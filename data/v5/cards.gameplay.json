@@ -104157,6 +104157,2978 @@
     "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c1/131.webp"
   },
   {
+    "id": "c2-001",
+    "name": "Oddish",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Grass",
+    "stage": "Basic",
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Fire",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "G",
+        "name": "Stampede",
+        "damage": 20,
+        "effect": null
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2309,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/001.webp"
+  },
+  {
+    "id": "c2-002",
+    "name": "Gloom",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Grass",
+    "stage": "Stage 1",
+    "evolves_from": "Oddish",
+    "health": 70,
+    "retreat": 1,
+    "weakness": "Fire",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "G",
+        "name": "Slap",
+        "damage": 40,
+        "effect": null
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2310,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/002.webp"
+  },
+  {
+    "id": "c2-003",
+    "name": "Bellossom",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Grass",
+    "stage": "Stage 2",
+    "evolves_from": "Gloom",
+    "health": 130,
+    "retreat": 1,
+    "weakness": "Fire",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "GG",
+        "name": "Petal Blizzard",
+        "damage": null,
+        "effect": "This attack does 40 damage to each of your opponent's Pokémon."
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2311,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/003.webp"
+  },
+  {
+    "id": "c2-004",
+    "name": "Venonat",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Grass",
+    "stage": "Basic",
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Fire",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "CC",
+        "name": "Beam",
+        "damage": 30,
+        "effect": null
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2312,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/004.webp"
+  },
+  {
+    "id": "c2-005",
+    "name": "Venomoth",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Grass",
+    "stage": "Stage 1",
+    "evolves_from": "Venonat",
+    "health": 80,
+    "retreat": 1,
+    "weakness": "Fire",
+    "ability": {
+      "exists": true,
+      "name": "Stinging Scales",
+      "effect": "Once during your turn, you may use this Ability. Do 10 damage to each of your opponent's Pokémon that has damage on it."
+    },
+    "attacks": {
+      "1": {
+        "cost": "CC",
+        "name": "Flap",
+        "damage": 50,
+        "effect": null
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2300,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/005.webp"
+  },
+  {
+    "id": "c2-006",
+    "name": "Shuckle",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Grass",
+    "stage": "Basic",
+    "health": 80,
+    "retreat": 1,
+    "weakness": "Fire",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "G",
+        "name": "Double Whip",
+        "damage": 30,
+        "effect": "Flip 2 coins. This attack does 30 damage for each heads."
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2313,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/006.webp"
+  },
+  {
+    "id": "c2-007",
+    "name": "Wimpod",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Grass",
+    "stage": "Basic",
+    "health": 70,
+    "retreat": 2,
+    "weakness": "Fire",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "GC",
+        "name": "Ram",
+        "damage": 40,
+        "effect": null
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2314,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/007.webp"
+  },
+  {
+    "id": "c2-008",
+    "name": "Golisopod",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Grass",
+    "stage": "Stage 1",
+    "evolves_from": "Wimpod",
+    "health": 120,
+    "retreat": 2,
+    "weakness": "Fire",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "GGC",
+        "name": "Armor Press",
+        "damage": 60,
+        "effect": "During your opponent's next turn, this Pokémon takes −30 damage from attacks."
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2315,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/008.webp"
+  },
+  {
+    "id": "c2-009",
+    "name": "Dhelmise",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Grass",
+    "stage": "Basic",
+    "health": 100,
+    "retreat": 2,
+    "weakness": "Fire",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "GG",
+        "name": "Push Down",
+        "damage": 50,
+        "effect": "Switch out your opponent's Active Pokémon to the Bench. (Your opponent chooses the new Active Pokémon.)"
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2316,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/009.webp"
+  },
+  {
+    "id": "c2-010",
+    "name": "Larvesta",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Fire",
+    "stage": "Basic",
+    "health": 70,
+    "retreat": 2,
+    "weakness": "Water",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "C",
+        "name": "Ram",
+        "damage": 10,
+        "effect": null
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2317,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/010.webp"
+  },
+  {
+    "id": "c2-011",
+    "name": "Volcarona",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Fire",
+    "stage": "Stage 1",
+    "evolves_from": "Larvesta",
+    "health": 120,
+    "retreat": 2,
+    "weakness": "Water",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "CC",
+        "name": "Heat Wave",
+        "damage": 30,
+        "effect": "Your opponent's Active Pokémon is now Burned."
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2318,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/011.webp"
+  },
+  {
+    "id": "c2-012",
+    "name": "Fennekin",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Fire",
+    "stage": "Basic",
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Water",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "R",
+        "name": "Scratch",
+        "damage": 20,
+        "effect": null
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2306,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/012.webp"
+  },
+  {
+    "id": "c2-013",
+    "name": "Braixen",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Fire",
+    "stage": "Stage 1",
+    "evolves_from": "Fennekin",
+    "health": 90,
+    "retreat": 1,
+    "weakness": "Water",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "RR",
+        "name": "Alluring Fireball",
+        "damage": null,
+        "effect": "Switch in 1 of your opponent's Benched Pokémon to the Active Spot. If you do, this attack does 40 damage to the new Active Pokémon."
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2319,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/013.webp"
+  },
+  {
+    "id": "c2-014",
+    "name": "Mega Delphox ex",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Fire",
+    "subtype_2": "Psychic",
+    "stage": "Stage 2",
+    "evolves_from": "Braixen",
+    "special_tags": [
+      "dual_type"
+    ],
+    "health": 210,
+    "retreat": 1,
+    "weakness": "Water",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "RRC",
+        "name": "Mystic Flare",
+        "damage": 110,
+        "effect": "Your opponent's Active Pokémon is now Burned and Confused."
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 3,
+    "ex": true,
+    "mega": true,
+    "deckBuilderNr": 2320,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/014.webp"
+  },
+  {
+    "id": "c2-015",
+    "name": "Sizzlipede",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Fire",
+    "stage": "Basic",
+    "health": 70,
+    "retreat": 2,
+    "weakness": "Water",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "RC",
+        "name": "Flare",
+        "damage": 40,
+        "effect": null
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2321,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/015.webp"
+  },
+  {
+    "id": "c2-016",
+    "name": "Centiskorch",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Fire",
+    "stage": "Stage 1",
+    "evolves_from": "Sizzlipede",
+    "health": 120,
+    "retreat": 3,
+    "weakness": "Water",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "RRRC",
+        "name": "Heat Crawler",
+        "damage": 120,
+        "effect": null
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2322,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/016.webp"
+  },
+  {
+    "id": "c2-017",
+    "name": "Horsea",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Water",
+    "stage": "Basic",
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "W",
+        "name": "Razor Fin",
+        "damage": 20,
+        "effect": null
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2323,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/017.webp"
+  },
+  {
+    "id": "c2-018",
+    "name": "Seadra",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Water",
+    "stage": "Stage 1",
+    "evolves_from": "Horsea",
+    "health": 80,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "W",
+        "name": "Sharp Fin",
+        "damage": 30,
+        "effect": null
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2324,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/018.webp"
+  },
+  {
+    "id": "c2-019",
+    "name": "Kingdra",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Water",
+    "stage": "Stage 2",
+    "evolves_from": "Seadra",
+    "health": 150,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "W",
+        "name": "Aqua Burst",
+        "damage": 30,
+        "effect": "This attack does 30 damage for each [W] Energy attached to this Pokémon."
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2325,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/019.webp"
+  },
+  {
+    "id": "c2-020",
+    "name": "Staryu",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Water",
+    "stage": "Basic",
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "WW",
+        "name": "Spinning Attack",
+        "damage": 40,
+        "effect": null
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2326,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/020.webp"
+  },
+  {
+    "id": "c2-021",
+    "name": "Mega Starmie ex",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Water",
+    "stage": "Stage 1",
+    "evolves_from": "Staryu",
+    "health": 190,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "WWW",
+        "name": "Galaxy Knuckle",
+        "damage": 150,
+        "effect": "This Pokémon also does 20 damage to itself."
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 3,
+    "ex": true,
+    "mega": true,
+    "deckBuilderNr": 2327,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/021.webp"
+  },
+  {
+    "id": "c2-022",
+    "name": "Lapras",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Water",
+    "stage": "Basic",
+    "health": 100,
+    "retreat": 2,
+    "weakness": "Lightning",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "WW",
+        "name": "Tornado Shot",
+        "damage": 40,
+        "effect": "Discard a [W] Energy from this Pokémon, and this attack also does 30 damage to 1 of your opponent's Benched Pokémon."
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2328,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/022.webp"
+  },
+  {
+    "id": "c2-023",
+    "name": "Wailmer",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Water",
+    "stage": "Basic",
+    "health": 100,
+    "retreat": 3,
+    "weakness": "Lightning",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "CC",
+        "name": "Hold Still",
+        "damage": null,
+        "effect": "Heal 30 damage from this Pokémon."
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2329,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/023.webp"
+  },
+  {
+    "id": "c2-024",
+    "name": "Wailord",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Water",
+    "stage": "Stage 1",
+    "evolves_from": "Wailmer",
+    "health": 200,
+    "retreat": 4,
+    "weakness": "Lightning",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "WWCC",
+        "name": "Heavy Impact",
+        "damage": 100,
+        "effect": null
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2330,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/024.webp"
+  },
+  {
+    "id": "c2-025",
+    "name": "Piplup ex",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Water",
+    "stage": "Basic",
+    "health": 120,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "W",
+        "name": "Bratty Bubble",
+        "damage": 40,
+        "effect": "Take a [W] Energy from your Energy Zone and attach it to 1 of your Benched Pokémon."
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 2,
+    "ex": true,
+    "mega": false,
+    "deckBuilderNr": 2331,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/025.webp"
+  },
+  {
+    "id": "c2-026",
+    "name": "Wishiwashi",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Water",
+    "stage": "Basic",
+    "health": 30,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "W",
+        "name": "Dive",
+        "damage": 40,
+        "effect": "Flip a coin. If heads, during your opponent's next turn, prevent all damage from—and effects of—attacks done to this Pokémon."
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2332,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/026.webp"
+  },
+  {
+    "id": "c2-027",
+    "name": "Mareanie",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Water",
+    "stage": "Basic",
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "W",
+        "name": "Peck",
+        "damage": 20,
+        "effect": null
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2333,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/027.webp"
+  },
+  {
+    "id": "c2-028",
+    "name": "Toxapex",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Water",
+    "stage": "Stage 1",
+    "evolves_from": "Mareanie",
+    "health": 110,
+    "retreat": 3,
+    "weakness": "Lightning",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "WW",
+        "name": "Pin Missile",
+        "damage": 40,
+        "effect": "Flip 4 coins. This attack does 40 damage for each heads."
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2334,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/028.webp"
+  },
+  {
+    "id": "c2-029",
+    "name": "Pikachu",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Lightning",
+    "stage": "Basic",
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "L",
+        "name": "Volt Switch",
+        "damage": 20,
+        "effect": "Switch this Pokémon with 1 of your Benched [L] Pokémon."
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2335,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/029.webp"
+  },
+  {
+    "id": "c2-030",
+    "name": "Alolan Raichu",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Lightning",
+    "stage": "Stage 1",
+    "evolves_from": "Pikachu",
+    "health": 110,
+    "retreat": 2,
+    "weakness": "Fighting",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "LLL",
+        "name": "Zip-Zap Surfing",
+        "damage": 80,
+        "effect": "During this turn, if this Pokémon moved from your Bench to the Active Spot, your opponent's Active Pokémon is now Paralyzed."
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2336,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/030.webp"
+  },
+  {
+    "id": "c2-031",
+    "name": "Chinchou",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Lightning",
+    "stage": "Basic",
+    "health": 70,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "CC",
+        "name": "Gentle Slap",
+        "damage": 30,
+        "effect": null
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2337,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/031.webp"
+  },
+  {
+    "id": "c2-032",
+    "name": "Lanturn",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Lightning",
+    "stage": "Stage 1",
+    "evolves_from": "Chinchou",
+    "health": 120,
+    "retreat": 3,
+    "weakness": "Fighting",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "LCC",
+        "name": "Aqua Spark",
+        "damage": 60,
+        "effect": "If this Pokémon has any [W] Energy attached, this attack does 60 more damage."
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2338,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/032.webp"
+  },
+  {
+    "id": "c2-033",
+    "name": "Rotom",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Lightning",
+    "stage": "Basic",
+    "health": 70,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "LL",
+        "name": "Junk Spark",
+        "damage": 10,
+        "effect": "This attack does 10 more damage for each Item card in your discard pile."
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2339,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/033.webp"
+  },
+  {
+    "id": "c2-034",
+    "name": "Tynamo",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Lightning",
+    "stage": "Basic",
+    "health": 40,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "L",
+        "name": "Thunder Wave",
+        "damage": 10,
+        "effect": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2340,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/034.webp"
+  },
+  {
+    "id": "c2-035",
+    "name": "Eelektrik",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Lightning",
+    "stage": "Stage 1",
+    "evolves_from": "Tynamo",
+    "health": 80,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "L",
+        "name": "Static Shock",
+        "damage": 30,
+        "effect": null
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2341,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/035.webp"
+  },
+  {
+    "id": "c2-036",
+    "name": "Mega Eelektross ex",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Lightning",
+    "stage": "Stage 2",
+    "evolves_from": "Eelektrik",
+    "health": 220,
+    "retreat": 3,
+    "weakness": "Fighting",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "LLL",
+        "name": "Thunderstrike Cannon",
+        "damage": 120,
+        "effect": "If this Pokémon has at least 2 extra [L] Energy attached, this attack does 80 more damage."
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 3,
+    "ex": true,
+    "mega": true,
+    "deckBuilderNr": 2342,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/036.webp"
+  },
+  {
+    "id": "c2-037",
+    "name": "Stunfisk",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Lightning",
+    "stage": "Basic",
+    "health": 90,
+    "retreat": 2,
+    "weakness": "Fighting",
+    "ability": {
+      "exists": true,
+      "name": "Body Trap",
+      "effect": "If this Pokémon is in the Active Spot and is damaged by an attack from your opponent's Pokémon, do 20 damage to the Attacking Pokémon."
+    },
+    "attacks": {
+      "1": {
+        "cost": "L",
+        "name": "Flop",
+        "damage": 20,
+        "effect": null
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2343,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/037.webp"
+  },
+  {
+    "id": "c2-038",
+    "name": "Morpeko",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Lightning",
+    "stage": "Basic",
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "L",
+        "name": "Electro Ball",
+        "damage": 40,
+        "effect": null
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2344,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/038.webp"
+  },
+  {
+    "id": "c2-039",
+    "name": "Togepi",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Psychic",
+    "stage": "Basic",
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Metal",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "C",
+        "name": "Fairy Wind",
+        "damage": 10,
+        "effect": null
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2296,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/039.webp"
+  },
+  {
+    "id": "c2-040",
+    "name": "Togetic",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Psychic",
+    "stage": "Stage 1",
+    "evolves_from": "Togepi",
+    "health": 90,
+    "retreat": 1,
+    "weakness": "Metal",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "C",
+        "name": "Flap",
+        "damage": 20,
+        "effect": null
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2345,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/040.webp"
+  },
+  {
+    "id": "c2-041",
+    "name": "Togekiss",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Psychic",
+    "stage": "Stage 2",
+    "evolves_from": "Togetic",
+    "health": 140,
+    "retreat": 1,
+    "weakness": "Metal",
+    "ability": {
+      "exists": true,
+      "name": "Cheering Tailwind",
+      "effect": "As long as this Pokémon is in play, attacks used by your Basic Pokémon do +30 damage to your opponent's Active Pokémon."
+    },
+    "attacks": {
+      "1": {
+        "cost": "CC",
+        "name": "Speed Wing",
+        "damage": 60,
+        "effect": null
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2346,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/041.webp"
+  },
+  {
+    "id": "c2-042",
+    "name": "Natu",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Psychic",
+    "stage": "Basic",
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "P",
+        "name": "Triple Strike",
+        "damage": 10,
+        "effect": "Flip 3 coins. This attack does 10 damage for each heads."
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2347,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/042.webp"
+  },
+  {
+    "id": "c2-043",
+    "name": "Xatu",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Psychic",
+    "stage": "Stage 1",
+    "evolves_from": "Natu",
+    "health": 80,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "PP",
+        "name": "Psychic",
+        "damage": 10,
+        "effect": "This attack does 40 more damage for each Energy attached to your opponent's Active Pokémon."
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2348,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/043.webp"
+  },
+  {
+    "id": "c2-044",
+    "name": "Sigilyph",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Psychic",
+    "stage": "Basic",
+    "health": 80,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "C",
+        "name": "Powerjack",
+        "damage": 10,
+        "effect": "If your opponent's Active Pokémon has an Ability, this attack does 40 more damage."
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2349,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/044.webp"
+  },
+  {
+    "id": "c2-045",
+    "name": "Frillish",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Psychic",
+    "stage": "Basic",
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "CC",
+        "name": "Rain Splash",
+        "damage": 30,
+        "effect": null
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2350,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/045.webp"
+  },
+  {
+    "id": "c2-046",
+    "name": "Jellicent",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Psychic",
+    "stage": "Stage 1",
+    "evolves_from": "Frillish",
+    "health": 120,
+    "retreat": 2,
+    "weakness": "Darkness",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "CCC",
+        "name": "Wave Splash",
+        "damage": 70,
+        "effect": null
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2351,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/046.webp"
+  },
+  {
+    "id": "c2-047",
+    "name": "Hoopa",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Psychic",
+    "stage": "Basic",
+    "health": 120,
+    "retreat": 2,
+    "weakness": "Darkness",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "PPP",
+        "name": "Devilish Hands",
+        "damage": null,
+        "effect": "1 of your opponent's Pokémon is chosen at random 6 times. For each time a Pokémon was chosen, do 20 damage to it."
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2352,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/047.webp"
+  },
+  {
+    "id": "c2-048",
+    "name": "Sinistea",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Psychic",
+    "stage": "Basic",
+    "health": 30,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "C",
+        "name": "Dual Draw",
+        "damage": null,
+        "effect": "Each player draws a card."
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2353,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/048.webp"
+  },
+  {
+    "id": "c2-049",
+    "name": "Polteageist",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Psychic",
+    "stage": "Stage 1",
+    "evolves_from": "Sinistea",
+    "health": 80,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "P",
+        "name": "Poltergeist",
+        "damage": 40,
+        "effect": "Look at your opponent's hand, and this attack does 40 damage for each Trainer card you find there."
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2354,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/049.webp"
+  },
+  {
+    "id": "c2-050",
+    "name": "Machop",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Fighting",
+    "stage": "Basic",
+    "health": 70,
+    "retreat": 2,
+    "weakness": "Psychic",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "F",
+        "name": "Training",
+        "damage": null,
+        "effect": "Take a [F] Energy from your Energy Zone and attach it to this Pokémon."
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2355,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/050.webp"
+  },
+  {
+    "id": "c2-051",
+    "name": "Machoke",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Fighting",
+    "stage": "Stage 1",
+    "evolves_from": "Machop",
+    "health": 100,
+    "retreat": 2,
+    "weakness": "Psychic",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "FFF",
+        "name": "Beatdown",
+        "damage": 70,
+        "effect": null
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2356,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/051.webp"
+  },
+  {
+    "id": "c2-052",
+    "name": "Machamp",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Fighting",
+    "stage": "Stage 2",
+    "evolves_from": "Machoke",
+    "health": 150,
+    "retreat": 3,
+    "weakness": "Psychic",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "FFFC",
+        "name": "Goal-Saving Chop",
+        "damage": 100,
+        "effect": "During your opponent's next turn, they can't get any points."
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2357,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/052.webp"
+  },
+  {
+    "id": "c2-053",
+    "name": "Barboach",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Fighting",
+    "stage": "Basic",
+    "health": 70,
+    "retreat": 2,
+    "weakness": "Grass",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "F",
+        "name": "Slight Intrusion",
+        "damage": 30,
+        "effect": "This Pokémon also does 10 damage to itself."
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2358,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/053.webp"
+  },
+  {
+    "id": "c2-054",
+    "name": "Whiscash",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Fighting",
+    "stage": "Stage 1",
+    "evolves_from": "Barboach",
+    "health": 120,
+    "retreat": 3,
+    "weakness": "Grass",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "FF",
+        "name": "Fight Back",
+        "damage": 40,
+        "effect": "If this Pokémon has damage on it, this attack does 60 more damage."
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2359,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/054.webp"
+  },
+  {
+    "id": "c2-055",
+    "name": "Baltoy",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Fighting",
+    "stage": "Basic",
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Grass",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "C",
+        "name": "Sand Spray",
+        "damage": 20,
+        "effect": null
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2360,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/055.webp"
+  },
+  {
+    "id": "c2-056",
+    "name": "Claydol",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Fighting",
+    "stage": "Stage 1",
+    "evolves_from": "Baltoy",
+    "health": 100,
+    "retreat": 2,
+    "weakness": "Grass",
+    "ability": {
+      "exists": true,
+      "name": "Seal in Clay",
+      "effect": "As long as this Pokémon is in play, each player can't attach any Pokémon Tools from their hand."
+    },
+    "attacks": {
+      "1": {
+        "cost": "CC",
+        "name": "Spinning Attack",
+        "damage": 40,
+        "effect": null
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2361,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/056.webp"
+  },
+  {
+    "id": "c2-057",
+    "name": "Relicanth",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Fighting",
+    "stage": "Basic",
+    "health": 90,
+    "retreat": 1,
+    "weakness": "Grass",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "CCC",
+        "name": "Dive",
+        "damage": 50,
+        "effect": "Flip a coin. If heads, during your opponent's next turn, prevent all damage from—and effects of—attacks done to this Pokémon."
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2362,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/057.webp"
+  },
+  {
+    "id": "c2-058",
+    "name": "Sandygast",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Fighting",
+    "stage": "Basic",
+    "health": 80,
+    "retreat": 2,
+    "weakness": "Grass",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "FCC",
+        "name": "Hook",
+        "damage": 50,
+        "effect": null
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2363,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/058.webp"
+  },
+  {
+    "id": "c2-059",
+    "name": "Palossand",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Fighting",
+    "stage": "Stage 1",
+    "evolves_from": "Sandygast",
+    "health": 140,
+    "retreat": 4,
+    "weakness": "Grass",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "FCCC",
+        "name": "Spooky Sand",
+        "damage": 100,
+        "effect": null
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2364,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/059.webp"
+  },
+  {
+    "id": "c2-060",
+    "name": "Carvanha",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Darkness",
+    "stage": "Basic",
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Grass",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "DD",
+        "name": "Darkness Fang",
+        "damage": 40,
+        "effect": null
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2365,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/060.webp"
+  },
+  {
+    "id": "c2-061",
+    "name": "Sharpedo",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Darkness",
+    "stage": "Stage 1",
+    "evolves_from": "Carvanha",
+    "health": 100,
+    "retreat": 1,
+    "weakness": "Grass",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "DDD",
+        "name": "Crunch",
+        "damage": 70,
+        "effect": "Discard a random Energy from your opponent's Active Pokémon."
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2366,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/061.webp"
+  },
+  {
+    "id": "c2-062",
+    "name": "Purrloin",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Darkness",
+    "stage": "Basic",
+    "health": 50,
+    "retreat": 1,
+    "weakness": "Grass",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "D",
+        "name": "Cat Kick",
+        "damage": 30,
+        "effect": null
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2367,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/062.webp"
+  },
+  {
+    "id": "c2-063",
+    "name": "Liepard",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Darkness",
+    "stage": "Stage 1",
+    "evolves_from": "Purrloin",
+    "health": 90,
+    "retreat": 1,
+    "weakness": "Grass",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "D",
+        "name": "Spike Draw",
+        "damage": 30,
+        "effect": "Draw a card."
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2368,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/063.webp"
+  },
+  {
+    "id": "c2-064",
+    "name": "Pawniard",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Darkness",
+    "stage": "Basic",
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Grass",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "D",
+        "name": "Cut",
+        "damage": 20,
+        "effect": null
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2369,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/064.webp"
+  },
+  {
+    "id": "c2-065",
+    "name": "Bisharp",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Darkness",
+    "stage": "Stage 1",
+    "evolves_from": "Pawniard",
+    "health": 90,
+    "retreat": 1,
+    "weakness": "Grass",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "DC",
+        "name": "Slashing Strike",
+        "damage": 90,
+        "effect": "During your next turn, this Pokémon can't use Slashing Strike."
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2370,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/065.webp"
+  },
+  {
+    "id": "c2-066",
+    "name": "Kingambit",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Darkness",
+    "stage": "Stage 2",
+    "evolves_from": "Bisharp",
+    "health": 150,
+    "retreat": 3,
+    "weakness": "Grass",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "DCC",
+        "name": "Slashing Strike",
+        "damage": 130,
+        "effect": "During your next turn, this Pokémon can't use Slashing Strike."
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2371,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/066.webp"
+  },
+  {
+    "id": "c2-067",
+    "name": "Skrelp",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Darkness",
+    "stage": "Basic",
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "D",
+        "name": "Spit Poison",
+        "damage": null,
+        "effect": "Your opponent's Active Pokémon is now Poisoned."
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2372,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/067.webp"
+  },
+  {
+    "id": "c2-068",
+    "name": "Dragalge",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Darkness",
+    "stage": "Stage 1",
+    "evolves_from": "Skrelp",
+    "health": 90,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "D",
+        "name": "Smokescreen",
+        "damage": 40,
+        "effect": "During your opponent's next turn, if the Defending Pokémon tries to use an attack, your opponent flips a coin. If tails, that attack doesn't happen."
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2373,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/068.webp"
+  },
+  {
+    "id": "c2-069",
+    "name": "Galarian Meowth",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Metal",
+    "stage": "Basic",
+    "health": 70,
+    "retreat": 2,
+    "weakness": "Fire",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "M",
+        "name": "Metal Claw",
+        "damage": 20,
+        "effect": null
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2374,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/069.webp"
+  },
+  {
+    "id": "c2-070",
+    "name": "Galarian Perrserker ex",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Metal",
+    "stage": "Stage 1",
+    "evolves_from": "Galarian Meowth",
+    "health": 150,
+    "retreat": 2,
+    "weakness": "Fire",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "MC",
+        "name": "Scritch-Scratch Nails",
+        "damage": 70,
+        "effect": "Flip 2 coins. For each heads, discard a random Energy from your opponent's Active Pokémon."
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 2,
+    "ex": true,
+    "mega": false,
+    "deckBuilderNr": 2375,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/070.webp"
+  },
+  {
+    "id": "c2-071",
+    "name": "Mawile",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Metal",
+    "stage": "Basic",
+    "health": 70,
+    "retreat": 1,
+    "weakness": "Fire",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "M",
+        "name": "Surprise Attack",
+        "damage": 60,
+        "effect": "Flip a coin. If tails, this attack does nothing."
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2376,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/071.webp"
+  },
+  {
+    "id": "c2-072",
+    "name": "Jirachi",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Metal",
+    "stage": "Basic",
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Fire",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "MC",
+        "name": "Doom Desire",
+        "damage": null,
+        "effect": "Discard all Energy from this Pokémon. At the end of your opponent's next turn, Knock Out the Defending Pokémon."
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2377,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/072.webp"
+  },
+  {
+    "id": "c2-073",
+    "name": "Dreepy",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Dragon",
+    "stage": "Basic",
+    "health": 60,
+    "retreat": 1,
+    "weakness": "none",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "C",
+        "name": "Bite",
+        "damage": 20,
+        "effect": null
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2378,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/073.webp"
+  },
+  {
+    "id": "c2-074",
+    "name": "Drakloak",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Dragon",
+    "stage": "Stage 1",
+    "evolves_from": "Dreepy",
+    "health": 90,
+    "retreat": 1,
+    "weakness": "none",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "RP",
+        "name": "Dragon Headbutt",
+        "damage": 60,
+        "effect": null
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2379,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/074.webp"
+  },
+  {
+    "id": "c2-075",
+    "name": "Dragapult",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Dragon",
+    "stage": "Stage 2",
+    "evolves_from": "Drakloak",
+    "health": 150,
+    "retreat": 1,
+    "weakness": "none",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "RPC",
+        "name": "Dragon Darts",
+        "damage": null,
+        "effect": "This attack does 60 damage to 2 of your opponent's Pokémon."
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2380,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/075.webp"
+  },
+  {
+    "id": "c2-076",
+    "name": "Pidgey",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Colorless",
+    "stage": "Basic",
+    "health": 50,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "C",
+        "name": "Quick Attack",
+        "damage": 10,
+        "effect": "Flip a coin. If heads, this attack does 20 more damage."
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2381,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/076.webp"
+  },
+  {
+    "id": "c2-077",
+    "name": "Pidgeotto",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Colorless",
+    "stage": "Stage 1",
+    "evolves_from": "Pidgey",
+    "health": 80,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "CC",
+        "name": "Peck Bugs",
+        "damage": 30,
+        "effect": "If your opponent's Active Pokémon is a [G] Pokémon, this attack does 40 more damage."
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2382,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/077.webp"
+  },
+  {
+    "id": "c2-078",
+    "name": "Pidgeot",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Colorless",
+    "stage": "Stage 2",
+    "evolves_from": "Pidgeotto",
+    "health": 130,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "ability": {
+      "exists": true,
+      "name": "Mach Draw",
+      "effect": "Once during your turn, you may use this Ability. Draw a card."
+    },
+    "attacks": {
+      "1": {
+        "cost": "CC",
+        "name": "Wing Attack",
+        "damage": 70,
+        "effect": null
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2383,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/078.webp"
+  },
+  {
+    "id": "c2-079",
+    "name": "Lugia ex",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Colorless",
+    "stage": "Basic",
+    "health": 150,
+    "retreat": 2,
+    "weakness": "Lightning",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "CCC",
+        "name": "Cutting Wind",
+        "damage": 50,
+        "effect": null
+      },
+      "2": {
+        "cost": "CCCC",
+        "name": "Sea Guardian’s Storm",
+        "damage": 200,
+        "effect": "Discard all Energy from this Pokémon."
+      }
+    },
+    "points": 2,
+    "ex": true,
+    "mega": false,
+    "deckBuilderNr": 2384,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/079.webp"
+  },
+  {
+    "id": "c2-080",
+    "name": "Oranguru",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Colorless",
+    "stage": "Basic",
+    "health": 100,
+    "retreat": 2,
+    "weakness": "Fighting",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "CC",
+        "name": "Whap Down",
+        "damage": 50,
+        "effect": null
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2385,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/080.webp"
+  },
+  {
+    "id": "c2-081",
+    "name": "Shroodle",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Colorless",
+    "stage": "Basic",
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "C",
+        "name": "Spray Fluid",
+        "damage": 20,
+        "effect": null
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2386,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/081.webp"
+  },
+  {
+    "id": "c2-082",
+    "name": "Grafaiai",
+    "set_code": "c2",
+    "type": "Pokémon",
+    "subtype": "Colorless",
+    "stage": "Stage 1",
+    "evolves_from": "Shroodle",
+    "health": 90,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "attacks": {
+      "1": {
+        "cost": "CC",
+        "name": "Venomous Hit",
+        "damage": 50,
+        "effect": "Your opponent's Active Pokémon is now Poisoned."
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "ex": false,
+    "mega": false,
+    "deckBuilderNr": 2387,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/082.webp"
+  },
+  {
+    "id": "c2-083",
+    "name": "Silver Feather",
+    "set_code": "c2",
+    "type": "Trainer",
+    "subtype": "Item",
+    "card_text": "Attach 2 [ W ] Energy from your discard pile to your Active Lugia ex.",
+    "deckBuilderNr": 1000181,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/083.webp"
+  },
+  {
+    "id": "c2-084",
+    "name": "Giant Bomb",
+    "set_code": "c2",
+    "type": "Trainer",
+    "subtype": "Tool",
+    "card_text": "If this card is attached to a Pokémon, discard it at the end of your opponent's turn. If the Pokémon this card is attached to is in the Active Spot and takes 120 or more damage from an attack from your opponent's Pokémon, do 80 damage to the Attacking Pokémon.",
+    "deckBuilderNr": 1000182,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/084.webp"
+  },
+  {
+    "id": "c2-085",
+    "name": "Canari",
+    "set_code": "c2",
+    "type": "Trainer",
+    "subtype": "Supporter",
+    "card_text": "Put 2 random Basic [ L ] Pokémon from your deck into your hand.",
+    "deckBuilderNr": 1000183,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/085.webp"
+  },
+  {
+    "id": "c2-086",
+    "name": "Grimsley",
+    "set_code": "c2",
+    "type": "Trainer",
+    "subtype": "Supporter",
+    "card_text": "Flip a coin. If heads, during this turn, attacks used by your Liepard or Bisharp do +100 damage to your opponent's Active Pokémon.",
+    "deckBuilderNr": 1000184,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/086.webp"
+  },
+  {
+    "id": "c2-087",
+    "name": "Young Expeditioner",
+    "set_code": "c2",
+    "type": "Trainer",
+    "subtype": "Supporter",
+    "card_text": "During your opponent's next turn, all of your Basic Pokémon take −20 damage from attacks from your opponent's Pokémon.",
+    "deckBuilderNr": 1000185,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/087.webp"
+  },
+  {
+    "id": "c2-088",
+    "name": "Sunken Temple",
+    "set_code": "c2",
+    "type": "Trainer",
+    "subtype": "Stadium",
+    "card_text": "Prevent all damage done to Benched Pokémon (both yours and your opponent's) by the opponent's attacks and Abilities.",
+    "deckBuilderNr": 1000186,
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/088.webp"
+  },
+  {
     "id": "pa-001",
     "name": "Potion",
     "set_code": "pa",
@@ -112628,41 +115600,6 @@
     "mega": false,
     "deckBuilderNr": 2400,
     "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/sp1/016.webp"
-  },
-  {
-    "id": "sp1-017",
-    "name": "Fennekin",
-    "set_code": "sp1",
-    "type": "Pokémon",
-    "subtype": "Fire",
-    "stage": "Basic",
-    "health": 60,
-    "retreat": 1,
-    "weakness": "Water",
-    "ability": {
-      "exists": false,
-      "name": null,
-      "effect": null
-    },
-    "attacks": {
-      "1": {
-        "cost": "R",
-        "name": "Scratch",
-        "damage": 20,
-        "effect": null
-      },
-      "2": {
-        "cost": null,
-        "name": null,
-        "damage": null,
-        "effect": null
-      }
-    },
-    "points": 1,
-    "ex": false,
-    "mega": false,
-    "deckBuilderNr": 2306,
-    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/sp1/017.webp"
   },
   {
     "id": "sp1-019",

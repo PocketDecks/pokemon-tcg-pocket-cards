@@ -118,6 +118,12 @@
         "set_name": "Dual Fusion",
         "id": 171,
         "rarity": "☆☆"
+      },
+      {
+        "set_code": "c2",
+        "set_name": "Legend of the Silver Ocean",
+        "id": 127,
+        "rarity": "☆☆"
       }
     ],
     "ex": true,
@@ -3621,6 +3627,12 @@
         "set_name": "Dual Fusion",
         "id": 171,
         "rarity": "☆☆"
+      },
+      {
+        "set_code": "c2",
+        "set_name": "Legend of the Silver Ocean",
+        "id": 127,
+        "rarity": "☆☆"
       }
     ],
     "ex": true,
@@ -4214,6 +4226,12 @@
         "set_code": "c1",
         "set_name": "Dual Fusion",
         "id": 153,
+        "rarity": "☆☆"
+      },
+      {
+        "set_code": "c2",
+        "set_name": "Legend of the Silver Ocean",
+        "id": 127,
         "rarity": "☆☆"
       }
     ],
