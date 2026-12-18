@@ -96,23 +96,6 @@ The **[gameplay payload](../data/v5/cards.gameplay.min.json)** exists for battle
 | `mega`          | boolean         | True if the card is a Mega Evolution.                             |
 | `deckBuilderNr` | integer         | The internal integer used by the game client for deck rendering.  |
 
-## V4 Schema
-
-The **[V4](../data/v4/cards.min.json)** payload is at end of support: its final card intake was Promo-B and it will not receive later set updates. It uses a legacy flat structure without arrays or objects.
-
-| Field     | Type   | Description                                   |
-|:----------|:-------|:----------------------------------------------|
-| `id`      | string | Set prefix and padded card number.            |
-| `name`    | string | The printed name of the card.                 |
-| `rarity`  | string | The visual rarity indicator.                  |
-| `pack`    | string | The specific pack the card drops from.        |
-| `health`  | string | The maximum hit points. Empty string if none. |
-| `image`   | string | URL to the PNG version of the card image.     |
-| `fullart` | string | "Yes" or "No".                                |
-| `ex`      | string | "Yes" or "No".                                |
-| `artist`  | string | The credited illustrator.                     |
-| `type`    | string | Energy type or Trainer classification.        |
-
 ## Command line arguments
 
 The `add_expansion.py` script takes the following parameters:
@@ -122,7 +105,6 @@ The `add_expansion.py` script takes the following parameters:
 | `set_code`      | (Required unless `--all`) The set identifier or range string (e.g., `a1->b4`, `a1`, `pb`)                          |
 | `--all`         | (Optional) Scrapes every set listed on the Limitless index, oldest first. Cannot be combined with `--name`.        |
 | `--name`        | (Optional) Forces a specific expansion name instead of auto-detecting it from the webpage title.                   |
-| `--mode`        | (Optional) Sets the output format. Valid options are `v4` or `v5`. The default is `v5`.                            |
 | `--skip-images` | (Optional) Disables the downloading of WebP and PNG image assets.                                                  |
 
 ## Test suite
@@ -139,4 +121,4 @@ The tests cover:
 - **Cross-file consistency:** ensures every set in the JSON has a matching entry in the expansions file, and that pack names align exactly between the two files.
 - **Image availability:** Checks that every scraped card has both a WebP and PNG file present in the local [images/](../images) folder.
 - **Published artifacts:** validates `cards.json` and `expansions.json` against the committed JSON Schemas, checks every `.min.json` against its source, checks the generated `.d.ts` files for stale or optional fields, and checks that every `package.json` export resolves to a file on disk.
-- **Pipeline units:** exercises the scraper's HTML parsing, the art-style state machine (including shiny detection after the Immersive block), the v4 downgrade, the merge and sort logic in `database.py`, the deck-code encoder, and the image downloader's URL allow-list, all without network access.
+- **Pipeline units:** exercises the scraper's HTML parsing, the art-style state machine (including shiny detection after the Immersive block), the merge and sort logic in `database.py`, the deck-code encoder, and the image downloader's URL allow-list, all without network access.

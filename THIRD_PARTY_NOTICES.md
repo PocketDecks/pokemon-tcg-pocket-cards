@@ -12,7 +12,6 @@ which file you are looking at.
 | --- | --- |
 | Version 5 datasets, `data/v5/` | AGPL-3.0-or-later |
 | code additions written for version 5 or later | AGPL-3.0-or-later |
-| Legacy datasets `data/v1/` through `data/v4/` | MIT |
 | Original code by Chase Manning, written before v5 | MIT |
 
 `LICENSE` carries the AGPL text. `LICENSE-MIT` carries the MIT text. Source files

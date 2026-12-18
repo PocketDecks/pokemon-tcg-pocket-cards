@@ -28,9 +28,9 @@ import os
 import re
 from constants import (CARDS_JSON_PATH, EXPANSIONS_JSON_PATH, GITHUB_BASE_URL,
                        PNG_PACKS_DIR, PROMO_PREFIXES, PROMO_SET_RELEASES,
-                       V4_JSON_PATH, V5_CARDS_URL_BASE, V5_DIR, WEBP_PACKS_DIR)
+                       V5_CARDS_URL_BASE, V5_DIR, WEBP_PACKS_DIR)
 from utils import (set_code_to_prefix, slugify, _load_existing_json,
-                   minified_path, write_json_pair)
+                   write_json_pair)
 
 import projections
 
@@ -205,27 +205,6 @@ def write_set_file(new_cards):
     merged, added = _merge(_load_existing_json(set_json_path), new_cards)
     merged.sort(key=_card_number)
     write_json_pair(merged, set_json_path)
-    return added
-
-
-def append_to_v4(new_cards):
-    r"""append_to_v4(new_cards) -> int
-
-    Merge ``new_cards`` into the single legacy v4 file at ``V4_JSON_PATH``
-    and write the minified sibling. Existing cards keep their positions;
-    new ones are appended.
-
-    Args:
-        new_cards (list of dict): cards already in v4 format, as produced
-            by :func:`transformer.downgrade_to_v4`
-
-    Returns:
-        int: how many of ``new_cards`` were not already on disk
-    """
-    os.makedirs(os.path.dirname(V4_JSON_PATH), exist_ok=True)
-    existing = _load_existing_json(V4_JSON_PATH) or _load_existing_json(minified_path(V4_JSON_PATH))
-    merged, added = _merge(existing, new_cards)
-    write_json_pair(merged, V4_JSON_PATH)
     return added
 
 

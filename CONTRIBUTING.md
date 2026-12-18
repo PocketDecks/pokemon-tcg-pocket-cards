@@ -19,8 +19,7 @@ pip install -r requirements.txt
 python scripts/add_expansion.py <SET_CODE>
 ```
 
-Use `--mode v4` for the legacy v4 schema. Link sets with an arrow to scrape a
-range, for example `a1->b4`.
+Link sets with an arrow to scrape a range, for example `a1->b4`.
 
 A pull request that runs the script is preferred over hand-editing the JSON,
 because the script keeps the schema and the image assets consistent with the
@@ -29,8 +28,8 @@ data.
 ## Licensing
 
 Contributions to the version 5 datasets and to code written for version 5 or
-later fall under AGPL-3.0-or-later. The legacy v1 to v4 datasets stay under the
-original MIT licence. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for
+later fall under AGPL-3.0-or-later. Original code written before version 5 stays
+under the MIT licence. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for
 the full split.
 
 ## Pull requests
