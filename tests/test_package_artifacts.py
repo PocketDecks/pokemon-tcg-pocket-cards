@@ -33,8 +33,8 @@ def artifacts(staged, tmp_path_factory):
     return out, manifest, staged
 
 
-def test_enabled_shapes_file_ships_empty():
-    assert list(enabled_shapes()) == []
+def test_enabled_shapes_file_enables_core_only():
+    assert list(enabled_shapes()) == ["core"]
 
 
 def test_npm_pack_info_accepts_npm12_object_output():

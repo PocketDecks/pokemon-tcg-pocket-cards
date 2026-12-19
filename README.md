@@ -21,6 +21,14 @@ npm install pokemon-tcg-pocket-cards
 
 For measured payload sizes and a full field breakdown, see [docs/payloads.md](docs/payloads.md).
 
+The core payload is also published as its own package for installs that do not need the rest of the dataset:
+
+```bash
+npm install pokemon-tcg-pocket-cards-core
+```
+
+It exposes the core payload at `pokemon-tcg-pocket-cards-core`, its no-image variant at `pokemon-tcg-pocket-cards-core/no-image`, and the expansions index at `pokemon-tcg-pocket-cards-core/expansions`. The parent package keeps every existing export, payload and per-set shard.
+
 ## 📥 Which file do I need?
 
 Pick the payload that matches what you are building. Every payload ships as a

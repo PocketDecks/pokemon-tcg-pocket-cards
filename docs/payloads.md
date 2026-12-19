@@ -145,6 +145,10 @@ projection. They cannot retreat and have no attacks.
 **Types.** Each projection ships a JSON Schema (validated in the test suite)
 and a generated `.d.ts` behind a wrapper that also provides a default export.
 
+## Core-only package
+
+`pokemon-tcg-pocket-cards-core` publishes the core payload, its no-image sibling and the expansions index for consumers that want the core projection without the parent dataset. Its exports are `pokemon-tcg-pocket-cards-core`, `pokemon-tcg-pocket-cards-core/no-image` and `pokemon-tcg-pocket-cards-core/expansions`. Per-set shards and every other projection stay in the parent package.
+
 ## Entry points at a glance
 
 | Import | Files |
