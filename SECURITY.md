@@ -19,7 +19,7 @@ The parts where a real problem is possible:
 
 ## Reporting
 
-Report a security issue by email to **infoLeonid@protonmail.com**, or open a
+Report a security issue by email to **security@pocketdecks.top**, or open a
 GitHub issue if the matter is not sensitive.
 
 Please include what you found, how to reproduce it, and which commit or release

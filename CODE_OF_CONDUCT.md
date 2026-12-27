@@ -71,7 +71,7 @@ this Code of Conduct reinforces encouraged behaviors and norms that can help
 avoid conflicts and minimize harm.
 
 When an incident does occur, it is important to report it promptly. To report a
-possible violation, email **infoLeonid@protonmail.com**. Reports go to the
+possible violation, email **contact@pocketdecks.top**. Reports go to the
 project maintainer, Leonid Dalin, who handles them confidentially.
 
 Community Moderators take reports of violations seriously and will make every
