@@ -914,6 +914,12 @@
         "set_name": "Legend of the Silver Ocean",
         "id": 90,
         "rarity": "☆"
+      },
+      {
+        "set_code": "pc",
+        "set_name": "Promo-C",
+        "id": 20,
+        "rarity": "Promo"
       }
     ]
   },

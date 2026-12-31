@@ -3593,6 +3593,12 @@
         "set_name": "Promo-B",
         "id": 15,
         "rarity": "Promo"
+      },
+      {
+        "set_code": "pc",
+        "set_name": "Promo-C",
+        "id": 25,
+        "rarity": "Promo"
       }
     ],
     "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/b4b/088.webp",
@@ -3633,6 +3639,12 @@
         "set_name": "Deluxe Pack: Mega",
         "id": 296,
         "rarity": "◊◊"
+      },
+      {
+        "set_code": "pc",
+        "set_name": "Promo-C",
+        "id": 26,
+        "rarity": "Promo"
       }
     ],
     "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/b4b/089.webp",
@@ -11814,6 +11826,12 @@
         "set_name": "Promo-B",
         "id": 15,
         "rarity": "Promo"
+      },
+      {
+        "set_code": "pc",
+        "set_name": "Promo-C",
+        "id": 25,
+        "rarity": "Promo"
       }
     ],
     "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/b4b/295.webp",
@@ -11854,6 +11872,12 @@
         "set_name": "Deluxe Pack: Mega",
         "id": 89,
         "rarity": "◊◊"
+      },
+      {
+        "set_code": "pc",
+        "set_name": "Promo-C",
+        "id": 26,
+        "rarity": "Promo"
       }
     ],
     "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/b4b/296.webp",

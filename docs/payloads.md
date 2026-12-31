@@ -1,6 +1,6 @@
 # Choosing a data file
 
-The package ships the same 4,709-card dataset in several shapes. All cover the
+The package ships the same 4,723-card dataset in several shapes. All cover the
 same cards unless noted; the difference is which fields each record carries and
 how much bandwidth the download costs. Every file exists as a readable
 `.json` and a compact `.min.json`.
@@ -11,12 +11,12 @@ how much bandwidth the download costs. Every file exists as a readable
 | --- | --- | --- | --- |
 | A web app that shows cards and needs images | **core** | `pokemon-tcg-pocket-cards/v5/core` | ~1.18 MB |
 | The same, with images served from your own CDN | **core no-image** | `pokemon-tcg-pocket-cards/v5/core/no-image` | ~0.74 MB |
-| A battle simulator, damage calculator or deck tool | **gameplay** | `pokemon-tcg-pocket-cards/v5/gameplay` | ~1.98 MB |
+| A battle simulator, damage calculator or deck tool | **gameplay** | `pokemon-tcg-pocket-cards/v5/gameplay` | ~1.99 MB |
 | The same, with images served from your own CDN | **gameplay no-image** | `pokemon-tcg-pocket-cards/v5/gameplay/no-image` | ~1.54 MB |
-| A collection tracker, set browser or wiki | **collection** | `pokemon-tcg-pocket-cards/v5/collection` | ~3.72 MB |
-| The same, with images served from your own CDN | **collection no-image** | `pokemon-tcg-pocket-cards/v5/collection/no-image` | ~2.51 MB |
-| The full dataset, images served from your own CDN | **full no-image** | `pokemon-tcg-pocket-cards/v5/no-image` | ~4.69 MB |
-| Anything that must not break while you catch up | **full** | `pokemon-tcg-pocket-cards` | ~5.90 MB |
+| A collection tracker, set browser or wiki | **collection** | `pokemon-tcg-pocket-cards/v5/collection` | ~3.73 MB |
+| The same, with images served from your own CDN | **collection no-image** | `pokemon-tcg-pocket-cards/v5/collection/no-image` | ~2.52 MB |
+| The full dataset, images served from your own CDN | **full no-image** | `pokemon-tcg-pocket-cards/v5/no-image` | ~4.70 MB |
+| Anything that must not break while you catch up | **full** | `pokemon-tcg-pocket-cards` | ~5.91 MB |
 
 Raw JSON (no npm) works too: swap the import for the matching file under
 `data/v5/` on GitHub or a CDN, for example
@@ -34,7 +34,7 @@ and combat (`health`, `retreat`, `weakness`, `ability`, `attacks`,
 why this file is larger than core despite omitting `rarity`, `pack` and
 images. Rarity still filters the card range (see below). Schema:
 [cards.gameplay.schema.json](../data/v5/cards.gameplay.schema.json) ·
-[types](../data/v5/cards.gameplay.d.ts). Minified about 1.98 MB with
+[types](../data/v5/cards.gameplay.d.ts). Minified about 1.99 MB with
 `image`; the no-image sister below is about 1.54 MB.
 
 ### gameplay no-image: gameplay minus `image` (19 fields)
@@ -63,14 +63,14 @@ download that still describes every card. Schema:
 
 ### collection: the tracker's view (all prints, collection fields)
 
-One record per **printed card** (all 4,709, including star rares and Crown
+One record per **printed card** (all 4,723, including star rares and Crown
 Rare, which the other projections exclude): `id`, `name`, `set_code`,
 `set_name`, `pack`, `release_date`, `rarity`, `pack_points`, `art_style`,
 `artist`, `flavour_text`, `alternate_versions`, `image`, `image_png`, the
 collectable traits `ex`, `mega`, `shiny`, `special_tags`, plus the trading
 fields `tradable`, `sharable` and `trade_cost`. It carries no gameplay data:
 pair it with gameplay or core when a tool needs both. Minified about
-3.72 MB. Schema:
+3.73 MB. Schema:
 [cards.collection.schema.json](../data/v5/cards.collection.schema.json) ·
 [types](../data/v5/cards.collection.d.ts)
 
@@ -110,12 +110,12 @@ AGPL-3.0-or-later like the rest of version 5. Schema:
 
 **Card range.** core, core no-image and gameplay keep every gameplay rarity
 (`◊`, `◊◊`, `◊◊◊`, `◊◊◊◊`, `Promo`) plus any card whose `deckBuilderNr` has no
-print at those rarities (3,490 of 4,709 cards). Star rares and the Crown Rare
+print at those rarities (3,504 of 4,723 cards). Star rares and the Crown Rare
 are otherwise excluded because they share their `deckBuilderNr` with a kept
 card and are cosmetic variants of it. The special packs are the exception that
 matters: First Partners prints 27 of its cards at `☆` and three anomaly prints
 at `???`; 22 of the star prints and all three anomaly prints exist at no other
-rarity, so those 25 are kept. The full payload keeps all 4,709.
+rarity, so those 25 are kept. The full payload keeps all 4,723.
 
 This filter has one consequence worth stating plainly: the projections are
 mostly but not entirely card-complete. 1,219 prints are absent: 592 `☆`, 543
@@ -188,8 +188,8 @@ each in pretty and minified form:
 | collection no-image | `<set>.collection.no-image.json` · `<set>.collection.no-image.min.json` |
 
 A shard holds exactly the records its root payload assigns to that set, so the
-per-variant shard counts sum to the root total (3,490 across the core and
-gameplay families, 4,709 for collection) and a shard record is byte-identical
+per-variant shard counts sum to the root total (3,504 across the core and
+gameplay families, 4,723 for collection) and a shard record is byte-identical
 to the matching record in the root payload.
 
 Every entry in the [expansions index](../data/v5/expansions.json) links its

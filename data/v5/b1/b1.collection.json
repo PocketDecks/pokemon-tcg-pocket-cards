@@ -2140,6 +2140,12 @@
         "set_name": "Promo-B",
         "id": 15,
         "rarity": "Promo"
+      },
+      {
+        "set_code": "pc",
+        "set_name": "Promo-C",
+        "id": 25,
+        "rarity": "Promo"
       }
     ],
     "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/b1/082.webp",
@@ -2180,6 +2186,12 @@
         "set_name": "Deluxe Pack: Mega",
         "id": 296,
         "rarity": "◊◊"
+      },
+      {
+        "set_code": "pc",
+        "set_name": "Promo-C",
+        "id": 26,
+        "rarity": "Promo"
       }
     ],
     "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/b1/083.webp",
@@ -2208,6 +2220,12 @@
         "set_name": "Everyday Wonders",
         "id": 96,
         "rarity": "☆"
+      },
+      {
+        "set_code": "pc",
+        "set_name": "Promo-C",
+        "id": 27,
+        "rarity": "Promo"
       }
     ],
     "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/b1/084.webp",

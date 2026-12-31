@@ -114,6 +114,12 @@
         "set_name": "Legend of the Silver Ocean",
         "id": 118,
         "rarity": "☆"
+      },
+      {
+        "set_code": "pc",
+        "set_name": "Promo-C",
+        "id": 14,
+        "rarity": "Promo"
       }
     ],
     "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/005.webp",
@@ -282,6 +288,12 @@
         "set_name": "Legend of the Silver Ocean",
         "id": 90,
         "rarity": "☆"
+      },
+      {
+        "set_code": "pc",
+        "set_name": "Promo-C",
+        "id": 20,
+        "rarity": "Promo"
       },
       {
         "set_code": "sp1",
@@ -975,7 +987,14 @@
     "pack_points": 35,
     "artist": "Natsumi Yoshida",
     "flavour_text": "The shell seems to be filled with joy. It is said that it will share good luck when treated kindly.",
-    "alternate_versions": [],
+    "alternate_versions": [
+      {
+        "set_code": "pc",
+        "set_name": "Promo-C",
+        "id": 24,
+        "rarity": "Promo"
+      }
+    ],
     "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/039.webp",
     "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/cards/c2/039.png",
     "ex": false,
@@ -2171,6 +2190,12 @@
         "rarity": "◊"
       },
       {
+        "set_code": "pc",
+        "set_name": "Promo-C",
+        "id": 20,
+        "rarity": "Promo"
+      },
+      {
         "set_code": "sp1",
         "set_name": "First Partners",
         "id": 17,
@@ -3096,6 +3121,12 @@
         "set_name": "Legend of the Silver Ocean",
         "id": 5,
         "rarity": "◊◊◊"
+      },
+      {
+        "set_code": "pc",
+        "set_name": "Promo-C",
+        "id": 14,
+        "rarity": "Promo"
       }
     ],
     "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/118.webp",
