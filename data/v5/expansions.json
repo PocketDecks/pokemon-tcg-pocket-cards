@@ -909,7 +909,7 @@
     "id": "pc",
     "name": "Promo-C",
     "release_date": "2026-11-01",
-    "total_cards": 13,
+    "total_cards": 27,
     "cards_url": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/data/v5/pc/pc.json",
     "cards_url_min": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/data/v5/pc/pc.min.json",
     "cards_core_url": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/data/v5/pc/pc.core.json",

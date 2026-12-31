@@ -61943,6 +61943,12 @@
         "set_name": "Promo-B",
         "id": 15,
         "rarity": "Promo"
+      },
+      {
+        "set_code": "pc",
+        "set_name": "Promo-C",
+        "id": 25,
+        "rarity": "Promo"
       }
     ],
     "ex": false,
@@ -61981,6 +61987,12 @@
         "set_name": "Deluxe Pack: Mega",
         "id": 296,
         "rarity": "◊◊"
+      },
+      {
+        "set_code": "pc",
+        "set_name": "Promo-C",
+        "id": 26,
+        "rarity": "Promo"
       }
     ],
     "ex": false,
@@ -62007,6 +62019,12 @@
         "set_name": "Everyday Wonders",
         "id": 96,
         "rarity": "☆"
+      },
+      {
+        "set_code": "pc",
+        "set_name": "Promo-C",
+        "id": 27,
+        "rarity": "Promo"
       }
     ],
     "ex": false,
@@ -98825,6 +98843,12 @@
         "set_name": "Promo-B",
         "id": 15,
         "rarity": "Promo"
+      },
+      {
+        "set_code": "pc",
+        "set_name": "Promo-C",
+        "id": 25,
+        "rarity": "Promo"
       }
     ],
     "ex": false,
@@ -98864,6 +98888,12 @@
         "set_name": "Deluxe Pack: Mega",
         "id": 296,
         "rarity": "◊◊"
+      },
+      {
+        "set_code": "pc",
+        "set_name": "Promo-C",
+        "id": 26,
+        "rarity": "Promo"
       }
     ],
     "ex": false,
@@ -98891,6 +98921,12 @@
         "set_name": "Mega Rising",
         "id": 84,
         "rarity": "◊◊◊"
+      },
+      {
+        "set_code": "pc",
+        "set_name": "Promo-C",
+        "id": 27,
+        "rarity": "Promo"
       }
     ],
     "ex": false,
@@ -112148,6 +112184,12 @@
         "set_name": "Promo-B",
         "id": 15,
         "rarity": "Promo"
+      },
+      {
+        "set_code": "pc",
+        "set_name": "Promo-C",
+        "id": 25,
+        "rarity": "Promo"
       }
     ],
     "ex": false,
@@ -112186,6 +112228,12 @@
         "set_name": "Deluxe Pack: Mega",
         "id": 296,
         "rarity": "◊◊"
+      },
+      {
+        "set_code": "pc",
+        "set_name": "Promo-C",
+        "id": 26,
+        "rarity": "Promo"
       }
     ],
     "ex": false,
@@ -119955,6 +120003,12 @@
         "set_name": "Promo-B",
         "id": 15,
         "rarity": "Promo"
+      },
+      {
+        "set_code": "pc",
+        "set_name": "Promo-C",
+        "id": 25,
+        "rarity": "Promo"
       }
     ],
     "ex": false,
@@ -119993,6 +120047,12 @@
         "set_name": "Deluxe Pack: Mega",
         "id": 89,
         "rarity": "◊◊"
+      },
+      {
+        "set_code": "pc",
+        "set_name": "Promo-C",
+        "id": 26,
+        "rarity": "Promo"
       }
     ],
     "ex": false,
@@ -131136,6 +131196,12 @@
         "set_name": "Legend of the Silver Ocean",
         "id": 118,
         "rarity": "☆"
+      },
+      {
+        "set_code": "pc",
+        "set_name": "Promo-C",
+        "id": 14,
+        "rarity": "Promo"
       }
     ],
     "ex": false,
@@ -131290,6 +131356,12 @@
         "set_name": "Legend of the Silver Ocean",
         "id": 90,
         "rarity": "☆"
+      },
+      {
+        "set_code": "pc",
+        "set_name": "Promo-C",
+        "id": 20,
+        "rarity": "Promo"
       },
       {
         "set_code": "sp1",
@@ -131929,7 +132001,14 @@
     "pack_points": 35,
     "artist": "Natsumi Yoshida",
     "flavour_text": "The shell seems to be filled with joy. It is said that it will share good luck when treated kindly.",
-    "alternate_versions": [],
+    "alternate_versions": [
+      {
+        "set_code": "pc",
+        "set_name": "Promo-C",
+        "id": 24,
+        "rarity": "Promo"
+      }
+    ],
     "ex": false,
     "mega": false,
     "shiny": false,
@@ -133023,6 +133102,12 @@
         "rarity": "◊"
       },
       {
+        "set_code": "pc",
+        "set_name": "Promo-C",
+        "id": 20,
+        "rarity": "Promo"
+      },
+      {
         "set_code": "sp1",
         "set_name": "First Partners",
         "id": 17,
@@ -133892,6 +133977,12 @@
         "set_name": "Legend of the Silver Ocean",
         "id": 5,
         "rarity": "◊◊◊"
+      },
+      {
+        "set_code": "pc",
+        "set_name": "Promo-C",
+        "id": 14,
+        "rarity": "Promo"
       }
     ],
     "ex": false,
@@ -138044,6 +138135,12 @@
         "set_name": "Deluxe Pack: Mega",
         "id": 295,
         "rarity": "◊"
+      },
+      {
+        "set_code": "pc",
+        "set_name": "Promo-C",
+        "id": 25,
+        "rarity": "Promo"
       }
     ],
     "ex": false,
@@ -140792,6 +140889,350 @@
     "trade_cost": null
   },
   {
+    "id": "pc-014",
+    "name": "Venomoth",
+    "set_code": "pc",
+    "set_name": "Promo-C",
+    "pack": "Promo-C",
+    "rarity": "Promo",
+    "artist": "osare",
+    "flavour_text": "The wings are covered with dustlike scales. Every time it flaps its wings, it looses highly toxic dust.",
+    "alternate_versions": [
+      {
+        "set_code": "c2",
+        "set_name": "Legend of the Silver Ocean",
+        "id": 5,
+        "rarity": "◊◊◊"
+      },
+      {
+        "set_code": "c2",
+        "set_name": "Legend of the Silver Ocean",
+        "id": 118,
+        "rarity": "☆"
+      }
+    ],
+    "ex": false,
+    "mega": false,
+    "shiny": false,
+    "tradable": false,
+    "sharable": false,
+    "trade_cost": null
+  },
+  {
+    "id": "pc-015",
+    "name": "Bellsprout",
+    "set_code": "pc",
+    "set_name": "Promo-C",
+    "pack": "Promo-C",
+    "rarity": "Promo",
+    "artist": "Sekio",
+    "flavour_text": "No matter what Bellsprout is doing, if it detects movement nearby, it will immediately react by reaching out with its thin vines.",
+    "alternate_versions": [],
+    "ex": false,
+    "mega": false,
+    "shiny": false,
+    "tradable": false,
+    "sharable": false,
+    "trade_cost": null
+  },
+  {
+    "id": "pc-016",
+    "name": "Weepinbell",
+    "set_code": "pc",
+    "set_name": "Promo-C",
+    "pack": "Promo-C",
+    "rarity": "Promo",
+    "artist": "Shibuzoh.",
+    "flavour_text": "Even though it is filled with acid, it does not melt because it also oozes a protective fluid.",
+    "alternate_versions": [],
+    "ex": false,
+    "mega": false,
+    "shiny": false,
+    "tradable": false,
+    "sharable": false,
+    "trade_cost": null
+  },
+  {
+    "id": "pc-017",
+    "name": "Mega Victreebel ex",
+    "set_code": "pc",
+    "set_name": "Promo-C",
+    "pack": "Promo-C",
+    "rarity": "Promo",
+    "artist": "PLANETA Mamiya",
+    "alternate_versions": [],
+    "ex": true,
+    "mega": true,
+    "shiny": false,
+    "tradable": false,
+    "sharable": false,
+    "trade_cost": null
+  },
+  {
+    "id": "pc-018",
+    "name": "Heracross",
+    "set_code": "pc",
+    "set_name": "Promo-C",
+    "pack": "Promo-C",
+    "rarity": "Promo",
+    "artist": "osare",
+    "flavour_text": "It loves sweet nectar. To keep all the nectar to itself, it hurls rivals away with its prized horn.",
+    "alternate_versions": [],
+    "ex": false,
+    "mega": false,
+    "shiny": false,
+    "tradable": false,
+    "sharable": false,
+    "trade_cost": null
+  },
+  {
+    "id": "pc-019",
+    "name": "Volcarona",
+    "set_code": "pc",
+    "set_name": "Promo-C",
+    "pack": "Promo-C",
+    "rarity": "Promo",
+    "artist": "Yuya Oka",
+    "flavour_text": "Its burning body causes it to be unpopular in hot parts of the world, but in cold ones, Volcarona is revered as an embodiment of the sun.",
+    "alternate_versions": [],
+    "ex": false,
+    "mega": false,
+    "shiny": false,
+    "tradable": false,
+    "sharable": false,
+    "trade_cost": null
+  },
+  {
+    "id": "pc-020",
+    "name": "Fennekin",
+    "set_code": "pc",
+    "set_name": "Promo-C",
+    "pack": "Promo-C",
+    "rarity": "Promo",
+    "artist": "osare",
+    "flavour_text": "Eating a twig fills it with energy, and its roomy ears give vent to air hotter than 390 degrees Fahrenheit.",
+    "alternate_versions": [
+      {
+        "set_code": "c2",
+        "set_name": "Legend of the Silver Ocean",
+        "id": 12,
+        "rarity": "◊"
+      },
+      {
+        "set_code": "c2",
+        "set_name": "Legend of the Silver Ocean",
+        "id": 90,
+        "rarity": "☆"
+      },
+      {
+        "set_code": "sp1",
+        "set_name": "First Partners",
+        "id": 17,
+        "rarity": "☆"
+      }
+    ],
+    "ex": false,
+    "mega": false,
+    "shiny": false,
+    "tradable": false,
+    "sharable": false,
+    "trade_cost": null
+  },
+  {
+    "id": "pc-021",
+    "name": "Bouffalant",
+    "set_code": "pc",
+    "set_name": "Promo-C",
+    "pack": "Promo-C",
+    "rarity": "Promo",
+    "artist": "Naoki Saito",
+    "flavour_text": "These Pokémon can crush a car with no more than a headbutt. Bouffalant with more hair on their heads hold higher positions within the herd.",
+    "alternate_versions": [],
+    "ex": false,
+    "mega": false,
+    "shiny": false,
+    "tradable": false,
+    "sharable": false,
+    "trade_cost": null
+  },
+  {
+    "id": "pc-022",
+    "name": "Lechonk",
+    "set_code": "pc",
+    "set_name": "Promo-C",
+    "pack": "Promo-C",
+    "rarity": "Promo",
+    "artist": "osare",
+    "flavour_text": "It searches for food all day. It possesses a keen sense of smell but doesn’t use it for anything other than foraging.",
+    "alternate_versions": [],
+    "ex": false,
+    "mega": false,
+    "shiny": false,
+    "tradable": false,
+    "sharable": false,
+    "trade_cost": null
+  },
+  {
+    "id": "pc-023",
+    "name": "Alder",
+    "set_code": "pc",
+    "set_name": "Promo-C",
+    "pack": "Promo-C",
+    "rarity": "Promo",
+    "artist": "Sanosuke Sakuma",
+    "alternate_versions": [],
+    "ex": false,
+    "mega": false,
+    "shiny": false,
+    "tradable": false,
+    "sharable": false,
+    "trade_cost": null
+  },
+  {
+    "id": "pc-024",
+    "name": "Togepi",
+    "set_code": "pc",
+    "set_name": "Promo-C",
+    "pack": "Promo-C",
+    "rarity": "Promo",
+    "artist": "Makura Tami",
+    "flavour_text": "The shell seems to be filled with joy. It is said that it will share good luck when treated kindly.",
+    "alternate_versions": [
+      {
+        "set_code": "c2",
+        "set_name": "Legend of the Silver Ocean",
+        "id": 39,
+        "rarity": "◊"
+      }
+    ],
+    "ex": false,
+    "mega": false,
+    "shiny": false,
+    "tradable": false,
+    "sharable": false,
+    "trade_cost": null
+  },
+  {
+    "id": "pc-025",
+    "name": "Mareep",
+    "set_code": "pc",
+    "set_name": "Promo-C",
+    "pack": "Promo-C",
+    "rarity": "Promo",
+    "artist": "SIE NANAHARA",
+    "flavour_text": "Its fleece grows continually. In the summer, the fleece is fully shed, but it grows back in a week.",
+    "alternate_versions": [
+      {
+        "set_code": "b1",
+        "set_name": "Mega Rising",
+        "id": 82,
+        "rarity": "◊"
+      },
+      {
+        "set_code": "b3b",
+        "set_name": "Everyday Wonders",
+        "id": 94,
+        "rarity": "☆"
+      },
+      {
+        "set_code": "b4b",
+        "set_name": "Deluxe Pack: Mega",
+        "id": 88,
+        "rarity": "◊"
+      },
+      {
+        "set_code": "b4b",
+        "set_name": "Deluxe Pack: Mega",
+        "id": 295,
+        "rarity": "◊"
+      },
+      {
+        "set_code": "pb",
+        "set_name": "Promo-B",
+        "id": 15,
+        "rarity": "Promo"
+      }
+    ],
+    "ex": false,
+    "mega": false,
+    "shiny": false,
+    "tradable": false,
+    "sharable": false,
+    "trade_cost": null
+  },
+  {
+    "id": "pc-026",
+    "name": "Flaaffy",
+    "set_code": "pc",
+    "set_name": "Promo-C",
+    "pack": "Promo-C",
+    "rarity": "Promo",
+    "artist": "SIE NANAHARA",
+    "flavour_text": "Because of its rubbery, electricity-resistant skin, it can store lots of electricity in its fur.",
+    "alternate_versions": [
+      {
+        "set_code": "b1",
+        "set_name": "Mega Rising",
+        "id": 83,
+        "rarity": "◊◊"
+      },
+      {
+        "set_code": "b3b",
+        "set_name": "Everyday Wonders",
+        "id": 95,
+        "rarity": "☆"
+      },
+      {
+        "set_code": "b4b",
+        "set_name": "Deluxe Pack: Mega",
+        "id": 89,
+        "rarity": "◊◊"
+      },
+      {
+        "set_code": "b4b",
+        "set_name": "Deluxe Pack: Mega",
+        "id": 296,
+        "rarity": "◊◊"
+      }
+    ],
+    "ex": false,
+    "mega": false,
+    "shiny": false,
+    "tradable": false,
+    "sharable": false,
+    "trade_cost": null
+  },
+  {
+    "id": "pc-027",
+    "name": "Ampharos",
+    "set_code": "pc",
+    "set_name": "Promo-C",
+    "pack": "Promo-C",
+    "rarity": "Promo",
+    "artist": "SIE NANAHARA",
+    "flavour_text": "When it gets dark, the light from its bright, shiny tail can be seen from far away on the ocean’s surface.",
+    "alternate_versions": [
+      {
+        "set_code": "b1",
+        "set_name": "Mega Rising",
+        "id": 84,
+        "rarity": "◊◊◊"
+      },
+      {
+        "set_code": "b3b",
+        "set_name": "Everyday Wonders",
+        "id": 96,
+        "rarity": "☆"
+      }
+    ],
+    "ex": false,
+    "mega": false,
+    "shiny": false,
+    "tradable": false,
+    "sharable": false,
+    "trade_cost": null
+  },
+  {
     "id": "sp1-001",
     "name": "Bulbasaur",
     "set_code": "sp1",
@@ -141139,6 +141580,12 @@
         "set_name": "Legend of the Silver Ocean",
         "id": 90,
         "rarity": "☆"
+      },
+      {
+        "set_code": "pc",
+        "set_name": "Promo-C",
+        "id": 20,
+        "rarity": "Promo"
       }
     ],
     "ex": false,

@@ -267,6 +267,12 @@
         "set_name": "Legend of the Silver Ocean",
         "id": 118,
         "rarity": "☆"
+      },
+      {
+        "set_code": "pc",
+        "set_name": "Promo-C",
+        "id": 14,
+        "rarity": "Promo"
       }
     ]
   },
@@ -638,6 +644,12 @@
         "set_name": "Legend of the Silver Ocean",
         "id": 90,
         "rarity": "☆"
+      },
+      {
+        "set_code": "pc",
+        "set_name": "Promo-C",
+        "id": 20,
+        "rarity": "Promo"
       },
       {
         "set_code": "sp1",
@@ -2118,7 +2130,14 @@
     "deckBuilderNr": 2296,
     "artist": "Natsumi Yoshida",
     "flavour_text": "The shell seems to be filled with joy. It is said that it will share good luck when treated kindly.",
-    "alternate_versions": []
+    "alternate_versions": [
+      {
+        "set_code": "pc",
+        "set_name": "Promo-C",
+        "id": 24,
+        "rarity": "Promo"
+      }
+    ]
   },
   {
     "id": "c2-040",
@@ -4799,6 +4818,12 @@
         "rarity": "◊"
       },
       {
+        "set_code": "pc",
+        "set_name": "Promo-C",
+        "id": 20,
+        "rarity": "Promo"
+      },
+      {
         "set_code": "sp1",
         "set_name": "First Partners",
         "id": 17,
@@ -6525,6 +6550,12 @@
         "set_name": "Legend of the Silver Ocean",
         "id": 5,
         "rarity": "◊◊◊"
+      },
+      {
+        "set_code": "pc",
+        "set_name": "Promo-C",
+        "id": 14,
+        "rarity": "Promo"
       }
     ]
   },

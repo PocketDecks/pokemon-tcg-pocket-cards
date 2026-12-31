@@ -6180,6 +6180,12 @@
         "set_name": "Promo-B",
         "id": 15,
         "rarity": "Promo"
+      },
+      {
+        "set_code": "pc",
+        "set_name": "Promo-C",
+        "id": 25,
+        "rarity": "Promo"
       }
     ]
   },
@@ -6249,6 +6255,12 @@
         "set_name": "Deluxe Pack: Mega",
         "id": 296,
         "rarity": "◊◊"
+      },
+      {
+        "set_code": "pc",
+        "set_name": "Promo-C",
+        "id": 26,
+        "rarity": "Promo"
       }
     ]
   },
@@ -20479,6 +20491,12 @@
         "set_name": "Promo-B",
         "id": 15,
         "rarity": "Promo"
+      },
+      {
+        "set_code": "pc",
+        "set_name": "Promo-C",
+        "id": 25,
+        "rarity": "Promo"
       }
     ]
   },
@@ -20548,6 +20566,12 @@
         "set_name": "Deluxe Pack: Mega",
         "id": 89,
         "rarity": "◊◊"
+      },
+      {
+        "set_code": "pc",
+        "set_name": "Promo-C",
+        "id": 26,
+        "rarity": "Promo"
       }
     ]
   },

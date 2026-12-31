@@ -444,6 +444,12 @@
         "set_name": "Deluxe Pack: Mega",
         "id": 295,
         "rarity": "◊"
+      },
+      {
+        "set_code": "pc",
+        "set_name": "Promo-C",
+        "id": 25,
+        "rarity": "Promo"
       }
     ],
     "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/pb/015.webp",

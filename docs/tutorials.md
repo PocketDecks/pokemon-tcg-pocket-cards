@@ -32,7 +32,7 @@ For a lighter download, import the core payload instead. It keeps the gameplay-e
 import core from "pokemon-tcg-pocket-cards/v5/core" with { type: "json" };
 ```
 
-If you run a battle simulator, import the gameplay payload for attacks, abilities, and combat stats including the card image (about 1.98 MB):
+If you run a battle simulator, import the gameplay payload for attacks, abilities, and combat stats including the card image (about 1.99 MB):
 
 ```javascript
 import gameplay from "pokemon-tcg-pocket-cards/v5/gameplay" with { type: "json" };
@@ -44,7 +44,7 @@ If you serve card data over a narrow connection, import the gameplay payload wit
 import gameplayNoImage from "pokemon-tcg-pocket-cards/v5/gameplay/no-image" with { type: "json" };
 ```
 
-If you build a collection tracker or set browser, import the [collection payload](../data/v5/cards.collection.min.json) for one record per printed card with trading fields (about 3.72 MB):
+If you build a collection tracker or set browser, import the [collection payload](../data/v5/cards.collection.min.json) for one record per printed card with trading fields (about 3.73 MB):
 
 ```javascript
 import collection from "pokemon-tcg-pocket-cards/v5/collection" with { type: "json" };

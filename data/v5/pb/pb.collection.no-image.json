@@ -416,6 +416,12 @@
         "set_name": "Deluxe Pack: Mega",
         "id": 295,
         "rarity": "◊"
+      },
+      {
+        "set_code": "pc",
+        "set_name": "Promo-C",
+        "id": 25,
+        "rarity": "Promo"
       }
     ],
     "ex": false,

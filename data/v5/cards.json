@@ -129238,6 +129238,12 @@
         "set_name": "Promo-B",
         "id": 15,
         "rarity": "Promo"
+      },
+      {
+        "set_code": "pc",
+        "set_name": "Promo-C",
+        "id": 25,
+        "rarity": "Promo"
       }
     ]
   },
@@ -129309,6 +129315,12 @@
         "set_name": "Deluxe Pack: Mega",
         "id": 296,
         "rarity": "◊◊"
+      },
+      {
+        "set_code": "pc",
+        "set_name": "Promo-C",
+        "id": 26,
+        "rarity": "Promo"
       }
     ]
   },
@@ -129368,6 +129380,12 @@
         "set_name": "Everyday Wonders",
         "id": 96,
         "rarity": "☆"
+      },
+      {
+        "set_code": "pc",
+        "set_name": "Promo-C",
+        "id": 27,
+        "rarity": "Promo"
       }
     ]
   },
@@ -207898,6 +207916,12 @@
         "set_name": "Promo-B",
         "id": 15,
         "rarity": "Promo"
+      },
+      {
+        "set_code": "pc",
+        "set_name": "Promo-C",
+        "id": 25,
+        "rarity": "Promo"
       }
     ]
   },
@@ -207969,6 +207993,12 @@
         "set_name": "Deluxe Pack: Mega",
         "id": 296,
         "rarity": "◊◊"
+      },
+      {
+        "set_code": "pc",
+        "set_name": "Promo-C",
+        "id": 26,
+        "rarity": "Promo"
       }
     ]
   },
@@ -208028,6 +208058,12 @@
         "set_name": "Mega Rising",
         "id": 84,
         "rarity": "◊◊◊"
+      },
+      {
+        "set_code": "pc",
+        "set_name": "Promo-C",
+        "id": 27,
+        "rarity": "Promo"
       }
     ]
   },
@@ -235834,6 +235870,12 @@
         "set_name": "Promo-B",
         "id": 15,
         "rarity": "Promo"
+      },
+      {
+        "set_code": "pc",
+        "set_name": "Promo-C",
+        "id": 25,
+        "rarity": "Promo"
       }
     ]
   },
@@ -235905,6 +235947,12 @@
         "set_name": "Deluxe Pack: Mega",
         "id": 296,
         "rarity": "◊◊"
+      },
+      {
+        "set_code": "pc",
+        "set_name": "Promo-C",
+        "id": 26,
+        "rarity": "Promo"
       }
     ]
   },
@@ -250547,6 +250595,12 @@
         "set_name": "Promo-B",
         "id": 15,
         "rarity": "Promo"
+      },
+      {
+        "set_code": "pc",
+        "set_name": "Promo-C",
+        "id": 25,
+        "rarity": "Promo"
       }
     ]
   },
@@ -250618,6 +250672,12 @@
         "set_name": "Deluxe Pack: Mega",
         "id": 89,
         "rarity": "◊◊"
+      },
+      {
+        "set_code": "pc",
+        "set_name": "Promo-C",
+        "id": 26,
+        "rarity": "Promo"
       }
     ]
   },
@@ -273492,6 +273552,12 @@
         "set_name": "Legend of the Silver Ocean",
         "id": 118,
         "rarity": "☆"
+      },
+      {
+        "set_code": "pc",
+        "set_name": "Promo-C",
+        "id": 14,
+        "rarity": "Promo"
       }
     ]
   },
@@ -273877,6 +273943,12 @@
         "set_name": "Legend of the Silver Ocean",
         "id": 90,
         "rarity": "☆"
+      },
+      {
+        "set_code": "pc",
+        "set_name": "Promo-C",
+        "id": 20,
+        "rarity": "Promo"
       },
       {
         "set_code": "sp1",
@@ -275411,7 +275483,14 @@
     "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/c2/039.webp",
     "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/cards/c2/039.png",
     "flavour_text": "The shell seems to be filled with joy. It is said that it will share good luck when treated kindly.",
-    "alternate_versions": []
+    "alternate_versions": [
+      {
+        "set_code": "pc",
+        "set_name": "Promo-C",
+        "id": 24,
+        "rarity": "Promo"
+      }
+    ]
   },
   {
     "id": "c2-040",
@@ -278194,6 +278273,12 @@
         "rarity": "◊"
       },
       {
+        "set_code": "pc",
+        "set_name": "Promo-C",
+        "id": 20,
+        "rarity": "Promo"
+      },
+      {
         "set_code": "sp1",
         "set_name": "First Partners",
         "id": 17,
@@ -279976,6 +280061,12 @@
         "set_name": "Legend of the Silver Ocean",
         "id": 5,
         "rarity": "◊◊◊"
+      },
+      {
+        "set_code": "pc",
+        "set_name": "Promo-C",
+        "id": 14,
+        "rarity": "Promo"
       }
     ]
   },
@@ -289218,6 +289309,12 @@
         "set_name": "Deluxe Pack: Mega",
         "id": 295,
         "rarity": "◊"
+      },
+      {
+        "set_code": "pc",
+        "set_name": "Promo-C",
+        "id": 25,
+        "rarity": "Promo"
       }
     ]
   },
@@ -295510,6 +295607,842 @@
     ]
   },
   {
+    "id": "pc-014",
+    "name": "Venomoth",
+    "set_code": "pc",
+    "set_name": "Promo-C",
+    "pack": "Promo-C",
+    "release_date": null,
+    "type": "Pokémon",
+    "subtype": "Grass",
+    "stage": "Stage 1",
+    "evolves_from": "Venonat",
+    "rarity": "Promo",
+    "pack_points": null,
+    "ex": false,
+    "mega": false,
+    "shiny": false,
+    "special_tags": null,
+    "art_style": null,
+    "health": 80,
+    "retreat": 1,
+    "weakness": "Fire",
+    "ability": {
+      "exists": true,
+      "name": "Stinging Scales",
+      "effect": "Once during your turn, you may use this Ability. Do 10 damage to each of your opponent's Pokémon that has damage on it."
+    },
+    "card_text": null,
+    "attacks": {
+      "1": {
+        "cost": "CC",
+        "name": "Flap",
+        "damage": 50,
+        "effect": null
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "tradable": false,
+    "sharable": false,
+    "trade_cost": null,
+    "deckBuilderNr": 2300,
+    "artist": "osare",
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/pc/014.webp",
+    "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/cards/pc/014.png",
+    "flavour_text": "The wings are covered with dustlike scales. Every time it flaps its wings, it looses highly toxic dust.",
+    "alternate_versions": [
+      {
+        "set_code": "c2",
+        "set_name": "Legend of the Silver Ocean",
+        "id": 5,
+        "rarity": "◊◊◊"
+      },
+      {
+        "set_code": "c2",
+        "set_name": "Legend of the Silver Ocean",
+        "id": 118,
+        "rarity": "☆"
+      }
+    ]
+  },
+  {
+    "id": "pc-015",
+    "name": "Bellsprout",
+    "set_code": "pc",
+    "set_name": "Promo-C",
+    "pack": "Promo-C",
+    "release_date": null,
+    "type": "Pokémon",
+    "subtype": "Grass",
+    "stage": "Basic",
+    "evolves_from": null,
+    "rarity": "Promo",
+    "pack_points": null,
+    "ex": false,
+    "mega": false,
+    "shiny": false,
+    "special_tags": null,
+    "art_style": null,
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Fire",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "card_text": null,
+    "attacks": {
+      "1": {
+        "cost": "G",
+        "name": "Trip Over",
+        "damage": 10,
+        "effect": "Flip a coin. If heads, this attack does 20 more damage."
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "tradable": false,
+    "sharable": false,
+    "trade_cost": null,
+    "deckBuilderNr": 2301,
+    "artist": "Sekio",
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/pc/015.webp",
+    "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/cards/pc/015.png",
+    "flavour_text": "No matter what Bellsprout is doing, if it detects movement nearby, it will immediately react by reaching out with its thin vines.",
+    "alternate_versions": []
+  },
+  {
+    "id": "pc-016",
+    "name": "Weepinbell",
+    "set_code": "pc",
+    "set_name": "Promo-C",
+    "pack": "Promo-C",
+    "release_date": null,
+    "type": "Pokémon",
+    "subtype": "Grass",
+    "stage": "Stage 1",
+    "evolves_from": "Bellsprout",
+    "rarity": "Promo",
+    "pack_points": null,
+    "ex": false,
+    "mega": false,
+    "shiny": false,
+    "special_tags": null,
+    "art_style": null,
+    "health": 90,
+    "retreat": 2,
+    "weakness": "Fire",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "card_text": null,
+    "attacks": {
+      "1": {
+        "cost": "GC",
+        "name": "Blot",
+        "damage": 30,
+        "effect": "Heal 10 damage from this Pokémon."
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "tradable": false,
+    "sharable": false,
+    "trade_cost": null,
+    "deckBuilderNr": 2302,
+    "artist": "Shibuzoh.",
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/pc/016.webp",
+    "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/cards/pc/016.png",
+    "flavour_text": "Even though it is filled with acid, it does not melt because it also oozes a protective fluid.",
+    "alternate_versions": []
+  },
+  {
+    "id": "pc-017",
+    "name": "Mega Victreebel ex",
+    "set_code": "pc",
+    "set_name": "Promo-C",
+    "pack": "Promo-C",
+    "release_date": null,
+    "type": "Pokémon",
+    "subtype": "Grass",
+    "stage": "Stage 2",
+    "evolves_from": "Weepinbell",
+    "rarity": "Promo",
+    "pack_points": null,
+    "ex": true,
+    "mega": true,
+    "shiny": false,
+    "special_tags": null,
+    "art_style": null,
+    "health": 230,
+    "retreat": 3,
+    "weakness": "Fire",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "card_text": null,
+    "attacks": {
+      "1": {
+        "cost": "GG",
+        "name": "Noxious Acid",
+        "damage": 80,
+        "effect": "Your opponent's Active Pokémon is now Poisoned. Do 30 damage to this Pokémon instead of the usual amount for this Special Condition."
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 3,
+    "tradable": false,
+    "sharable": false,
+    "trade_cost": null,
+    "deckBuilderNr": 2303,
+    "artist": "PLANETA Mamiya",
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/pc/017.webp",
+    "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/cards/pc/017.png",
+    "flavour_text": null,
+    "alternate_versions": []
+  },
+  {
+    "id": "pc-018",
+    "name": "Heracross",
+    "set_code": "pc",
+    "set_name": "Promo-C",
+    "pack": "Promo-C",
+    "release_date": null,
+    "type": "Pokémon",
+    "subtype": "Grass",
+    "stage": "Basic",
+    "evolves_from": null,
+    "rarity": "Promo",
+    "pack_points": null,
+    "ex": false,
+    "mega": false,
+    "shiny": false,
+    "special_tags": null,
+    "art_style": null,
+    "health": 100,
+    "retreat": 2,
+    "weakness": "Fire",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "card_text": null,
+    "attacks": {
+      "1": {
+        "cost": "GCC",
+        "name": "Megahorn",
+        "damage": 130,
+        "effect": "Flip a coin. If tails, this attack does nothing."
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "tradable": false,
+    "sharable": false,
+    "trade_cost": null,
+    "deckBuilderNr": 2304,
+    "artist": "osare",
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/pc/018.webp",
+    "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/cards/pc/018.png",
+    "flavour_text": "It loves sweet nectar. To keep all the nectar to itself, it hurls rivals away with its prized horn.",
+    "alternate_versions": []
+  },
+  {
+    "id": "pc-019",
+    "name": "Volcarona",
+    "set_code": "pc",
+    "set_name": "Promo-C",
+    "pack": "Promo-C",
+    "release_date": null,
+    "type": "Pokémon",
+    "subtype": "Fire",
+    "stage": "Stage 1",
+    "evolves_from": "Larvesta",
+    "rarity": "Promo",
+    "pack_points": null,
+    "ex": false,
+    "mega": false,
+    "shiny": false,
+    "special_tags": null,
+    "art_style": null,
+    "health": 120,
+    "retreat": 3,
+    "weakness": "Water",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "card_text": null,
+    "attacks": {
+      "1": {
+        "cost": "RRCC",
+        "name": "Flare Shot",
+        "damage": 180,
+        "effect": "Discard all Energy from this Pokémon."
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "tradable": false,
+    "sharable": false,
+    "trade_cost": null,
+    "deckBuilderNr": 2305,
+    "artist": "Yuya Oka",
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/pc/019.webp",
+    "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/cards/pc/019.png",
+    "flavour_text": "Its burning body causes it to be unpopular in hot parts of the world, but in cold ones, Volcarona is revered as an embodiment of the sun.",
+    "alternate_versions": []
+  },
+  {
+    "id": "pc-020",
+    "name": "Fennekin",
+    "set_code": "pc",
+    "set_name": "Promo-C",
+    "pack": "Promo-C",
+    "release_date": null,
+    "type": "Pokémon",
+    "subtype": "Fire",
+    "stage": "Basic",
+    "evolves_from": null,
+    "rarity": "Promo",
+    "pack_points": null,
+    "ex": false,
+    "mega": false,
+    "shiny": false,
+    "special_tags": null,
+    "art_style": null,
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Water",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "card_text": null,
+    "attacks": {
+      "1": {
+        "cost": "R",
+        "name": "Scratch",
+        "damage": 20,
+        "effect": null
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "tradable": false,
+    "sharable": false,
+    "trade_cost": null,
+    "deckBuilderNr": 2306,
+    "artist": "osare",
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/pc/020.webp",
+    "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/cards/pc/020.png",
+    "flavour_text": "Eating a twig fills it with energy, and its roomy ears give vent to air hotter than 390 degrees Fahrenheit.",
+    "alternate_versions": [
+      {
+        "set_code": "c2",
+        "set_name": "Legend of the Silver Ocean",
+        "id": 12,
+        "rarity": "◊"
+      },
+      {
+        "set_code": "c2",
+        "set_name": "Legend of the Silver Ocean",
+        "id": 90,
+        "rarity": "☆"
+      },
+      {
+        "set_code": "sp1",
+        "set_name": "First Partners",
+        "id": 17,
+        "rarity": "☆"
+      }
+    ]
+  },
+  {
+    "id": "pc-021",
+    "name": "Bouffalant",
+    "set_code": "pc",
+    "set_name": "Promo-C",
+    "pack": "Promo-C",
+    "release_date": null,
+    "type": "Pokémon",
+    "subtype": "Colorless",
+    "stage": "Basic",
+    "evolves_from": null,
+    "rarity": "Promo",
+    "pack_points": null,
+    "ex": false,
+    "mega": false,
+    "shiny": false,
+    "special_tags": null,
+    "art_style": null,
+    "health": 100,
+    "retreat": 2,
+    "weakness": "Fighting",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "card_text": null,
+    "attacks": {
+      "1": {
+        "cost": "CC",
+        "name": "Rising Lunge",
+        "damage": 40,
+        "effect": "Flip a coin. If heads, this attack does 40 more damage."
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "tradable": false,
+    "sharable": false,
+    "trade_cost": null,
+    "deckBuilderNr": 2307,
+    "artist": "Naoki Saito",
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/pc/021.webp",
+    "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/cards/pc/021.png",
+    "flavour_text": "These Pokémon can crush a car with no more than a headbutt. Bouffalant with more hair on their heads hold higher positions within the herd.",
+    "alternate_versions": []
+  },
+  {
+    "id": "pc-022",
+    "name": "Lechonk",
+    "set_code": "pc",
+    "set_name": "Promo-C",
+    "pack": "Promo-C",
+    "release_date": null,
+    "type": "Pokémon",
+    "subtype": "Colorless",
+    "stage": "Basic",
+    "evolves_from": null,
+    "rarity": "Promo",
+    "pack_points": null,
+    "ex": false,
+    "mega": false,
+    "shiny": false,
+    "special_tags": null,
+    "art_style": null,
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "card_text": null,
+    "attacks": {
+      "1": {
+        "cost": "C",
+        "name": "Follow the Scent",
+        "damage": null,
+        "effect": "Flip a coin. If heads, put a random card from your discard pile into your hand."
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "tradable": false,
+    "sharable": false,
+    "trade_cost": null,
+    "deckBuilderNr": 2308,
+    "artist": "osare",
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/pc/022.webp",
+    "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/cards/pc/022.png",
+    "flavour_text": "It searches for food all day. It possesses a keen sense of smell but doesn’t use it for anything other than foraging.",
+    "alternate_versions": []
+  },
+  {
+    "id": "pc-023",
+    "name": "Alder",
+    "set_code": "pc",
+    "set_name": "Promo-C",
+    "pack": "Promo-C",
+    "release_date": null,
+    "type": "Trainer",
+    "subtype": "Supporter",
+    "stage": null,
+    "evolves_from": null,
+    "rarity": "Promo",
+    "pack_points": null,
+    "ex": false,
+    "mega": false,
+    "shiny": false,
+    "special_tags": null,
+    "art_style": null,
+    "health": null,
+    "retreat": null,
+    "weakness": null,
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "card_text": "During this turn, attacks used by your Bouffalant and Volcarona cost 2 less [ C ] Energy.",
+    "attacks": {
+      "1": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": null,
+    "tradable": false,
+    "sharable": false,
+    "trade_cost": null,
+    "deckBuilderNr": 1000180,
+    "artist": "Sanosuke Sakuma",
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/pc/023.webp",
+    "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/cards/pc/023.png",
+    "flavour_text": null,
+    "alternate_versions": []
+  },
+  {
+    "id": "pc-024",
+    "name": "Togepi",
+    "set_code": "pc",
+    "set_name": "Promo-C",
+    "pack": "Promo-C",
+    "release_date": null,
+    "type": "Pokémon",
+    "subtype": "Psychic",
+    "stage": "Basic",
+    "evolves_from": null,
+    "rarity": "Promo",
+    "pack_points": null,
+    "ex": false,
+    "mega": false,
+    "shiny": false,
+    "special_tags": null,
+    "art_style": null,
+    "health": 60,
+    "retreat": 1,
+    "weakness": "Metal",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "card_text": null,
+    "attacks": {
+      "1": {
+        "cost": "C",
+        "name": "Fairy Wind",
+        "damage": 10,
+        "effect": null
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "tradable": false,
+    "sharable": false,
+    "trade_cost": null,
+    "deckBuilderNr": 2296,
+    "artist": "Makura Tami",
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/pc/024.webp",
+    "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/cards/pc/024.png",
+    "flavour_text": "The shell seems to be filled with joy. It is said that it will share good luck when treated kindly.",
+    "alternate_versions": [
+      {
+        "set_code": "c2",
+        "set_name": "Legend of the Silver Ocean",
+        "id": 39,
+        "rarity": "◊"
+      }
+    ]
+  },
+  {
+    "id": "pc-025",
+    "name": "Mareep",
+    "set_code": "pc",
+    "set_name": "Promo-C",
+    "pack": "Promo-C",
+    "release_date": null,
+    "type": "Pokémon",
+    "subtype": "Lightning",
+    "stage": "Basic",
+    "evolves_from": null,
+    "rarity": "Promo",
+    "pack_points": null,
+    "ex": false,
+    "mega": false,
+    "shiny": false,
+    "special_tags": null,
+    "art_style": null,
+    "health": 70,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "card_text": null,
+    "attacks": {
+      "1": {
+        "cost": "L",
+        "name": "Rear Kick",
+        "damage": 10,
+        "effect": null
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "tradable": false,
+    "sharable": false,
+    "trade_cost": null,
+    "deckBuilderNr": 1164,
+    "artist": "SIE NANAHARA",
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/pc/025.webp",
+    "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/cards/pc/025.png",
+    "flavour_text": "Its fleece grows continually. In the summer, the fleece is fully shed, but it grows back in a week.",
+    "alternate_versions": [
+      {
+        "set_code": "b1",
+        "set_name": "Mega Rising",
+        "id": 82,
+        "rarity": "◊"
+      },
+      {
+        "set_code": "b3b",
+        "set_name": "Everyday Wonders",
+        "id": 94,
+        "rarity": "☆"
+      },
+      {
+        "set_code": "b4b",
+        "set_name": "Deluxe Pack: Mega",
+        "id": 88,
+        "rarity": "◊"
+      },
+      {
+        "set_code": "b4b",
+        "set_name": "Deluxe Pack: Mega",
+        "id": 295,
+        "rarity": "◊"
+      },
+      {
+        "set_code": "pb",
+        "set_name": "Promo-B",
+        "id": 15,
+        "rarity": "Promo"
+      }
+    ]
+  },
+  {
+    "id": "pc-026",
+    "name": "Flaaffy",
+    "set_code": "pc",
+    "set_name": "Promo-C",
+    "pack": "Promo-C",
+    "release_date": null,
+    "type": "Pokémon",
+    "subtype": "Lightning",
+    "stage": "Stage 1",
+    "evolves_from": "Mareep",
+    "rarity": "Promo",
+    "pack_points": null,
+    "ex": false,
+    "mega": false,
+    "shiny": false,
+    "special_tags": null,
+    "art_style": null,
+    "health": 90,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "card_text": null,
+    "attacks": {
+      "1": {
+        "cost": "LC",
+        "name": "Electric Punch",
+        "damage": 40,
+        "effect": null
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "tradable": false,
+    "sharable": false,
+    "trade_cost": null,
+    "deckBuilderNr": 1165,
+    "artist": "SIE NANAHARA",
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/pc/026.webp",
+    "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/cards/pc/026.png",
+    "flavour_text": "Because of its rubbery, electricity-resistant skin, it can store lots of electricity in its fur.",
+    "alternate_versions": [
+      {
+        "set_code": "b1",
+        "set_name": "Mega Rising",
+        "id": 83,
+        "rarity": "◊◊"
+      },
+      {
+        "set_code": "b3b",
+        "set_name": "Everyday Wonders",
+        "id": 95,
+        "rarity": "☆"
+      },
+      {
+        "set_code": "b4b",
+        "set_name": "Deluxe Pack: Mega",
+        "id": 89,
+        "rarity": "◊◊"
+      },
+      {
+        "set_code": "b4b",
+        "set_name": "Deluxe Pack: Mega",
+        "id": 296,
+        "rarity": "◊◊"
+      }
+    ]
+  },
+  {
+    "id": "pc-027",
+    "name": "Ampharos",
+    "set_code": "pc",
+    "set_name": "Promo-C",
+    "pack": "Promo-C",
+    "release_date": null,
+    "type": "Pokémon",
+    "subtype": "Lightning",
+    "stage": "Stage 2",
+    "evolves_from": "Flaaffy",
+    "rarity": "Promo",
+    "pack_points": null,
+    "ex": false,
+    "mega": false,
+    "shiny": false,
+    "special_tags": null,
+    "art_style": null,
+    "health": 140,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "ability": {
+      "exists": false,
+      "name": null,
+      "effect": null
+    },
+    "card_text": null,
+    "attacks": {
+      "1": {
+        "cost": "LLC",
+        "name": "Zapping Bullet",
+        "damage": 90,
+        "effect": "1 of your opponent's Benched Pokémon is chosen at random. This attack also does 20 damage to it."
+      },
+      "2": {
+        "cost": null,
+        "name": null,
+        "damage": null,
+        "effect": null
+      }
+    },
+    "points": 1,
+    "tradable": false,
+    "sharable": false,
+    "trade_cost": null,
+    "deckBuilderNr": 1166,
+    "artist": "SIE NANAHARA",
+    "image": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards/pc/027.webp",
+    "image_png": "https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/png/cards/pc/027.png",
+    "flavour_text": "When it gets dark, the light from its bright, shiny tail can be seen from far away on the ocean’s surface.",
+    "alternate_versions": [
+      {
+        "set_code": "b1",
+        "set_name": "Mega Rising",
+        "id": 84,
+        "rarity": "◊◊◊"
+      },
+      {
+        "set_code": "b3b",
+        "set_name": "Everyday Wonders",
+        "id": 96,
+        "rarity": "☆"
+      }
+    ]
+  },
+  {
     "id": "sp1-001",
     "name": "Bulbasaur",
     "set_code": "sp1",
@@ -296424,6 +297357,12 @@
         "set_name": "Legend of the Silver Ocean",
         "id": 90,
         "rarity": "☆"
+      },
+      {
+        "set_code": "pc",
+        "set_name": "Promo-C",
+        "id": 20,
+        "rarity": "Promo"
       }
     ]
   },
